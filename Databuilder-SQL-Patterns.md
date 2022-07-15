@@ -1,5 +1,3 @@
-## Data Builder SQL Patterns
-
 Data Builder takes queries written by researchers (what we call "dataset definitions") and transforms them into SQL.
 Although the exact SQL generated will be different for every dataset definition — and will be different for each type of database it is run against — there are certain basic patterns they will have in common.
 
