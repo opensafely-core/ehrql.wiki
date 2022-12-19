@@ -28,9 +28,10 @@ pytest tests/spec/series_ops/test_equality.py::test_is_null tests/unit
 ```
 
 One of the many nice features of pytest is that it will display the name of failed tests in a format which can be directly copied to the command line to run just that test e.g.
-<pre><code>============================================== short test summary info ==============================================
-FAILED <strong>tests/unit/test_codes.py::test_codelist_from_csv_missing_column</strong> - AssertionError: Regex pattern did not match.
-============================================ 1 failed, 4 passed in 0.03s ============================================
+<pre><code>========================================= short test summary info =========================================
+FAILED <strong>tests/unit/test_codes.py::test_codelist_from_csv_missing_column</strong>
+ - AssertionError: Regex pattern did not match.
+======================================= 1 failed, 4 passed in 0.03s =======================================
 </code></pre>
 
 This means you can copy and paste failing test names from the Github Actions output and run just those tests again locally.
@@ -131,14 +132,15 @@ def test_handles_degenerate_population(engine):
 But when we run it we see it results in four tests, not one:
 ```console
 $ pytest tests/integration/test_query_engines.py -v
-=========================================================== test session starts ============================================================                                                                                                                        
+=========================================== test session starts ===========================================                                                                                                                       
 
-tests/integration/test_query_engines.py::test_handles_degenerate_population[in_memory] PASSED                                        [ 25%]
-tests/integration/test_query_engines.py::test_handles_degenerate_population[sqlite] PASSED                                           [ 50%]
-tests/integration/test_query_engines.py::test_handles_degenerate_population[mssql] PASSED                                            [ 75%]
-tests/integration/test_query_engines.py::test_handles_degenerate_population[spark] PASSED                                            [100%]
+tests/integration/test_query_engines.py::test_handles_degenerate_population[in_memory] PASSED        [ 25%]
+tests/integration/test_query_engines.py::test_handles_degenerate_population[sqlite] PASSED           [ 50%]
+tests/integration/test_query_engines.py::test_handles_degenerate_population[mssql] PASSED            [ 75%]
+tests/integration/test_query_engines.py::test_handles_degenerate_population[spark] PASSED            [100%]
 
-============================================================ 4 passed in 0.56s =============================================================
+============================================ 4 passed in 0.56s ============================================
+
 ```
 
 This approach is used most heavily in the spec tests to ensure that every test case is run against every query engine.
