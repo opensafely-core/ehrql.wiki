@@ -48,6 +48,11 @@ pytest -k 'not spark and not mssql'
 
 As this will still run the SQLite tests, and as most of the SQL generating machinery is common between the different query engines, this gives a fairly good balance between comprehensiveness and speed. Of course if you've been specifically working on the SQL generation then this test run will be inadequate. But for quick feedback on other sorts of change it can be quite helpful. And ultimately, CI has your back here.
 
+It's also possible to combine the `-k` expression with all the other test selection mechanisms above. So for instance, to run the spec tests just on SQLite you can use:
+```
+pytest tests/spec -k sqlite
+```
+
 For further details on what the `-k` invocation is actually doing, see the [Parameterisation](#Parameterisation) section below.
 
 
@@ -56,7 +61,7 @@ For further details on what the `-k` invocation is actually doing, see the [Para
 Coverage issues can be the most frustrating part of the development process. Often you don't find out about them until you think you're done, having got things green locally and opened a PR. Fundamentally, it's only possible to get an accurate coverage report by running all the tests and, as discussed, that's annoyingly slow. However, it's possible to get faster feedback on whether specific tests provide coverage of specific bits of production code.
 
 The magic incantation is:
-<pre><code>pytest  --cov-report=html --cov=<strong>databuilder.some.module</strong> [... rest of pytest arguments as usual... ]
+<pre><code>pytest  --cov-report=html --cov=<strong>databuilder.some.module</strong> [... <em>rest of pytest arguments as usual</em> ...]
 </code></pre>
 
 Note that the argument to `--cov` is a dotted Python import path, not a file path. You can specify `--cov` multiple times if you want to check the coverage of multiple modules.
@@ -66,7 +71,11 @@ This will generate an HTML formatted report, which can be much easier to work wi
 open htmlcov/index.html
 ```
 
+(The URLs in the report are stable so once you got the relevant page open you just have to refresh it to see updated reports; there's no need to go via the index again.)
+
 Sometimes when a PR fails through incomplete coverage you know the test module you would expect to cover the code in question, so you can use this approach to get faster feedback while working on the issue.
+
+Note that other parts of the module under test might be covered by parts of the test suite which you aren't running, so you're not aiming for 100% coverage here: just concentrate on covering the parts which weren't covered before.
 
 
 ## Parameterisation
