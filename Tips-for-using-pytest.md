@@ -97,7 +97,7 @@ pytest tests/unit/test_file_formats.py::test_get_file_extension[filename1-.txt]
 ```
 (Don't spend any time trying to work out exactly how the text in the square brackets relates to the parameters in question. Pytest tries to do something vaguely sensible here, but in general you should just be copy/pasting from pytest output, not trying to craft `[filename4-]` by hand.)
 
-In cases like the one above, the parameters only apply to one specific test  are defined right next to the test function, [like so](https://github.com/opensafely-core/databuilder/blob/6c73f9d55bdb8afdce9899411decb56e28347159/tests/unit/test_file_formats.py#L34-L45):
+In cases like the one above, the parameters only apply to one specific test and are defined right next to the test function, [like so](https://github.com/opensafely-core/databuilder/blob/6c73f9d55bdb8afdce9899411decb56e28347159/tests/unit/test_file_formats.py#L34-L45):
 ```py
 @pytest.mark.parametrize(
     "filename,extension",
