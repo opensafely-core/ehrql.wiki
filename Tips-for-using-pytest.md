@@ -71,11 +71,11 @@ This will generate an HTML formatted report, which can be much easier to work wi
 open htmlcov/index.html
 ```
 
-(The URLs in the report are stable so once you got the relevant page open you just have to refresh it to see updated reports; there's no need to go via the index again.)
+(The URLs in the report are stable so once you've got the relevant page open you just have to refresh it to see updated reports; there's no need to go via the index again.)
 
-Sometimes when a PR fails through incomplete coverage you know the test module you would expect to cover the code in question, so you can use this approach to get faster feedback while working on the issue.
+Sometimes, when a PR fails through incomplete coverage, you know which tests you would expect to cover the code in question so you can use this approach to check coverage while running just those tests for much faster feedback.
 
-Note that other parts of the module under test might be covered by parts of the test suite which you aren't running, so you're not aiming for 100% coverage here: just concentrate on covering the parts which weren't covered before.
+Note that other parts of the module under test might be covered by parts of the test suite which you aren't running, so you're not aiming for 100% coverage of the module here: just concentrate on covering the parts of the code which weren't covered before.
 
 
 ## Parameterisation
