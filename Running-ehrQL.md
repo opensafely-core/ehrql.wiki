@@ -44,7 +44,10 @@ Generate datasets in OpenSAFELY
 …
 ```
 
-At this point, we have not actually given `databuilder` any instruction to do anything, but we have demonstrated that it runs.
+Was this command successful?
+
+:heavy_check_mark: If you see this message, then everything is setup correctly and you can continue with the rest of this tutorial.
+:x: Please contact us for help (TODO: means to be determined)
 
 # A minimal dataset definition
 
