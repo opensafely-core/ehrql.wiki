@@ -6,9 +6,13 @@ You may still see some references to the previous name.
 
 # What this tutorial covers
 
-This tutorial consists of:
+From this tutorial,
+you will learn how to:
 
-*
+* setup ehrQL on your own computer
+* check that ehrQL is working correctly
+* create a minimal OpenSAFELY project that uses ehrQL
+* run OpenSAFELY projects that use ehrQL
 
 Read through and complete the steps marked with this computer icon: :computer:
 Text next to a :spiral_notepad: icon indicates extra information.
@@ -129,6 +133,7 @@ TODO
 ```csv
 TODO
 ```
+
 :spiral_notepad: While here we have provided an example to give a deterministic output,
 it is possible to generate your own dummy data.
 
