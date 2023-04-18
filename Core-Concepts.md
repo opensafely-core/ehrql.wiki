@@ -17,7 +17,7 @@ _no more than 7 concepts introduced_
     * A full list of datasets available through OpenSAFELY is available [here](https://docs.opensafely.org/data-sources/). We are working on making these available through ehrQL, but all may not yet be available.
 
 * 4: [How ehrQL fits in with a full openSAFELY project](ehrQL-in-OpenSAFELY-Projects)
-    * pipeline and that it's defined using `project.yaml` _state that it exists without goint into detail and link to existing docs?_
+    * pipeline and that it's defined using `project.yaml` _state that it exists without going into detail and link to existing docs?_
     * dummy data
     * the real data
-    * job server _state that it exists without goint into detail and link to existing docs?_
+    * job server _state that it exists without going into detail and link to existing docs?_
