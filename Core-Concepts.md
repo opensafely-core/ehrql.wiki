@@ -16,7 +16,7 @@ _no more than 7 concepts introduced_
     * External data sets such as [death data from ONS](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L123-L155)
     * A full list of datasets available through OpenSAFELY is available [here](https://docs.opensafely.org/data-sources/). We are working on making these available through ehrQL, but all may not yet be available.
 
-* 4: [How ehrQL fits in with a full openSAFELY project](ehrQL-in-OpenSAFELY-Projects.md)
+* 4: [How ehrQL fits in with a full openSAFELY project](ehrQL-in-OpenSAFELY-Projects)
     * pipeline and that it's defined using `project.yaml` _state that it exists without goint into detail and link to existing docs?_
     * dummy data
     * the real data
