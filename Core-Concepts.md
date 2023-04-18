@@ -4,17 +4,17 @@ _no more than 7 concepts introduced_
 
 * 1: ehrQL is a Python-based query language for electronic health record (EHR) data which you can run in openSAFELY to return a file with one row per patient and one column per feature of interest (e.g. age, BMI, number of prescriptions of a particular drug...)
 
-* 2: Datasets, Populations, and Features
-    * show the code for an executable minimal dataset definition by adding each concept line-by-line
-    * `dataset = Dataset()` A dataset is a container for population(s) and features? 
-    * `population = patients....` 
-    * `age = ...`
-
-* 3: What data can I access through ehrQL?
+* 2: What data can I access through ehrQL?
     * Primary care EHR data such as [patient demographics](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L27-L58), [medication events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L167-L170), [other clinical events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L159-L163)
     * Some data from [secondary care](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L230-L271)
     * External data sets such as [death data from ONS](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L123-L155)
     * A full list of datasets available through OpenSAFELY is available [here](https://docs.opensafely.org/data-sources/). We are working on making these available through ehrQL, but all may not yet be available.
+
+* 3: Datasets, Populations, and Features
+    * show the code for an executable minimal dataset definition by adding each concept line-by-line
+    * `dataset = Dataset()` A dataset is a container for population(s) and features? 
+    * `population = patients....` 
+    * `age = ...`
 
 * 4: [How ehrQL fits in with a full openSAFELY project](ehrQL-in-OpenSAFELY-Projects)
     * pipeline and that it's defined using `project.yaml` _state that it exists without going into detail and link to existing docs?_
