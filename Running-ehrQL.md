@@ -80,17 +80,43 @@ This tutorial will cover three options for running ehrQL to extract data:
    *on the OpenSAFELY platform, with real data*
      * This is when your project is ready to be submitted.
 
-# A minimal dataset definition
+# Required files for this tutorial
+
+To follow this tutorial, we require:
+
+* a dataset definition
+* a project pipeline file
+* dummy data
+
+## A minimal dataset definition
 
 This page is not intended to explain dataset definitions.
+Information on dataset definitions is elsewhere (TODO: link).
 We will only use a very simple dataset definition here.
 
 ```py
 
 ```
 
-# Running ehrQL
+Create a new directory that you use for relevant tutorial files.
+Copy and paste the dataset definition above into a file called `running_ehrql_dataset_definition.py`
 
-ehrQL can be run either directly via the opensafely-cli with `opensafely exec` or with 
+## A minimal project pipeline file
 
-# Running ehrQL  
+This page is not intended to explain `project.yaml` pipeline files.
+Information on the `project.yaml` file is elsewhere (TODO: link).
+We will only use a very simple pipeline file here.
+
+```yaml
+TODO
+```
+
+## Dummy data
+
+```csv
+TODO
+```
+:notebook: While here we have provided an example to give a deterministic output,
+it is possible to generate your own dummy data.
+
+# 
