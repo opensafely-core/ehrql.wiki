@@ -71,14 +71,14 @@ This tutorial will cover three options for running ehrQL to extract data:
 
 1. Use `opensafely exec` to run a dataset definition
    *on your own computer with dummy data*
-  * This is useful for initially developing a dataset definition,
-    allowing you to see the resulting output from the dataset definition. 
+     * This is useful for initially developing a dataset definition,
+       allowing you to see the resulting output from the dataset definition. 
 2. Use a `project.yaml` pipeline to run a dataset definition
    *on your own computer, with dummy data*
-  * This is useful for developing your entire OpenSAFELY project end-to-end.
+     * This is useful for developing your entire OpenSAFELY project end-to-end.
 3. Use a `project.yaml` pipeline to run a dataset definition
    *on the OpenSAFELY platform, with real data*
-  * This is when your project is ready to be submitted.
+     * This is when your project is ready to be submitted.
 
 # A minimal dataset definition
 
