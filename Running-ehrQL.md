@@ -15,8 +15,6 @@ Follow the [Docker installation guidance in the OpenSAFELY documentation](https:
 
 Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation](https://docs.opensafely.org/opensafely-cli/).
 
-ehrQL can be run either directly via the opensafely-cli with `opensafely exec` or with 
-
 # Check that you can run ehrQL
 
 the ehrQL Docker image
@@ -47,3 +45,7 @@ To run ehrQL with your dataset definition, you
 * Via `opensafely exec` locally, with dummy data
 * Via a `project.yaml` locally, with dummy data
 * Via a `project.yaml` on the OpenSAFELY platform, with real data
+
+# Running ehrQL
+
+ehrQL can be run either directly via the opensafely-cli with `opensafely exec` or with 
