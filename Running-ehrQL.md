@@ -1,6 +1,6 @@
 # Prerequisites to following this tutorial
 
-:warning: Before you start, you will need to have the following installed on the computer that you are working on:
+:warning: Before you start, you will need to have the following software installed:
 
 * Docker
 * opensafely-cli
