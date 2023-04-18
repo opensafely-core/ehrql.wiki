@@ -11,7 +11,7 @@ This tutorial consists of:
 *
 
 Read through and complete the steps marked with this computer icon: :computer:
-
+Text next to a :spiral_notepad: icon indicates extra information.
 
 # Prerequisites to follow this tutorial
 
@@ -44,10 +44,10 @@ we can ensure that we have everything ready to run ehrQL.
 opensafely exec databuilder:v0
 ```
 
-:notebook: This command does not specify anything for ehrQL to do as yet.
+:spiral_notepad: This command does not specify anything for ehrQL to do as yet.
 As a result, it should show ehrQL's help text.
 
-:notebook: If you have not already downloaded the `databuilder` Docker image,
+:spiral_notepad: If you have not already downloaded the `databuilder` Docker image,
 this may take a little time to download the Docker image, depending on your internet connection speed.
 
 When the command completes,
@@ -129,7 +129,7 @@ TODO
 ```csv
 TODO
 ```
-:notebook: While here we have provided an example to give a deterministic output,
+:spiral_notepad: While here we have provided an example to give a deterministic output,
 it is possible to generate your own dummy data.
 
 :computer: Copy and paste the dummy data file into a file called`
