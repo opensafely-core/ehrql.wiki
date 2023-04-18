@@ -5,9 +5,15 @@
 * Docker
 * opensafely-cli
 
-:spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor, then you should already have these prerequisites ready, there is nothing extra to install, and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
+:spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor, then you should already have everything ready and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
 
 ## Install Docker
+
+Follow the [Docker installation guidance in the OpenSAFELY documentation](https://docs.opensafely.org/install-docker/).
+
+## Install the opensafely-cli
+
+Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation](https://docs.opensafely.org/opensafely-cli/).
 
 ehrQL can be run either directly via the opensafely-cli with `opensafely exec` or with 
 
