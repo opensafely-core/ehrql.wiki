@@ -25,15 +25,15 @@ Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation
 
 Before we start working through examples, we can ensure that we have the `databuilder` Docker image ready to run our code.
 
-Run:
+At the command line, run:
 
 ```sh
 opensafely exec databuilder:v0
 ```
 
-If you have not already downloaded the `databuilder` Docker image
+If you have not already downloaded the `databuilder` Docker image, this may take a short while to download the image first.
 
-You should see a text help message that starts something like:
+You should then see a text help message that starts something like:
 
 ```
 usage: databuilder [-h] [--version]
@@ -42,6 +42,16 @@ usage: databuilder [-h] [--version]
 
 Generate datasets in OpenSAFELY
 …
+```
+
+At this point, we have not actually given `databuilder` any instruction to do anything, but we have demonstrated that it runs.
+
+# A minimal dataset definition
+
+This page is not intended to explain dataset definitions, but we will use a very simple dataset definition here.
+
+```py
+
 ```
 
 # Guidance
