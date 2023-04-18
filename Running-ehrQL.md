@@ -1,17 +1,20 @@
 # Data Builder and ehrQL
 
 :notebook: ehrQL was formerly a project called Data Builder.
-We are in the process of renaming this project.
+We are in the process of renaming Data Builder to ehrQL.
 You may still see some references to the previous name.
 
 # Prerequisites to follow this tutorial
 
-:warning: Before you start using ehrQL, you need to have additional software installed:
+:warning: Before you start using ehrQL,
+you need to have additional software installed:
 
 * Docker
 * opensafely-cli
 
-:spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor, then you should already have everything ready and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
+:spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor,
+then you should already have everything ready
+and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
 
 ## Install Docker
 
@@ -23,7 +26,8 @@ Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation
 
 # Check that you can run ehrQL
 
-Before we start working through examples, we can ensure that we have the `databuilder` Docker image ready to run our code.
+Before we start working through any examples,
+we can ensure that we have everything ready to run ehrQL.
 
 At the command line, run:
 
@@ -44,16 +48,18 @@ Generate datasets in OpenSAFELY
 …
 ```
 
-Was this command successful?
+:notebook: We have not yet specified anything for ehrQL to do as yet.
+
+Did this command run as expected for you?
 
 :heavy_check_mark: If you see this message, then everything is setup correctly and you can continue with the rest of this tutorial.\
 :x: If this does not work or you get an error, please contact us and we can help you setup ehrQL (TODO: means of contact to be determined).
 
 # Running ehrQL
 
-ehrQL runs *dataset definitions* that specify a population to extract from data.
+To use ehrQL, you write a *dataset definition* that specifies a population to extract from data.
 
-This tutorial will cover three options for running ehrQL:
+This tutorial will cover three options for running ehrQL to extract data:
 
 1. Use `opensafely exec` to run a dataset definition *on your own computer with dummy data*
   * This is useful for initially developing a dataset definition, allowing you to see the resulting output from the dataset definition. 
@@ -64,7 +70,8 @@ This tutorial will cover three options for running ehrQL:
 
 # A minimal dataset definition
 
-This page is not intended to explain dataset definitions, but we will use a very simple dataset definition here.
+This page is not intended to explain dataset definitions.
+We will use a very simple dataset definition here.
 
 ```py
 
