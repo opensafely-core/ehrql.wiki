@@ -35,9 +35,14 @@ At the command line, run:
 opensafely exec databuilder:v0
 ```
 
-If you have not already downloaded the `databuilder` Docker image, this may take a little time to download the Docker image, depending on your internet connection speed.
+:notebook: This command does not specify anything for ehrQL to do as yet.
+As a result, it should show ehrQL's help text.
 
-When the command completes, you should see a text help message that starts something like:
+:notebook: If you have not already downloaded the `databuilder` Docker image,
+this may take a little time to download the Docker image, depending on your internet connection speed.
+
+When the command completes,
+you should see a text help message that starts something like:
 
 ```
 usage: databuilder [-h] [--version]
@@ -48,9 +53,7 @@ Generate datasets in OpenSAFELY
 …
 ```
 
-:notebook: We have not yet specified anything for ehrQL to do as yet.
-
-Did this command run as expected for you?
+:question: Did this command run as expected for you?
 
 :heavy_check_mark: If you see this message, then everything is setup correctly and you can continue with the rest of this tutorial.\
 :x: If this does not work or you get an error, please contact us and we can help you setup ehrQL (TODO: means of contact to be determined).
