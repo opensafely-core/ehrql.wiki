@@ -4,9 +4,18 @@
 We are in the process of renaming Data Builder to ehrQL.
 You may still see some references to the previous name.
 
+# What this tutorial covers
+
+This tutorial consists of:
+
+*
+
+Read through and complete the steps marked with this computer icon: :computer:
+
+
 # Prerequisites to follow this tutorial
 
-:warning: Before you start using ehrQL,
+:computer: Before you start using ehrQL,
 you need to have additional software installed:
 
 * Docker
@@ -29,7 +38,7 @@ Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation
 Before we start working through any examples,
 we can ensure that we have everything ready to run ehrQL.
 
-At the command line, run:
+:computer: At the command line, run:
 
 ```sh
 opensafely exec databuilder:v0
@@ -88,6 +97,9 @@ To follow this tutorial, we require:
 * a project pipeline file
 * dummy data
 
+:computer: Begin by creating a new directory on your computer that will hold the files that we will subsequently store.
+You could name the directory something like: `ehrql_installation_tutorial`
+
 ## A minimal dataset definition
 
 This page is not intended to explain dataset definitions.
@@ -98,8 +110,8 @@ We will only use a very simple dataset definition here.
 
 ```
 
-Create a new directory that you use for relevant tutorial files.
-Copy and paste the dataset definition above into a file called `running_ehrql_dataset_definition.py`
+
+:computer: Copy and paste the dataset definition above into a file called `dataset_definition.py`
 
 ## A minimal project pipeline file
 
@@ -110,6 +122,7 @@ We will only use a very simple pipeline file here.
 ```yaml
 TODO
 ```
+:computer: Copy and paste the project pipeline file into a file called `project.yaml`
 
 ## Dummy data
 
@@ -119,4 +132,33 @@ TODO
 :notebook: While here we have provided an example to give a deterministic output,
 it is possible to generate your own dummy data.
 
-# 
+:computer: Copy and paste the dummy data file into a file called`
+
+TODO: should we have two files/tables to show that's possible?
+
+TODO: should we describe how to generate dummy data here?
+Or point to a relevant page?
+
+# Ways to run the tutorial example
+
+As mentioned above,
+there are different ways to run the tutorial example.
+
+## `opensafely exec` with dummy data
+
+## `opensafely run` with dummy data
+
+## On the OpenSAFELY platform, with real data
+
+In this case,
+this particular dataset definition is not intended to solve a useful problem,
+and so we should not submit it to the platform to run.
+
+(TODO: do people typically run simple test studies on OpenSAFELY?) 
+
+When working on a useful dataset definition and project,
+when it is ready,
+you can run your project against real data by submitting the project to the OpenSAFELY jobs site.
+
+Refer to the existing OpenSAFELY documentation
+that describes [how to submit your project to the OpenSAFELY jobs site to run against real data](https://docs.opensafely.org/jobs-site/).
