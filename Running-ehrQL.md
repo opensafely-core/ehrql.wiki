@@ -4,15 +4,14 @@
 We are in the process of renaming this project.
 You may still see some references to the previous name.
 
-# Prerequisites to following this tutorial
+# Prerequisites to follow this tutorial
 
-:warning: Before you start, you will need to have the following software installed:
+:warning: Before you start using ehrQL, you need to have additional software installed:
 
 * Docker
 * opensafely-cli
 
 :spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor, then you should already have everything ready and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
-
 
 ## Install Docker
 
