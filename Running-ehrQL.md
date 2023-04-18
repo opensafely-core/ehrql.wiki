@@ -1,13 +1,19 @@
 # Prerequisites to following this tutorial
 
-You will need to have the following installed:
+:warning: Before you start, you will need to have the following installed on the computer that you are working on:
 
 * Docker
 * opensafely-cli
 
-If you are already able to
+If you are already working on OpenSAFELY projects using cohort-extractor, then you should already have these prerequisites ready and there is nothing extra to install.
 
-# Checking everything works
+ehrQL can be run either directly via the opensafely-cli with `opensafely exec` or with 
+
+# Checking everything works.
+
+the ehrQL Docker image
+
+Before we start working through examples, we can ensure that we have the Docker image ready to run our code.
 
 Run:
 
