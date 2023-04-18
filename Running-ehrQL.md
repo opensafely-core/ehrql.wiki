@@ -159,7 +159,7 @@ there are different ways to run the tutorial example.
 TODO
 
 ```sh
-opensafely exec databuilder:v0 dataset_definition.py`
+opensafely exec databuilder:v0 dataset_definition.py
 ```
 
 ## `opensafely run` with dummy data
