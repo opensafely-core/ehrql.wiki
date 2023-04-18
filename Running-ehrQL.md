@@ -111,11 +111,11 @@ Information on dataset definitions is elsewhere (TODO: link).
 We will only use a very simple dataset definition here.
 
 ```py
-
+TODO
 ```
 
-
-:computer: Copy and paste the dataset definition above into a file called `dataset_definition.py`
+:computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
+that is stored in your tutorial working directory.
 
 ## A minimal project pipeline file
 
@@ -127,6 +127,7 @@ We will only use a very simple pipeline file here.
 TODO
 ```
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
+that is stored in your tutorial working directory.
 
 ## Dummy data
 
@@ -137,7 +138,8 @@ TODO
 :spiral_notepad: While here we have provided an example to give a deterministic output,
 it is possible to generate your own dummy data.
 
-:computer: Copy and paste the dummy data file into a file called`
+:computer: Copy and paste the dummy data file into a file called TODO
+that is stored in your tutorial working directory.
 
 TODO: should we have two files/tables to show that's possible?
 
@@ -151,7 +153,21 @@ there are different ways to run the tutorial example.
 
 ## `opensafely exec` with dummy data
 
+TODO
+
+:computer:
+
+```sh
+opensafely exec databuilder:v0 dataset_definition.py`
+```
+
 ## `opensafely run` with dummy data
+
+:computer:
+
+TODO
+
+`opensafely run tutorial_example`
 
 ## On the OpenSAFELY platform, with real data
 
