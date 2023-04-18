@@ -21,3 +21,5 @@ _no more than 7 concepts introduced_
     * dummy data
     * the real data
     * job server _state that it exists without going into detail and link to existing docs?_
+
+* 5: How to [run ehrQL](running-ehrql)
