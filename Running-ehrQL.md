@@ -49,6 +49,19 @@ Was this command successful?
 :heavy_check_mark: If you see this message, then everything is setup correctly and you can continue with the rest of this tutorial.\
 :x: If this does not work or you get an error, please contact us and we can help you setup ehrQL (TODO: means of contact to be determined).
 
+# Running ehrQL
+
+ehrQL runs *dataset definitions* that specify a population to extract from data.
+
+This tutorial will cover three options for running ehrQL:
+
+1. Use `opensafely exec` to run a dataset definition *on your own computer with dummy data*
+  * This is useful for initially developing a dataset definition, allowing you to see the resulting output from the dataset definition. 
+2. Use a `project.yaml` pipeline to run a dataset definition *on your own computer, with dummy data*
+  * This is useful for developing your entire OpenSAFELY project end-to-end.
+3. Use a `project.yaml` pipeline to run a dataset definition *on the OpenSAFELY platform, with real data*
+  * This is when your project is ready to be submitted.
+
 # A minimal dataset definition
 
 This page is not intended to explain dataset definitions, but we will use a very simple dataset definition here.
@@ -68,3 +81,5 @@ To run ehrQL with your dataset definition, you
 # Running ehrQL
 
 ehrQL can be run either directly via the opensafely-cli with `opensafely exec` or with 
+
+# Running ehrQL  
