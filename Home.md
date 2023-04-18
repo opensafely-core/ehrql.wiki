@@ -1,1 +1,1 @@
-Welcome to the databuilder wiki!
+Welcome to the ehrql wiki!
