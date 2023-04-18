@@ -31,9 +31,9 @@ At the command line, run:
 opensafely exec databuilder:v0
 ```
 
-If you have not already downloaded the `databuilder` Docker image, this may take a short while to download the image first.
+If you have not already downloaded the `databuilder` Docker image, this may take a little time to download the Docker image, depending on your internet connection speed.
 
-You should then see a text help message that starts something like:
+When the command completes, you should see a text help message that starts something like:
 
 ```
 usage: databuilder [-h] [--version]
