@@ -1,3 +1,9 @@
+# Data Builder and ehrQL
+
+:notebook: ehrQL was formerly a project called Data Builder.
+We are in the process of renaming this project.
+You may still see some references to the previous name.
+
 # Prerequisites to following this tutorial
 
 :warning: Before you start, you will need to have the following software installed:
@@ -7,11 +13,6 @@
 
 :spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor, then you should already have everything ready and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
 
-## Data Builder and ehrQL
-
-:notebook: ehrQL was formerly a project called Data Builder.
-We are in the process of renaming this project.
-You may still see some references to the previous name.
 
 ## Install Docker
 
