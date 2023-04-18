@@ -4,4 +4,4 @@
     * [Tips for using pytest](https://github.com/opensafely-core/ehrql/wiki/Tips-for-using-pytest)
   * ehrQL Documentation
     * [Core Concepts](https://github.com/opensafely-core/ehrql/wiki/Core-Concepts)
-      * [How erhQL fits with a full OpenSAFELY project](https://github.com/opensafely-core/ehrql/wiki/ehrQL-in-OpenSAFELY-Projects)
+      * [How ehrQL fits with a full OpenSAFELY project](https://github.com/opensafely-core/ehrql/wiki/ehrQL-in-OpenSAFELY-Projects)
