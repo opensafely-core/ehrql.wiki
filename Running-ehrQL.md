@@ -7,6 +7,12 @@
 
 :spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor, then you should already have everything ready and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
 
+## Data Builder and ehrQL
+
+:notebook: ehrQL was formerly a project called Data Builder.
+We are in the process of renaming this project.
+You may still see some references to the previous name.
+
 ## Install Docker
 
 Follow the [Docker installation guidance in the OpenSAFELY documentation](https://docs.opensafely.org/install-docker/).
@@ -17,15 +23,15 @@ Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation
 
 # Check that you can run ehrQL
 
-the ehrQL Docker image
-
-Before we start working through examples, we can ensure that we have the Docker image ready to run our code.
+Before we start working through examples, we can ensure that we have the `databuilder` Docker image ready to run our code.
 
 Run:
 
 ```sh
 opensafely exec databuilder:v0
 ```
+
+If you have not already downloaded the `databuilder` Docker image
 
 You should see a text help message that starts something like:
 
