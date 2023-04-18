@@ -46,7 +46,7 @@ Generate datasets in OpenSAFELY
 
 Was this command successful?
 
-:heavy_check_mark: If you see this message, then everything is setup correctly and you can continue with the rest of this tutorial.
+:heavy_check_mark: If you see this message, then everything is setup correctly and you can continue with the rest of this tutorial.\
 :x: Please contact us for help (TODO: means to be determined)
 
 # A minimal dataset definition
