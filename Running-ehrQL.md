@@ -95,11 +95,11 @@ This tutorial will cover three options for running ehrQL to extract data:
 
 # Required files for this tutorial
 
-To follow this tutorial, we require:
+To follow this tutorial, you need:
 
-* a dataset definition
-* a project pipeline file
-* dummy data
+* a dataset definition, to specify the population to extract
+* a project pipeline file, to specify the steps in an OpenSAFELY project
+* dummy data, to provide data to extract a population from when working locally
 
 :computer: Begin by creating a new directory on your computer that will hold the files that we will subsequently store.
 You could name the directory something like: `ehrql_installation_tutorial`
@@ -109,6 +109,7 @@ You could name the directory something like: `ehrql_installation_tutorial`
 This page is not intended to explain dataset definitions.
 Information on dataset definitions is elsewhere (TODO: link).
 We will only use a very simple dataset definition here.
+:spiral_notepad: Dataset definitions are written in the Python language.
 
 ```py
 TODO
