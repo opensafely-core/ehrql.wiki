@@ -6,3 +6,4 @@
     * [Core Concepts](https://github.com/opensafely-core/ehrql/wiki/Core-Concepts)
       * [How ehrQL fits with a full OpenSAFELY project](https://github.com/opensafely-core/ehrql/wiki/ehrQL-in-OpenSAFELY-Projects)
       * [How to run ehrQL](https://github.com/opensafely-core/ehrql/wiki/running-ehrql)
+    * [Notes for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/notes-for-existing-cohort-extractor-users)
