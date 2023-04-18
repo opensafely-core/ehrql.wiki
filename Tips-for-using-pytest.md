@@ -2,10 +2,10 @@ Note: all the below commands work by writing `just test` in place of `pytest`.  
 
 In any case, it is definitely worth getting to grips with pytest and not relying solely on the pre-baked handful of test runs available in the Justfile.
 
-
 ## Running only some of the tests
 
-Sadly, running the full test suite is quite slow, mainly because the Spark database is [quite slow](https://github.com/opensafely-core/databuilder/issues/248). Below are some ways of mitigating this by running only some of the tests.
+Running the full test suite is still a little slow.
+Below are some ways of mitigating this by running only some of the tests.
 
 At the most basic level you can run a specific directory of tests (e.g. all the "spec" tests):
 ```sh
@@ -36,14 +36,9 @@ FAILED <strong>tests/unit/test_codes.py::test_codelist_from_csv_missing_column</
 
 This means you can copy and paste failing test names from the Github Actions output and run just those tests again locally.
 
-It's also possible to run all the tests but skip those that run against Spark by using a [keyword expression](https://docs.pytest.org/en/6.2.x/usage.html#specifying-tests-selecting-tests):
+It's also possible to run all the tests but skip those that run against MSSQL by using a [keyword expression](https://docs.pytest.org/en/6.2.x/usage.html#specifying-tests-selecting-tests):
 ```
-pytest -k 'not spark'
-```
-
-Taking this one step further we can exclude the MSSQL tests as well:
-```
-pytest -k 'not spark and not mssql'
+pytest -k 'not mssql'
 ```
 
 As this will still run the SQLite tests, and as most of the SQL generating machinery is common between the different query engines, this gives a fairly good balance between comprehensiveness and speed. Of course if you've been specifically working on the SQL generation then this test run will be inadequate. But for quick feedback on other sorts of change it can be quite helpful. And ultimately, CI has your back here.
@@ -159,7 +154,7 @@ pytest tests/spec -k sqlite
 ```
 This works because the expression we supply is matched against the whole test name which includes the engine parameter.
 
-You can build up more complex boolean expressions using standard Python syntax. For instance, this expression includes all tests _except_ those which use the Spark or MSSQL engines:
+You can build up more complex boolean expressions using standard Python syntax. For instance, this expression includes all tests _except_ those which use the sqlite or MSSQL engines:
 ```
-pytest -k 'not spark and not mssql'
+pytest -k 'not sqlite and not mssql'
 ```
