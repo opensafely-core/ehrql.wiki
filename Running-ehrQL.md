@@ -1,6 +1,6 @@
 # Data Builder and ehrQL
 
-:notebook: ehrQL was formerly a project called Data Builder.
+:warning: ehrQL was formerly a project called Data Builder.
 We are in the process of renaming Data Builder to ehrQL.
 You may still see some references to the previous name.
 (TODO: maybe move this to the main introduction page.
