@@ -2,7 +2,7 @@
 
 :hammer: We intend to add more information here.
 
-For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).
+**For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).**
 
 # A very brief introduction to navigating the TPP schema
 
