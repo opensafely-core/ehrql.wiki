@@ -107,8 +107,6 @@ Name the directory as `ehrql-installation-tutorial`
 :spiral_notepad: While here we have provided an example to give deterministic output,
 it is possible to randomly generate your own dummy data. (TODO: add link to page.)
 
-TODO: change the data to use the TPP tables?
-
 ### Patient table
 
 :computer: Copy and paste the dummy patient CSV data below into a file called `patients.csv`
