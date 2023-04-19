@@ -112,6 +112,7 @@ You could name the directory something like: `ehrql_installation_tutorial`
 This page is not intended to explain dataset definitions.
 Information on dataset definitions is elsewhere (TODO: link).
 We will only use a very simple dataset definition here.
+
 :spiral_notepad: Dataset definitions are written in the Python language.
 
 ```py
