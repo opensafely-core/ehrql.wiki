@@ -174,7 +174,7 @@ actions:
 
 ```
 
-:computer: Copy and paste the project pipeline file into a file called `project.yaml`
+:computer: Copy and paste the project pipeline above into a file called `project.yaml`
 that is stored in your `ehrql-installation-tutorial` directory.
 
 :spiral_notepad: The `expectations` key is not used here by ehrQL,
