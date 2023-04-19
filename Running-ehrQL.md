@@ -200,7 +200,7 @@ dataset.was_prescribed_pr1 = (
 )
 ```
 
-:computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
+:computer: Copy and paste the dataset definition above into a file called `dataset_definition.py`
 that is stored in your tutorial directory.
 
 :spiral_notepad: This dataset definition selects patients that:
@@ -304,6 +304,7 @@ You should see text displayed similar to this:
 ### The output file
 
 The output should be stored in the `outputs` directory as `dataset_definition.csv`.
+It should be identical to that shown in [above](#expected-outputs).
 
 ## 2. `opensafely run` with dummy data
 
@@ -355,6 +356,11 @@ extract_prescribed_pr1: Cleaning up container and volume
    outputs:
      outputs/dataset_definition.csv  - highly_sensitive
 ```
+
+### The output file
+
+The output should be stored in the `outputs` directory as `dataset_definition.csv`.
+It should be identical to that shown in [above](#expected-outputs).
 
 ## 3. On the OpenSAFELY platform, with real data
 
