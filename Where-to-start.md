@@ -3,8 +3,8 @@
 We suggest that you:
 
 1. Read through the [[core concepts|Core-Concepts]] first
-   to begin understanding how to get ehrQL running,
-   and the ideas surrounding ehrQL.
+   to begin understanding the ideas around ehrQL
+   and how to get ehrQL running.
 2. Use the [[provided examples|ehrQL-examples]]
    and the [[guidance on the data schema|The-ehrQL-data-schema]] to help you start writing ehrQL.
 3. Refer to the [[examples of errors|ehrQL-Errors]] to help debug problems when writing ehrQL.
