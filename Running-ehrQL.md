@@ -290,9 +290,6 @@ of running that single action.
 This particular dataset definition is not intended to solve a useful problem,
 and so we should not submit it to the platform to run.
 
-(TODO: do people typically run simple test studies on OpenSAFELY?
-Or is this not done?) 
-
 When working on a useful dataset definition and project,
 when it is ready,
 you can run your project against real data by submitting the project to the OpenSAFELY jobs site.
