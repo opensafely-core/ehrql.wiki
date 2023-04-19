@@ -78,23 +78,6 @@ please contact us
 and we can help you setup ehrQL
 (TODO: means of contact to be determined).
 
-# Running ehrQL
-
-To use ehrQL,
-you write a *dataset definition* that specifies a population to extract from data.
-
-This tutorial will cover three options for running ehrQL to extract data:
-
-1. Use `opensafely exec` to run a dataset definition
-   *on your own computer with dummy data*
-     * This is useful for initially developing a dataset definition,
-       allowing you to see the resulting output from the dataset definition. 
-2. Use a `project.yaml` pipeline to run a dataset definition
-   *on your own computer, with dummy data*
-     * This is useful for developing your entire OpenSAFELY project end-to-end.
-3. Use a `project.yaml` pipeline to run a dataset definition
-   *on the OpenSAFELY platform, with real data*
-     * This is when your project is ready to be submitted.
 
 # Required files for this tutorial
 
@@ -206,12 +189,25 @@ dataset.was_prescribed_pr1 = (
 :computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
 that is stored in your tutorial working directory.
 
-# Ways to run the tutorial example
+# Running ehrQL
 
-As mentioned above,
-there are different ways to run the tutorial example.
+To use ehrQL,
+you write a *dataset definition* that specifies a population to extract from data.
 
-## `opensafely exec` with dummy data
+This tutorial will describe three options for running ehrQL to extract data:
+
+1. Use `opensafely exec` to run a dataset definition
+   *on your own computer with dummy data*
+     * This is useful for initially developing a dataset definition,
+       allowing you to see the resulting output from the dataset definition. 
+2. Use a `project.yaml` pipeline to run a dataset definition
+   *on your own computer, with dummy data*
+     * This is useful for developing your entire OpenSAFELY project end-to-end.
+3. Use a `project.yaml` pipeline to run a dataset definition
+   *on the OpenSAFELY platform, with real data*
+     * This is when your project is ready to be submitted.
+
+## 1. `opensafely exec` with dummy data
 
 :computer: Use the command below to run your dataset definition with ehrQL.
 
@@ -224,7 +220,7 @@ The command directly runs the specified `dataset_definition.py`
 
 TODO: does this actually work? Get permissions errors, but that could be my Docker setup.
 
-## `opensafely run` with dummy data
+## 2. `opensafely run` with dummy data
 
 :computer: Try running the commands below.
 
@@ -246,7 +242,7 @@ there is only one action,
 the action using ehrQL,
 in the `project.yaml`.
  
-## On the OpenSAFELY platform, with real data
+## 3. On the OpenSAFELY platform, with real data
 
 In this case,
 this particular dataset definition is not intended to solve a useful problem,
