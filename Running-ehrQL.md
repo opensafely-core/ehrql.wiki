@@ -232,7 +232,7 @@ you will see that:
 
 Before continuing to run ehrQL,
 check that you have the following structure for your files.
-Below shows what the contents of the `ehrql-installation-tutorial` directory should look like:
+This is what the contents of the `ehrql-installation-tutorial` directory should look like:
 
 ```
 ehrql-installation-tutorial
