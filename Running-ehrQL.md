@@ -294,5 +294,9 @@ When working on a useful dataset definition and project,
 when it is ready,
 you can run your project against real data by submitting the project to the OpenSAFELY jobs site.
 
+:warning: In this case,
+we would not get the expected output as listed above,
+but some other output based on real patient data.
+
 Refer to the existing OpenSAFELY documentation
 that describes [how to submit your project to the OpenSAFELY jobs site to run against real data](https://docs.opensafely.org/jobs-site/).
