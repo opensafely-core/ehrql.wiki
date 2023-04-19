@@ -125,25 +125,25 @@ patient_id,date_of_birth,sex
 7,2000-01-01,M
 ```
 
-### Prescriptions data
+### Medications table
 
-:computer: Copy and paste the dummy prescription CSV data into a file called `prescriptions.csv`
+:computer: Copy and paste the dummy medication CSV data into a file called `medications.csv`
 that is stored in the `example-data` directory.
 
-:spiral_notepad: The `prescribed_dmd_code` values are entirely fictitious,
+:spiral_notepad: The `dmd_code` values are entirely fictitious,
 and have no meaning.
 
 ```csv
-patient_id,prescribed_dmd_code,processing_date
-1,pr1,2022-05-01
-1,pr2,2022-06-02
-2,pr3,2021-05-06
-3,pr1,2020-09-01
-4,pr1,2021-05-12
-5,pr2,2020-09-08
-5,pr1,2021-09-08
-6,pr4,2022-01-03
-7,pr3,2018-01-06
+patient_id,dmd_code
+1,111111
+1,222222
+2,111111
+3,123456
+4,123456
+5,123456
+5,111111
+6,111111
+7,111111
 ```
 
 ## A minimal project pipeline file
@@ -166,11 +166,12 @@ expectations:
   population_size: 3000
 
 actions:
-  extract_prescribed_pr1:
+  extract_medication_code_123456:
     run: databuilder:v0 generate-dataset "./dataset_definition.py" --dummy-tables "example-data/" --output "outputs/dataset_definition.csv"
     outputs:
       highly_sensitive:
         population: outputs/dataset_definition.csv
+
 ```
 
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
@@ -190,16 +191,18 @@ Information on dataset definitions is elsewhere (TODO: link).
 There is a brief explanation of what the dataset definition does below.
 
 ```py
+from databuilder.codes import DMDCode
 from databuilder.ehrql import Dataset
-from databuilder.tables.examples.tutorial import patients, prescriptions
+from databuilder.tables.beta.tpp import medications, patients
 
 dataset = Dataset()
 
 year_of_birth = patients.date_of_birth.year
 dataset.define_population(year_of_birth >= 2000)
 
-dataset.was_prescribed_pr1 = (
-    prescriptions.where(prescriptions.prescribed_dmd_code == "pr1").exists_for_patient()
+dataset.sex = patients.sex
+dataset.was_prescribed_item_123456 =(
+    medications.where(medications.dmd_code == DMDCode("123456")).exists_for_patient()
 )
 ```
 
@@ -209,7 +212,7 @@ that is stored in your `ehrql-installation-tutorial` directory.
 :spiral_notepad: This dataset definition selects patients that:
 
 * have a year of birth of 2000 or later
-* have any recorded prescribed code of `pr1`
+* have any recorded dm+d (Dictionary of medicines and devices) code of `123456`
 
 ## Expected output
 
@@ -220,23 +223,25 @@ When the provided dataset definition is run with the provided dummy data,
 the output that should be created is the following `dataset_definition.csv`:
 
 ```csv
-patient_id,sex,was_prescribed_pr1
-2,F,F
-5,M,T
+patient_id,sex,was_prescribed_item_123456                                                                
+2,F,F                                                                                                    
+5,M,T   
 7,M,F
 ```
 
-If you refer back to the dummy data CSVs for patients and prescriptions,
-you will see that:
+Refer back to the dummy data CSVs for patients and medications.
+You will see that:
 
-* the patients are those with a date of birth of 2000 or later
-* the `was_prescribed_pr1` value is based on
-  whether there are any rows with a `prescribed_dmd_code` of `pr1`
-  in the `prescriptions.csv`;
-  if there are any rows with `pr1` in that data,
+* the patients included in this output population are those with a date of birth of 2000 or later
+* the `was_prescribed_item_123456` value is based on
+  whether there are any rows with a `dmd_code` of `123456`
+  in the `medications.csv`;
+  if there are any rows with `123456` in that data,
   then the value is `T` (true),
   otherwise the row is `F` (false)
-
+* the only patient for which the date of birth is 2000 or later
+  *and* there is a recorded `123456` code is the patient with `patient_id` 5.
+ 
 # Check all the tutorial files are in the correct place
 
 Before continuing to run ehrQL,
@@ -247,7 +252,7 @@ ehrql-installation-tutorial
 ├── dataset_definition.py
 ├── example-data
 │   ├── patients.csv
-│   └── prescriptions.csv
+│   └── medications.csv
 └── project.yaml
 ```
 
@@ -322,7 +327,7 @@ use the command below to run the specific ehrQL action
 that we created in `project.yaml`:
 
 ```
-opensafely run extract_prescribed_pr1
+opensafely run extract_medication_code_123456
 ```
 
 
@@ -349,25 +354,29 @@ For both `opensafely run` commands,
 you should see text displayed similar to this:
 
 ```
-Running actions: extract_prescribed_pr1
+Running actions: extract_medication_code_123456
 
 jobrunner.run loop started
-extract_prescribed_pr1: Preparing your code and workspace files
+extract_medication_code_123456: Preparing your code and workspace files
 …
-extract_prescribed_pr1: Extracting output file: outputs/dataset_definition.csv
-extract_prescribed_pr1: Finished recording results
-extract_prescribed_pr1: Completed successfully
-extract_prescribed_pr1: Cleaning up container and volume
 
-=> extract_prescribed_pr1
+extract_medication_code_123456: Extracting output file: outputs/dataset_definition.csv
+extract_medication_code_123456: Finished recording results
+extract_medication_code_123456: Completed successfully
+extract_medication_code_123456: Cleaning up container and volume
+
+=> extract_medication_code_123456
    Completed successfully
 
-   log file: metadata/extract_prescribed_pr1.log
+   log file: metadata/extract_medication_code_123456.log
    outputs:
      outputs/dataset_definition.csv  - highly_sensitive
 ```
 
 :spiral_notepad: Some of the middle lines of this log have been omitted.
+
+:spiral_notepad: The `extract_medication_code_123456.log` file in the `metadata` directory contains the ehrQL logs
+that we saw when running `opensafely exec databuilder:v0.
 
 ### The output file
 
