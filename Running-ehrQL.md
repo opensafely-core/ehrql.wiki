@@ -107,33 +107,6 @@ To follow this tutorial, you need:
 :computer: Begin by creating a new directory on your computer that will hold the files that we will subsequently store.
 You could name the directory something like: `ehrql-installation-tutorial`
 
-## A minimal dataset definition
-
-This page is not intended to explain dataset definitions.
-Information on dataset definitions is elsewhere (TODO: link).
-We will only use a very simple dataset definition here.
-
-:spiral_notepad: Dataset definitions are written in the Python language.
-
-```py
-TODO
-```
-
-:computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
-that is stored in your tutorial working directory.
-
-## A minimal project pipeline file
-
-This page is not intended to explain `project.yaml` pipeline files.
-Information on the `project.yaml` file is elsewhere (TODO: link).
-We will only use a very simple pipeline file here.
-
-```yaml
-TODO
-```
-:computer: Copy and paste the project pipeline file into a file called `project.yaml`
-that is stored in your tutorial working directory.
-
 ## Dummy data
 
 :warning: This data is fictitious.
@@ -181,6 +154,33 @@ patient_id,prescribed_dmd_code,processing_date
 6,pr4,2022-01-03
 7,pr3,2018-01-06
 ```
+
+## A minimal project pipeline file
+
+This page is not intended to explain `project.yaml` pipeline files.
+Information on the `project.yaml` file is elsewhere (TODO: link).
+We will only use a very simple pipeline file here.
+
+```yaml
+TODO
+```
+:computer: Copy and paste the project pipeline file into a file called `project.yaml`
+that is stored in your tutorial working directory.
+
+## A minimal dataset definition
+
+This page is not intended to explain dataset definitions.
+Information on dataset definitions is elsewhere (TODO: link).
+We will only use a very simple dataset definition here.
+
+:spiral_notepad: Dataset definitions are written in the Python language.
+
+```py
+TODO
+```
+
+:computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
+that is stored in your tutorial working directory.
 
 # Ways to run the tutorial example
 
