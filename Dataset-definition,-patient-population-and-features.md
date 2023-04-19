@@ -1,8 +1,30 @@
+## Introduction
+
 A dataset definition is a formal specification of the data that you want to extract from the [OpenSAFELY data sources](https://docs.opensafely.org/data-sources/).
 In the dataset definition you can specify a `dataset` with:
-- the patient population (e.g., all patients above the age of 45 with an unresolved diagnosis of hypertension) where each patient that matches the specifications is represented by one row in the dataset
-- features of interest (e.g., age, latest systolic and diastolic blood pressure values) where each feature is represented by one column in the dataset.
+- the patient population (e.g., all patients above the age of 45) where each patient that matches the specifications is represented by one row in the dataset
+- patient _features_ of interest (e.g., age) where each feature is represented by one column in the dataset.
 
-The dataset definitions are written in a language specifically designed for OpenSAFELY: ehrQL.
-ehrQL runs on Python, but ehrQL is designed to be easily written, read, and reviewed by anyone with some epidemiological knowledge.
+The dataset definitions are written in a language that runs on Python and was specifically designed to work with electronic healthcare records using OpenSAFELY: **ehrQL**.
 
+## Minimal example dataset definition:
+
+
+```python
+from databuilder.ehrql import Dataset
+from datetime import date
+
+dataset = Dataset()
+
+dataset.age = date(2023, 4, 1) - patients.date_of_birth.year
+dataset.define_population(dataset.age >= 45)
+```
+
+## Specifying patient population and features of a dataset
+
+A valid dataset definition must contain a dataset assigned to the name dataset. 
+In this case, we have assigned `Dataset()` to the variable `dataset`. 
+This creates an empty dataset. 
+In subsequent steps, we specify the data from the available data tables that we wish to add to the dataset.
+
+> **Note** for researchers that are already familiar with earlier versions of OpenSAFELY. A *dataset definition* in  ehrQL is similar to a [*study definition*](https://docs.opensafely.org/study-def/#what-is-a-study-definition) in [cohort-extractor](https://docs.opensafely.org/actions-cohortextractor/).[OpenSAFELY data sources](https://docs.opensafely.org/data-sources/)
