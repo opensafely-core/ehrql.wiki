@@ -10,4 +10,5 @@
       * [How to run ehrQL](https://github.com/opensafely-core/ehrql/wiki/running-ehrql)
     * [ehrQL examples](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples)
     * [Guidance for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/Guidance-for-existing-cohort-extractor-users)
+    * [Limitations and development expectations](https://github.com/opensafely-core/ehrql/wiki/Limitations-and-development-expectations)
     * [Getting help with ehrQL](https://github.com/opensafely-core/ehrql/wiki/Getting-help-with-ehrQL)
