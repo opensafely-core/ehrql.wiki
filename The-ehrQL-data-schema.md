@@ -80,6 +80,7 @@ class practice_registrations(EventFrame):
 
 From this code, we can deduce that:
 
+* This `class` represents a table.
 * The table is called `practice_registrations`
 * We make this table available for use in a dataset definition via:
   ```python
