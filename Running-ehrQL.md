@@ -326,7 +326,7 @@ opensafely run extract_prescribed_pr1
 ```
 
 
-:spiral_notepad: If we have additional actions,
+If we have additional actions,
 for instance, multiple data extractions or data extraction followed by analysis,
 we can also run *all* of the actions in a `project.yaml`.
 
