@@ -211,7 +211,7 @@ that is stored in your tutorial directory.
 ## Expected output
 
 When this dataset definition runs with this dummy data,
-the output should look like this below:
+the output should be:
 
 ```csv
 patient_id,sex,was_prescribed_pr1
