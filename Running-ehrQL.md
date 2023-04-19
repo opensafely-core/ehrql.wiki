@@ -161,7 +161,9 @@ actions:
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
 that is stored in your tutorial working directory.
 
-TODO: can we ditch the expectations key entirely? It's unused.
+TODO: Can we ditch the expectations key entirely?
+It's unused.
+Otherwise, we can just highlight that this is vestigial.
 
 ## A minimal dataset definition
 
