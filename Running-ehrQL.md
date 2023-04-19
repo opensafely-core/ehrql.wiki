@@ -174,7 +174,7 @@ actions:
 ```
 
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
-that is stored in your tutorial directory.
+that is stored in your `ehrql-installation-tutorial` directory.
 
 :spiral_notepad: The `expectations` key is not used here by ehrQL,
 but, due to a current limitation of the existing `project.yaml` file format,
@@ -204,7 +204,7 @@ dataset.was_prescribed_pr1 = (
 ```
 
 :computer: Copy and paste the dataset definition above into a file called `dataset_definition.py`
-that is stored in your tutorial directory.
+that is stored in your `ehrql-installation-tutorial` directory.
 
 :spiral_notepad: This dataset definition selects patients that:
 
