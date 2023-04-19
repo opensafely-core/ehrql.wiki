@@ -24,4 +24,7 @@ _no more than 7 concepts introduced_
     * the real data
     * job server _state that it exists without going into detail and link to existing docs?_
 
-* 5: [How to run ehrQL](running-ehrql)
+* 5: How to run ehrQL
+    * In just one concise line: write a dataset definition,
+      and then use `opensafely-cli` to run the ehrQL in that dataset definition.
+    * See the [introductory guide to running ehrQL](running-ehrql).
