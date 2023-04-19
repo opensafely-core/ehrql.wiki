@@ -4,8 +4,8 @@
 We are in the process of renaming Data Builder to ehrQL.
 You may still see some references to the previous name.
 
-(TODO: maybe move this to the main introduction page.
-It is here because the Docker image is still called `databuilder`.)
+**TODO: maybe move this to the main introduction page.
+It is here because the Docker image is still called `databuilder`.**
 
 # What this tutorial covers
 
@@ -289,9 +289,8 @@ use the command below to run your dataset definition with ehrQL.
 opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "./outputs/dataset_definition.csv"
 ```
 
-TODO: should we refer to `.csv.gz` files instead of `.csv`?
-
-TODO: does this actually work? Get permissions errors, but that could be my Docker setup.
+**TODO: Should we refer to `.csv.gz` files instead of `.csv`? It's better practice, but means an additional explanation of how to open the output file to check it.**
+**TODO: Does this `opensafely exec` method work? I get permissions errors, but that could be my Docker setup.**
 
 ### What each part of this command does
 
