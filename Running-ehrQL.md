@@ -170,7 +170,7 @@ actions:
 that is stored in your tutorial directory.
 
 What this pipeline file does is specify actions to run.
-For this pipeline file, we specify a single action that will run the dataset definition.
+For this pipeline file, we specify a single action that will run ehrQL dataset definition.
  
 :spiral_notepad: See the OpenSAFELY documentation for [more explanation of actions](https://docs.opensafely.org/actions-intro/).
 
