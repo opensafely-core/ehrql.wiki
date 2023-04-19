@@ -214,10 +214,10 @@ that is stored in your `ehrql-installation-tutorial` directory.
 
 ### Explanation of the dataset definition
 
-:spiral_notepad: This dataset definition selects patients that:
+:spiral_notepad: This dataset definition selects patients that meet **both** of the following criteria:
 
-* have a year of birth of 2000 or later
-* have any recorded dm+d (Dictionary of medicines and devices) code of `123456`
+* a year of birth of 2000 or later
+* have a dm+d (Dictionary of medicines and devices) code of `123456` recorded
 
 ## Expected output
 
@@ -303,7 +303,7 @@ TODO: does this actually work? Get permissions errors, but that could be my Dock
 * `--output "./outputs/dataset_definition.csv"` specifies the location of the output population CSV
   as the file `dataset_definition.csv` stored in the `outputs` directory 
 
-### What you should see
+### What you should see when you run the command
 
 You should see text displayed similar to this:
 
@@ -349,9 +349,10 @@ we only have a single action in `project.yaml`.
 The two `opensafely run` commands therefore have the same effect
 of running that single action.
 
-### What you should see
+### What you should see when you run the command
 
-For both `opensafely run` commands, 
+For both `opensafely run` commands,
+whichever you run,
 you should see text displayed similar to this:
 
 ```
