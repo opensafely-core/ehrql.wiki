@@ -318,29 +318,24 @@ It should be identical to that shown [above](#expected-output).
 
 ## 2. On your own computer: `opensafely run` with dummy data
 
-In the `project.yaml`,
-the specific action for extracting the data is called `extract_prescribed_pr1`.
-We can run the specific action via `opensafely run`.
-
-:computer: From the `ehrql-installation-tutorial` directory,
-use the command below to run the specific ehrQL action
-that we created in `project.yaml`:
-
-```
-opensafely run extract_medication_code_123456
-```
-
-
-If we have additional actions,
-for instance, multiple data extractions or data extraction followed by analysis,
-we can also run *all* of the actions in a `project.yaml`.
-
 :computer: From the `ehrql-installation-tutorial` directory,
 use the command below to run all of the actions
 in `project.yaml`:
 
 ```
 opensafely run run_all
+```
+
+In the `project.yaml`,
+the specific action for extracting the data is called `extract_medication_code_123456`.
+If we had multiple actions in `project.yaml`,
+we can selectively run just one specific action via `opensafely run`.
+
+:computer: From the `ehrql-installation-tutorial` directory,
+use the command below to run the specific ehrQL action:
+
+```
+opensafely run extract_medication_code_123456
 ```
 
 :spiral_notepad: In this particular case,
