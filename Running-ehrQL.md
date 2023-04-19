@@ -185,8 +185,8 @@ Dataset definitions are written in the Python language.
 
 We will only use a very simple dataset definition here.
 This page is not intended to explain dataset definitions.
-Information on dataset definitions is elsewhere (TODO: link).
-There is a brief explanation of what the dataset definition does below.
+
+:spiral_notepad: For more on understanding dataset definitions, [[see our explanation|Dataset-definition,-patient-population-and-features]]
 
 ```py
 from databuilder.codes import DMDCode
@@ -206,6 +206,8 @@ dataset.was_prescribed_item_123456 =(
 
 :computer: Copy and paste the dataset definition above into a file called `dataset_definition.py`
 that is stored in your `ehrql-installation-tutorial` directory.
+
+### Explanation of the dataset definition
 
 :spiral_notepad: This dataset definition selects patients that:
 
