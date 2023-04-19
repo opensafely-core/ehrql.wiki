@@ -79,7 +79,7 @@ class practice_registrations(EventFrame):
 From this code, we can deduce that:
 
 * The table is called `practice_registrations`
-* We would import this table into a dataset definition via:
+* We make this table available for use in a dataset definition via:
   ```python
   from databuilder.tables.beta.tpp import practice_registrations
   ```
