@@ -240,8 +240,7 @@ you will see that:
 # Check all the tutorial files are in the correct place
 
 Before continuing to run ehrQL,
-check that you have the following structure for your files.
-This is what the contents of the `ehrql-installation-tutorial` directory should look like:
+check that you have the following structure for your files:
 
 ```
 ehrql-installation-tutorial
