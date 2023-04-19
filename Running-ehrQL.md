@@ -100,9 +100,9 @@ This tutorial will cover three options for running ehrQL to extract data:
 
 To follow this tutorial, you need:
 
-* a dataset definition, to specify the population to extract
-* a `project.yaml` pipeline file, to specify the steps in an OpenSAFELY project
 * dummy data, to provide data to extract a population from when working locally
+* a `project.yaml` pipeline file, to specify the steps in an OpenSAFELY project
+* a dataset definition, to specify the population to extract
 
 :computer: Begin by creating a new directory on your computer that will hold the files that we will subsequently store.
 You could name the directory something like: `ehrql-installation-tutorial`
