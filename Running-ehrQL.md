@@ -16,8 +16,8 @@ you will learn how to:
 * create a minimal OpenSAFELY project that uses ehrQL
 * run OpenSAFELY projects that use ehrQL
 
-The computer icon: :computer: indicates instructions for you to follow on your computer.\
-Text next to a :spiral_notepad: icon indicates extra information.
+The computer icon :computer: indicates instructions for you to follow on your computer.\
+The notepad icon :spiral_notepad: indicates additional information.
 
 # Prerequisites to follow this tutorial
 
@@ -27,7 +27,7 @@ you need to have additional software installed:
 * Docker
 * opensafely-cli
 
-:spiral_notepad: If you are already working on OpenSAFELY projects using cohort-extractor,
+If you are already working on OpenSAFELY projects using cohort-extractor,
 then you should already have everything ready
 and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
 
@@ -53,7 +53,7 @@ opensafely exec databuilder:v0
 :spiral_notepad: This command does not specify anything for ehrQL to do as yet.
 As a result, it should show ehrQL's help text.
 
-:spiral_notepad: If you have not already downloaded the `databuilder` Docker image,
+If you have not already downloaded the `databuilder` Docker image,
 this may take a little time to download the Docker image, depending on your internet connection speed.
 
 When the command completes,
@@ -169,12 +169,12 @@ Otherwise, we can just highlight that this is vestigial.
 
 ## A minimal dataset definition
 
+Dataset definitions are written in the Python language.
+
 We will only use a very simple dataset definition here.
 This page is not intended to explain dataset definitions.
 Information on dataset definitions is elsewhere (TODO: link).
 There is a brief explanation of what the dataset definition does below.
-
-:spiral_notepad: Dataset definitions are written in the Python language.
 
 ```py
 from databuilder.ehrql import Dataset
@@ -250,17 +250,21 @@ This does not use the `project.yaml` file.
 
 TODO: does this actually work? Get permissions errors, but that could be my Docker setup.
 
-### What each part of this command does:
+### What each part of this command does
 
 * `opensafely exec databuilder:v0` uses the OpenSAFELY CLI to run ehrQL.
-* `./dataset_definition.py` specifies the name of the dataset definition to use.
+* `"./dataset_definition.py"` specifies the name of the dataset definition to use.
 * `generate-dataset` instructs ehrQL to generate a population output from the dataset definition.
-* `--dummy-tables "example-data/"` specifies that the dummy CSV data is in the `example-data/` directory
-* `--output "./outputs/dataset_definition.csv"` specifies the location of the output population CSV as being a file `dataset_definition.csv` stored in the `outputs` directory 
+* `--dummy-tables "example-data/"` specifies that the dummy CSV input data is in the `example-data/` directory
+* `--output "./outputs/dataset_definition.csv"` specifies the location of the output population CSV
+  as the file `dataset_definition.csv` stored in the `outputs` directory 
 
 ## 2. `opensafely run` with dummy data
 
 :computer: Try running the commands below.
+
+In the `project.yaml`,
+the specific action for extracting the data is called `extract_prescribed_pr1`.
 
 We can run the specific action via:
 
@@ -268,25 +272,26 @@ We can run the specific action via:
 opensafely run extract_prescribed_pr1
 ```
 
-:spiral_notepad: We can also run all actions in a `project.yaml` via:
+:spiral_notepad: If we have additional actions,
+for instance, multiple data extractions or data extraction followed by analysis,
+we can also run all of the actions in a `project.yaml` via:
 
 `opensafely run run_all`
 
 This generates the output as before.
 
 :spiral_notepad: In this particular case,
-the two `opensafely` commands have the same effect:
-they run the same action,
-the action using ehrQL,
-in the `project.yaml`.
+we only have the single action in `project.yaml`.
+The two `opensafely` commands here have the same effect
+of running that single action.
  
 ## 3. On the OpenSAFELY platform, with real data
 
-In this case,
-this particular dataset definition is not intended to solve a useful problem,
+This particular dataset definition is not intended to solve a useful problem,
 and so we should not submit it to the platform to run.
 
-(TODO: do people typically run simple test studies on OpenSAFELY?) 
+(TODO: do people typically run simple test studies on OpenSAFELY?
+Or is this not done?) 
 
 When working on a useful dataset definition and project,
 when it is ready,
