@@ -32,11 +32,7 @@ then you should already have everything ready
 and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
 
 You will also need to be comfortable using the command line interface on your system.
-All the commands given here are to be entered at the command line and are indicated in code blocks:
-
-```
-This is a code block.
-```
+All the commands given here are to be entered at the command line.
 
 For Linux or macOS, this is usually provided by a program called Terminal.
 For Windows, this might be the Command Prompt, PowerShell or Anaconda Prompt,
