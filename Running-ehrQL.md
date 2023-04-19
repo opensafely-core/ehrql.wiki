@@ -147,8 +147,8 @@ patient_id,dmd_code
 ## A minimal project pipeline file
 
 This page is not intended to explain `project.yaml` pipeline files.
-Information on the `project.yaml` file is elsewhere (TODO: link).
 We will only use a very simple pipeline file here.
+:spiral_notepad: See the OpenSAFELY documentation for more on the [`project.yaml` pipeline](https://docs.opensafely.org/actions-pipelines/).
 
 What a pipeline file does is specify *actions* for OpenSAFELY to run.
 Actions are logical units of data extraction and analysis. 
