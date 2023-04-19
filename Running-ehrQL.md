@@ -309,7 +309,7 @@ You should see text displayed similar to this:
 ### The output file
 
 The output should be stored in the `outputs` directory as `dataset_definition.csv`.
-It should be identical to that shown in [above](#expected-outputs).
+It should be identical to that shown [above](#expected-output).
 
 ## 2. On your own computer: `opensafely run` with dummy data
 
@@ -371,7 +371,7 @@ extract_prescribed_pr1: Cleaning up container and volume
 ### The output file
 
 The output should be stored in the `outputs` directory as `dataset_definition.csv`.
-It should be identical to that shown in [above](#expected-outputs).
+It should be identical to that shown [above](#expected-output).
 
 ## 3. On the OpenSAFELY platform, running the `project.yaml` with real data
 
