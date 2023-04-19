@@ -223,12 +223,24 @@ opensafely exec databuilder:v0 dataset_definition.py
 
 ## `opensafely run` with dummy data
 
-:computer:
+:computer: Try running the commands below.
 
-TODO
+We can run the specific action via:
 
-`opensafely run tutorial_example`
+```sh
+opensafely run extract_prescribed_pr1
+```
 
+:spiral_notepad: We can also run all actions in a `project.yaml` via:
+
+`opensafely run run_all`
+
+In this case,
+the two `opensafely` commands have the same effect:
+there is only one action,
+the action using ehrQL,
+in the `project.yaml`.
+ 
 ## On the OpenSAFELY platform, with real data
 
 In this case,
