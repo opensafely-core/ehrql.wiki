@@ -105,7 +105,7 @@ To follow this tutorial, you need:
 * dummy data, to provide data to extract a population from when working locally
 
 :computer: Begin by creating a new directory on your computer that will hold the files that we will subsequently store.
-You could name the directory something like: `ehrql_installation_tutorial`
+You could name the directory something like: `ehrql-installation-tutorial`
 
 ## A minimal dataset definition
 
@@ -136,15 +136,51 @@ that is stored in your tutorial working directory.
 
 ## Dummy data
 
+:warning: This data is fictitious.
+
+:computer: Within your tutorial working directory, create a directory called `example-data`
+
+:spiral_notepad: While here we have provided an example to give deterministic output,
+it is possible to randomly generate your own dummy data. (TODO: add link to page.)
+
+TODO: change the data to use the TPP tables?
+
+### Patient table
+
+:computer: Copy and paste the dummy patient CSV data below into a file called `patients.csv`
+that is stored in the `example-data` directory.
+
 ```csv
-TODO
+patient_id,date_of_birth,sex
+1,1980-05-01,M
+2,2005-10-01,F
+3,1946-01-01,M
+4,1920-11-01,M
+5,2010-04-01,M
+6,1999-12-01,F
+7,2000-01-01,M
 ```
 
-:spiral_notepad: While here we have provided an example to give a deterministic output,
-it is possible to generate your own dummy data.
+### Prescriptions data
 
-:computer: Copy and paste the dummy data file into a file called TODO
-that is stored in your tutorial working directory.
+:computer: Copy and paste the dummy prescription CSV data into a file called `prescriptions.csv`
+that is stored in the `example-data` directory.
+
+:spiral_notepad: The `prescribed_dmd_code` values are entirely fictitious,
+and have no meaning.
+
+```csv
+patient_id,prescribed_dmd_code,processing_date
+1,pr1,2022-05-01
+1,pr2,2022-06-02
+2,pr3,2021-05-06
+3,pr1,2020-09-01
+4,pr1,2021-05-12
+5,pr2,2020-09-08
+5,pr1,2021-09-08
+6,pr4,2022-01-03
+7,pr3,2018-01-06
+```
 
 TODO: should we have two files/tables to show that's possible?
 
