@@ -1,5 +1,3 @@
-# Core concepts
-
 _no more than 7 concepts introduced_ 
 
 * 1: What is ehrQL?
