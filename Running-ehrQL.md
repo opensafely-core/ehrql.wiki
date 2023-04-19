@@ -83,7 +83,7 @@ and we can help you setup ehrQL
 
 To follow this tutorial, you need:
 
-* dummy data, to provide data to extract a population from when working locally
+* dummy data, to provide data to work with while developing your research code on your own computer
 * a `project.yaml` pipeline file, to specify the steps in an OpenSAFELY project
 * a dataset definition, to specify the population to extract
 
