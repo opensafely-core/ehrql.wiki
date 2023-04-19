@@ -5,5 +5,6 @@
   * ehrQL Documentation
     * [Core Concepts](https://github.com/opensafely-core/ehrql/wiki/Core-Concepts)
       * [How ehrQL fits with a full OpenSAFELY project](https://github.com/opensafely-core/ehrql/wiki/ehrQL-in-OpenSAFELY-Projects)
+      * [Dataset definition, patient population and features](https://github.com/opensafely-core/ehrql/wiki/Datasets,-Populations,-and-Features)
       * [How to run ehrQL](https://github.com/opensafely-core/ehrql/wiki/running-ehrql)
     * [Guidance for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/Guidance-for-existing-cohort-extractor-users)
