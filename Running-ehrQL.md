@@ -210,8 +210,11 @@ that is stored in your tutorial directory.
 
 ## Expected output
 
-When this dataset definition runs with this dummy data,
-the output should be:
+In the following section,
+we will run ehrQL to generate an output CSV.
+
+When the provided dataset definition is run with the provided dummy data,
+the output that should be created is the following `dataset_definition.csv`:
 
 ```csv
 patient_id,sex,was_prescribed_pr1
@@ -248,7 +251,7 @@ ehrql-installation-tutorial
 
 # Running ehrQL
 
-This tutorial will describe three options for running ehrQL to extract data:
+This tutorial describes three options for running ehrQL to extract data:
 
 1. Use `opensafely exec` to run a dataset definition
    *on your own computer with dummy data*
