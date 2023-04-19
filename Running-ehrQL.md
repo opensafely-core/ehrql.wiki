@@ -376,12 +376,10 @@ It should be identical to that shown [above](#expected-output).
 
 ## 3. On the OpenSAFELY platform, running the `project.yaml` with real data
 
-This particular dataset definition is not intended to solve a useful problem,
-and so we should not submit it to the platform to run.
+This particular dataset definition is not intended to solve a useful problem.
 
-When working on a useful dataset definition and project,
-when it is ready,
-you can run your project against real data by submitting the project to the OpenSAFELY jobs site.
+When working on a useful dataset definition and project for research,
+you can submit your project to run against real data via the OpenSAFELY jobs site.
 
 :warning: When running the dataset definition on the OpenSAFELY platform,
 we would not get the expected output as listed above.
