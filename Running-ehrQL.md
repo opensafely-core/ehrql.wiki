@@ -178,7 +178,7 @@ that is stored in your tutorial directory.
 
 :spiral_notepad: The `expectations` key is not used here by ehrQL,
 but, due to a current limitation of the existing `project.yaml` file format,
-is currently still required.
+is required.
 
 ## A minimal dataset definition
 
