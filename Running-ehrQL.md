@@ -71,8 +71,9 @@ Generate datasets in OpenSAFELY
 :question: Did this command run as expected for you?
 
 :heavy_check_mark: If you see the help text as above,
-then everything is setup correctly and you can continue with the rest of this tutorial.\
-:x: If this does not work or you get an error,
+then everything is setup correctly.
+You can continue with the rest of this tutorial.\
+:x: If you do not see similar help text to above or you get an error,
 please contact us
 and we can help you setup ehrQL
 (TODO: means of contact to be determined).
