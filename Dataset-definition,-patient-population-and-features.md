@@ -18,7 +18,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 from datetime import date
 
-# Create a variable with a date
+# Create a variable with a date for later use
 index_date = date(2023, 4, 1)
 
 # Instantiate an empty dataset
