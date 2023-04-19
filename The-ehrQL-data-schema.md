@@ -1,0 +1,104 @@
+# Background
+
+:hammer: We intend to add more information here.
+
+For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).
+
+# A very brief introduction to navigating the TPP schema
+
+## Tables
+
+* Each `class` with `@table` above it defines an ehrQL table.
+* We make a table available for use within ehrQL via an import statement.
+  For example, for the patients table, we use:
+  ```python
+  from databuilder.tables.beta.tpp import patients
+  ```
+ 
+## Frames and series
+
+* Frames are table-like things, with rows and columns.
+* Series are column-like things, containing a sequence of values.
+* A `class` defined with `PatientFrame` in its definition means …
+* A `class` defined with `EventFrame` in its definition means …
+
+## Columns as series
+
+* Attributes on each table class typically correspond to table columns,
+  and are defined as `Series`.
+* The data type for the column is specified inside the `Series()` expression.
+
+## Constraints on column values
+
+* There may be certain constraints on column values to ensure that all values are valid.
+
+# Example
+
+:warning: This is a worked example using a [snapshot in time of the code as of 2023-04-19](https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py).
+It may not represent the current schema.
+
+## Practice registrations
+
+https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py#L69-L100
+
+```
+@table
+class practice_registrations(EventFrame):
+    start_date = Series(datetime.date)
+    end_date = Series(datetime.date)
+    practice_pseudo_id = Series(int)
+    practice_stp = Series(
+        str,
+        constraints=[Constraint.Regex("E540000[0-9]{2}")],
+    )
+    practice_nuts1_region_name = Series(
+        str,
+        constraints=[
+            Constraint.Categorical(
+                [
+                    "North East",
+                    "North West",
+                    "Yorkshire and The Humber",
+                    "East Midlands",
+                    "West Midlands",
+                    "East",
+                    "London",
+                    "South East",
+                    "South West",
+                ]
+            ),
+        ],
+        description=(
+            "Name of the NUTS level 1 region of England to which the practice belongs.\n"
+            "For more information see:\n"
+            "https://www.ons.gov.uk/methodology/geography/ukgeographies/eurostat"
+        ),
+    )
+```
+
+From this code, we can deduce that:
+
+* The table is called `practice_registrations`
+* We would import this table into a dataset definition via:
+  ```python
+  from databuilder.tables.beta.tpp import practice_registrations
+  ```
+* It is an `EventFrame`.
+* It has five columns:
+  * `start_date`
+    * `datetime.date` type
+  * `end_date`
+    * `datetime.date` type
+  * `practice_pseudo_id`
+    * integer type
+  * `practice_stp`
+    * string type
+    * `practice_stp` has the constraint that the value must start `E540000`
+      and be followed by another two digits of 0-9.  
+  * `practice_nuts1_region_name`
+    * string type
+    * `practice_nuts1_region_name` has the constraint that it must match one of several names of UK geographical regions.
+      For example, `North East`.
+* If we use the above `import` statement in the dataset definition,
+  we can access columns by referring to the column as follows in this example:
+  `practice_registrations.start_date`
