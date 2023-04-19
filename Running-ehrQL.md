@@ -218,8 +218,13 @@ there are different ways to run the tutorial example.
 TODO
 
 ```sh
-opensafely exec databuilder:v0 dataset_definition.py
+opensafely exec databuilder:v0 "./dataset_definition.py" --dummy-tables "example-data/" --output "outputs/dataset_definition.csv"
 ```
+
+This runs the dataset definition directly with ehrQL,
+without the need for the `project.yaml` file.
+
+TODO: does this actually work? Get permissions errors, but that could be my Docker setup.
 
 ## `opensafely run` with dummy data
 
