@@ -212,13 +212,20 @@ This tutorial will describe three options for running ehrQL to extract data:
 :computer: Use the command below to run your dataset definition with ehrQL.
 
 ```sh
-opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "outputs/dataset_definition.csv"
+opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "./outputs/dataset_definition.csv.gz"
 ```
 
 This does not use the `project.yaml` file.
-The command directly runs the specified `dataset_definition.py`
 
 TODO: does this actually work? Get permissions errors, but that could be my Docker setup.
+
+### What each part of this command does:
+
+* `opensafely exec databuilder:v0` uses the OpenSAFELY CLI to run ehrQL.
+* `./dataset_definition.py` specifies the name of the dataset definition to use.
+* `generate-dataset` instructs ehrQL to generate a population output from the dataset definition.
+* `--dummy-tables "example-data/"` specifies that the dummy CSV data is in the `example-data/` directory
+* `--output "./outputs/dataset_definition.csv"` specifies the location of the output population CSV as being a file `dataset_definition.csv` stored in the `outputs` directory 
 
 ## 2. `opensafely run` with dummy data
 
