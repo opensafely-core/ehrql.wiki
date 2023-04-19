@@ -9,6 +9,7 @@ The dataset definitions are written in a language that runs on Python and was sp
 
 ## Minimal example dataset definition:
 
+> TODO: EXPLAIN THIS LINE BY LINE, SHOW HOW TO RUN THIS WITH `opensafely exec`
 
 ```python
 from databuilder.ehrql import Dataset
@@ -26,5 +27,7 @@ A valid dataset definition must contain a dataset assigned to the name dataset.
 In this case, we have assigned `Dataset()` to the variable `dataset`. 
 This creates an empty dataset. 
 In subsequent steps, we specify the data from the available data tables that we wish to add to the dataset.
+
+> TODO: ADD A NOTE THAT SAYS SOMETHING LIKE THIS
 
 > **Note** for researchers that are already familiar with earlier versions of OpenSAFELY. A *dataset definition* in  ehrQL is similar to a [*study definition*](https://docs.opensafely.org/study-def/#what-is-a-study-definition) in [cohort-extractor](https://docs.opensafely.org/actions-cohortextractor/).[OpenSAFELY data sources](https://docs.opensafely.org/data-sources/)
