@@ -103,7 +103,7 @@ Name the directory as `ehrql-installation-tutorial`
 
 :warning: This data is fictitious.
 
-:computer: Within your tutorial working directory, create a directory called `example-data`
+:computer: Within your tutorial directory, create a directory called `example-data`
 
 :spiral_notepad: While here we have provided an example to give deterministic output,
 it is possible to randomly generate your own dummy data. (TODO: add link to page.)
@@ -168,7 +168,7 @@ actions:
 ```
 
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
-that is stored in your tutorial working directory.
+that is stored in your tutorial directory.
 
 TODO: Can we ditch the expectations key entirely?
 It's unused.
@@ -198,7 +198,7 @@ dataset.was_prescribed_pr1 = (
 ```
 
 :computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
-that is stored in your tutorial working directory.
+that is stored in your tutorial directory.
 
 :spiral_notepad: This dataset definition selects patients that:
 
@@ -227,15 +227,23 @@ you will see that:
   if there are any rows with `pr1` in that data,
   then the value is `T` (true),
   otherwise the row is `F` (false)
-   
+
+# Check all the tutorial files are in the correct place
+
+Before continuing to run ehrQL,
+check that you have the following structure for your files.
+Below shows what the contents of the `ehrql-installation-tutorial` directory should look like:
+
+```
+ehrql-installation-tutorial
+├── dataset_definition.py
+├── example-data
+│   ├── patients.csv
+│   └── prescriptions.csv
+└── project.yaml
+```
+
 # Running ehrQL
-
-At this point, you should have:
-
-* a working directory for your tutorial, named `ehrql-installation-tutorial`
-* a `project.yaml` in that working directory
-* a `dataset_definition.py` in that working directory
-* a directory called `example-data` that contains `patients.csv` and `prescriptions.csv`
 
 This tutorial will describe three options for running ehrQL to extract data:
 
