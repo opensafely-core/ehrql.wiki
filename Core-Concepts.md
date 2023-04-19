@@ -27,4 +27,4 @@ _no more than 7 concepts introduced_
 * 5: How to run ehrQL
     * In just one concise line: write a dataset definition,
       and then use `opensafely-cli` to run the ehrQL in that dataset definition.
-    * See the [introductory guide to running ehrQL](running-ehrql).
+    * See the [tutorial example that introduces how to run ehrQL](running-ehrql).
