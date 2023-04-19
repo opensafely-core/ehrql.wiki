@@ -102,7 +102,7 @@ Name the directory as `ehrql-installation-tutorial`
 
 :warning: This data is fictitious.
 
-:computer: Within your tutorial directory, create a directory called `example-data`
+:computer: Within your `ehrql-installation-tutorial` directory, create a directory called `example-data`
 
 :spiral_notepad: While here we have provided an example to give deterministic output,
 it is possible to randomly generate your own dummy data. (TODO: add link to page.)
