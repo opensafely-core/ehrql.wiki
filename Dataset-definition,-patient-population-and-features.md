@@ -21,6 +21,8 @@ dataset.age = date(2023, 4, 1) - patients.date_of_birth.year
 dataset.define_population(dataset.age >= 45)
 ```
 
+> TODO: ADD ONE MORE EXAMPLE WITH DATA FROM A DIFFERENT TABLE
+
 ## Specifying patient population and features of a dataset
 
 A valid dataset definition must contain a dataset assigned to the name dataset. 
