@@ -2,7 +2,9 @@
 
 _no more than 7 concepts introduced_ 
 
-* 1: ehrQL is a Python-based query language for electronic health record (EHR) data which you can run in openSAFELY to return a file with one row per patient and one column per feature of interest (e.g. age, BMI, number of prescriptions of a particular drug...)
+* 1: What is ehrQL?
+    * ehrQL is a Python-based query language for electronic health record (EHR) data.
+    * You run ehrQL in OpenSAFELY to query data and produce an output file with one row per patient and one column per feature of interest. Columns might be variables such as: age, BMI, number of prescriptions of a particular drug.
 
 * 2: What data can I access through ehrQL?
     * Primary care EHR data such as [patient demographics](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L27-L58), [medication events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L167-L170), [other clinical events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L159-L163)
