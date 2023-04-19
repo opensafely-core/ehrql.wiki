@@ -182,11 +182,6 @@ patient_id,prescribed_dmd_code,processing_date
 7,pr3,2018-01-06
 ```
 
-TODO: should we have two files/tables to show that's possible?
-
-TODO: should we describe how to generate dummy data here?
-Or point to a relevant page?
-
 # Ways to run the tutorial example
 
 As mentioned above,
