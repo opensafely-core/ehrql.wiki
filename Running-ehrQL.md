@@ -179,7 +179,7 @@ that is stored in your `ehrql-installation-tutorial` directory.
 but, due to a current limitation of the existing `project.yaml` file format,
 is required.
 
-:spiral_notepad: The command being run is [[explained in full below|#1-on-your-own-computer-running-opensafely-exec-with-dummy-data]].
+:spiral_notepad: The command being run is [[explained in full below|#running-ehrql]].
  
 ## A minimal dataset definition
 
