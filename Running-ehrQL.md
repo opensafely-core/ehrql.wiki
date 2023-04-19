@@ -16,7 +16,7 @@ you will learn how to:
 * create a minimal OpenSAFELY project that uses ehrQL
 * run OpenSAFELY projects that use ehrQL
 
-Read through and complete the steps marked with this computer icon: :computer:
+The computer icon: :computer: indicates instructions for you to follow on your computer.\
 Text next to a :spiral_notepad: icon indicates extra information.
 
 # Prerequisites to follow this tutorial
