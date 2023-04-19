@@ -204,9 +204,23 @@ When this dataset definition runs with this dummy data,
 the output should look like this below:
 
 ```csv
-TODO
+patient_id,sex,was_prescribed_pr1
+2,F,F
+5,M,T
+7,M,F
 ```
 
+If you refer back to the dummy data,
+you will see that:
+
+* the patients are those with a date of birth of 2000 or later
+* the `was_prescribed_pr1` value is based on
+  whether there are any rows with a `prescribed_dmd_code` of `pr1`
+  in the `prescriptions.csv`;
+  if there are any rows with `pr1` in that data,
+  then the value is `T` (true),
+  otherwise the row is `F` (false)
+   
 # Running ehrQL
 
 This tutorial will describe three options for running ehrQL to extract data:
