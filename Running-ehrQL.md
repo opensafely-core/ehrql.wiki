@@ -376,7 +376,8 @@ extract_medication_code_123456: Cleaning up container and volume
 :spiral_notepad: Some of the middle lines of this log have been omitted.
 
 :spiral_notepad: The `extract_medication_code_123456.log` file in the `metadata` directory contains the ehrQL logs
-that we saw when running `opensafely exec databuilder:v0.
+that we saw when running `opensafely exec databuilder:v0`,
+along with some additional information.
 
 ### The output file
 
