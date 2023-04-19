@@ -179,7 +179,7 @@ that is stored in your `ehrql-installation-tutorial` directory.
 but, due to a current limitation of the existing `project.yaml` file format,
 is required.
 
-:spiral_notepad: The command being run is explained below.
+:spiral_notepad: The command being run is [[explained in full below|#1-on-your-own-computer-running-opensafely-exec-with-dummy-data]].
  
 ## A minimal dataset definition
 
@@ -297,6 +297,7 @@ TODO: does this actually work? Get permissions errors, but that could be my Dock
 * `"./dataset_definition.py"` specifies the name of the dataset definition to use.
 * `generate-dataset` instructs ehrQL to generate a population output from the dataset definition.
 * `--dummy-tables "example-data/"` specifies that the dummy CSV input data is in the `example-data/` directory
+  * :spiral_notepad: If the `--dummy-tables` option is omitted, randomly generated data will be used instead.
 * `--output "./outputs/dataset_definition.csv"` specifies the location of the output population CSV
   as the file `dataset_definition.csv` stored in the `outputs` directory 
 
