@@ -152,6 +152,13 @@ This page is not intended to explain `project.yaml` pipeline files.
 Information on the `project.yaml` file is elsewhere (TODO: link).
 We will only use a very simple pipeline file here.
 
+What a pipeline file does is specify *actions* for OpenSAFELY to run.
+Actions are logical units of data extraction and analysis. 
+
+:spiral_notepad: See the OpenSAFELY documentation for [more explanation of actions](https://docs.opensafely.org/actions-intro/).
+
+For this pipeline file, we specify a single action to run the example ehrQL dataset definition:
+
 ```yaml
 version: "3.0"
 
@@ -169,13 +176,9 @@ actions:
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
 that is stored in your tutorial directory.
 
-What this pipeline file does is specify actions to run.
-For this pipeline file, we specify a single action that will run ehrQL dataset definition.
- 
-:spiral_notepad: See the OpenSAFELY documentation for [more explanation of actions](https://docs.opensafely.org/actions-intro/).
-
-:spiral_notepad: The expectations key is not used here by ehrQL,
-but is currently required due to a current limitation of the `project.yaml` file format. 
+:spiral_notepad: The `expectations` key is not used here by ehrQL,
+but, due to a current limitation of the existing `project.yaml` file format,
+is currently still required.
 
 ## A minimal dataset definition
 
@@ -223,7 +226,7 @@ patient_id,sex,was_prescribed_pr1
 7,M,F
 ```
 
-If you refer back to the dummy data,
+If you refer back to the dummy data CSVs for patients and prescriptions,
 you will see that:
 
 * the patients are those with a date of birth of 2000 or later
@@ -264,12 +267,14 @@ This tutorial describes three options for running ehrQL to extract data:
    *on the OpenSAFELY platform, with real data*
      * This is when your project is ready to be submitted.
 
-## 1. `opensafely exec` with dummy data
+## 1. On your own computer: running `opensafely exec` with dummy data
 
 `opensafely exec` does not require a `project.yaml`
-Instead, we specify the full ehrQL command at the command-line.
+Instead, we specify the full ehrQL command at the command-line,
+just as we did in the `project.yaml`.
 
-:computer: From the tutorial working directory, use the command below to run your dataset definition with ehrQL.
+:computer: From the `ehrql-installation-tutorial` directory,
+use the command below to run your dataset definition with ehrQL.
 
 ```sh
 opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "./outputs/dataset_definition.csv"
@@ -307,34 +312,36 @@ You should see text displayed similar to this:
 The output should be stored in the `outputs` directory as `dataset_definition.csv`.
 It should be identical to that shown in [above](#expected-outputs).
 
-## 2. `opensafely run` with dummy data
+## 2. On your own computer: `opensafely run` with dummy data
 
 In the `project.yaml`,
 the specific action for extracting the data is called `extract_prescribed_pr1`.
+We can run the specific action via `opensafely run`.
 
-We can run the specific action via:
+:computer: From the `ehrql-installation-tutorial` directory,
+use the command below to run the specific ehrQL action
+that we created in `project.yaml`:
 
 ```sh
 opensafely run extract_prescribed_pr1
 ```
 
-:computer: From the tutorial working directory, try running that `opensafely` command.
 
 :spiral_notepad: If we have additional actions,
 for instance, multiple data extractions or data extraction followed by analysis,
-we can also run all of the actions in a `project.yaml` via:
+we can also run *all* of the actions in a `project.yaml`.
+
+:computer: From the `ehrql-installation-tutorial` directory,
+use the command below to run all of the actions
+in `project.yaml`:
 
 ```sh
 opensafely run run_all
 ```
 
-This generates the output as before.
-
-:computer: From the tutorial working directory, try running that `opensafely` command.
-
 :spiral_notepad: In this particular case,
-we only have the single action in `project.yaml`.
-The two `opensafely` commands here have the same effect
+we only have a single action in `project.yaml`.
+The two `opensafely run` commands therefore have the same effect
 of running that single action.
 
 ### What you should see
@@ -367,7 +374,7 @@ extract_prescribed_pr1: Cleaning up container and volume
 The output should be stored in the `outputs` directory as `dataset_definition.csv`.
 It should be identical to that shown in [above](#expected-outputs).
 
-## 3. On the OpenSAFELY platform, with real data
+## 3. On the OpenSAFELY platform, running the `project.yaml` with real data
 
 This particular dataset definition is not intended to solve a useful problem,
 and so we should not submit it to the platform to run.
