@@ -68,7 +68,7 @@ Generate datasets in OpenSAFELY
 …
 ```
 
-:question: Did this command run as expected for you?
+:computer: Check the output that you saw.
 
 :heavy_check_mark: If you see the help text as above,
 then everything is setup correctly.
