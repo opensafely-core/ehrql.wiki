@@ -14,4 +14,7 @@ This page should link to concepts that relate to explaining ehrQL from the persp
 * The goal is to make ehrQL a complete replacement for cohort-extractor.
 * ehrQL can already be used to complete many of the kinds of data query extraction that cohort-extractor was used for.
 * However, development is still ongoing.
-    * Some features 
+    * Some features
+
+# Why is ehrQL being developed?
+…
