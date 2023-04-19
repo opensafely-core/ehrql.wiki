@@ -30,8 +30,8 @@ If you are already working on OpenSAFELY projects using cohort-extractor,
 then you should already have everything ready
 and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
 
-You will also need to be comfortable using the command line interface on your system.
-All the commands given here are to be entered at the command line.
+You will also need to be comfortable using the command-line interface on your system.
+All the commands given here are to be entered at the command-line.
 
 For Linux or macOS, this is usually provided by a program called Terminal.
 For Windows, this might be the Command Prompt, PowerShell or Anaconda Prompt,
@@ -50,7 +50,7 @@ Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation
 Before we start working through any examples,
 we will ensure that you have everything ready to run ehrQL.
 
-:computer: At the command line, run:
+:computer: At the command-line, run:
 
 ```sh
 opensafely exec databuilder:v0
@@ -266,6 +266,9 @@ This tutorial describes three options for running ehrQL to extract data:
 
 ## 1. `opensafely exec` with dummy data
 
+`opensafely exec` does not require a `project.yaml`
+Instead, we specify the full ehrQL command at the command-line.
+
 :computer: From the tutorial working directory, use the command below to run your dataset definition with ehrQL.
 
 ```sh
@@ -273,8 +276,6 @@ opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dumm
 ```
 
 TODO: should we refer to `.csv.gz` files instead of `.csv`?
-
-This does not use the `project.yaml` file.
 
 TODO: does this actually work? Get permissions errors, but that could be my Docker setup.
 
