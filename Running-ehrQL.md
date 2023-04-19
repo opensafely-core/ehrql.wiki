@@ -241,8 +241,10 @@ This tutorial will describe three options for running ehrQL to extract data:
 :computer: Use the command below to run your dataset definition with ehrQL.
 
 ```sh
-opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "./outputs/dataset_definition.csv.gz"
+opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "./outputs/dataset_definition.csv"
 ```
+
+TODO: should we refer to `.csv.gz` files instead of `.csv`?
 
 This does not use the `project.yaml` file.
 
