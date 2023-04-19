@@ -345,7 +345,8 @@ of running that single action.
 
 ### What you should see
 
-You should see text displayed similar to this:
+For both `opensafely run` commands, 
+you should see text displayed similar to this:
 
 ```
 Running actions: extract_prescribed_pr1
