@@ -223,6 +223,13 @@ you will see that:
    
 # Running ehrQL
 
+At this point, you should have:
+
+* a working directory for your tutorial
+* a `project.yaml` in that working directory
+* a `dataset_definition.py` in that working directory
+* a directory called `example-data` that contains `patients.csv` and `prescriptions.csv`
+
 This tutorial will describe three options for running ehrQL to extract data:
 
 1. Use `opensafely exec` to run a dataset definition
@@ -238,7 +245,7 @@ This tutorial will describe three options for running ehrQL to extract data:
 
 ## 1. `opensafely exec` with dummy data
 
-:computer: Use the command below to run your dataset definition with ehrQL.
+:computer: From the tutorial working directory, use the command below to run your dataset definition with ehrQL.
 
 ```sh
 opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "./outputs/dataset_definition.csv"
@@ -261,8 +268,6 @@ TODO: does this actually work? Get permissions errors, but that could be my Dock
 
 ## 2. `opensafely run` with dummy data
 
-:computer: Try running the commands below.
-
 In the `project.yaml`,
 the specific action for extracting the data is called `extract_prescribed_pr1`.
 
@@ -272,13 +277,19 @@ We can run the specific action via:
 opensafely run extract_prescribed_pr1
 ```
 
+:computer: From the tutorial working directory, try running that `opensafely` command.
+
 :spiral_notepad: If we have additional actions,
 for instance, multiple data extractions or data extraction followed by analysis,
 we can also run all of the actions in a `project.yaml` via:
 
-`opensafely run run_all`
+```sh
+opensafely run run_all
+```
 
 This generates the output as before.
+
+:computer: From the tutorial working directory, try running that `opensafely` command.
 
 :spiral_notepad: In this particular case,
 we only have the single action in `project.yaml`.
