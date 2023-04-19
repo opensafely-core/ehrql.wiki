@@ -105,7 +105,7 @@ Name the directory as `ehrql-installation-tutorial`
 :computer: Within your `ehrql-installation-tutorial` directory, create a directory called `example-data`
 
 :spiral_notepad: While here we have provided an example to give deterministic output,
-it is possible to randomly generate your own dummy data. (TODO: add link to page.)
+it is possible to randomly generate your own dummy data.
 
 ### Patient table
 
@@ -114,13 +114,13 @@ that is stored in the `example-data` directory.
 
 ```csv
 patient_id,date_of_birth,sex
-1,1980-05-01,M
-2,2005-10-01,F
-3,1946-01-01,M
-4,1920-11-01,M
-5,2010-04-01,M
-6,1999-12-01,F
-7,2000-01-01,M
+1,1980-05-01,male
+2,2005-10-01,female
+3,1946-01-01,male
+4,1920-11-01,male
+5,2010-04-01,male
+6,1999-12-01,female
+7,2000-01-01,male
 ```
 
 ### Medications table
@@ -179,6 +179,8 @@ that is stored in your `ehrql-installation-tutorial` directory.
 but, due to a current limitation of the existing `project.yaml` file format,
 is required.
 
+:spiral_notepad: The command being run is explained below.
+ 
 ## A minimal dataset definition
 
 Dataset definitions are written in the Python language.
@@ -186,7 +188,8 @@ Dataset definitions are written in the Python language.
 We will only use a very simple dataset definition here.
 This page is not intended to explain dataset definitions.
 
-:spiral_notepad: For more on understanding dataset definitions, [[see our explanation|Dataset-definition,-patient-population-and-features]]
+:spiral_notepad: There is a [[further explanation of dataset definitions|Dataset-definition,-patient-population-and-features]]
+that you can refer to.
 
 ```py
 from databuilder.codes import DMDCode
@@ -223,10 +226,10 @@ When the provided dataset definition is run with the provided dummy data,
 the output that should be created is the following `dataset_definition.csv`:
 
 ```csv
-patient_id,sex,was_prescribed_item_123456                                                                
-2,F,F                                                                                                    
-5,M,T   
-7,M,F
+patient_id,sex,was_prescribed_item_123456
+2,female,F
+5,male,T
+7,male,F
 ```
 
 Refer back to the dummy data CSVs for patients and medications.
