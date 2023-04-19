@@ -1,3 +1,5 @@
+# Using the ehrQL wiki
+
 This wiki currently contains two sections:
 
 * a draft of the ehrQL documentation *for ehrQL users*
