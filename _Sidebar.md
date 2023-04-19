@@ -9,7 +9,7 @@
       * [How ehrQL fits with a full OpenSAFELY project](https://github.com/opensafely-core/ehrql/wiki/ehrQL-in-OpenSAFELY-Projects)
       * [How to run ehrQL](https://github.com/opensafely-core/ehrql/wiki/running-ehrql)
     * More ehrQL details
-      * [Data schema](https://github.com/opensafely-core/ehrql/wiki/Data-schema)
+      * [The ehrQL data schema](https://github.com/opensafely-core/ehrql/wiki/The-ehrQL-data-schema)
       * [ehrQL examples](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples)
       * [Guidance for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/Guidance-for-existing-cohort-extractor-users)
       * [Limitations and development expectations](https://github.com/opensafely-core/ehrql/wiki/Limitations-and-development-expectations)
