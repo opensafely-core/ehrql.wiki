@@ -169,9 +169,13 @@ actions:
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
 that is stored in your tutorial directory.
 
-TODO: Can we ditch the expectations key entirely?
-It's unused.
-Otherwise, we can just highlight that this is vestigial.
+What this pipeline file does is specify actions to run.
+For this pipeline file, we specify a single action that will run the dataset definition.
+ 
+:spiral_notepad: See the OpenSAFELY documentation for [more explanation of actions](https://docs.opensafely.org/actions-intro/).
+
+:spiral_notepad: The expectations key is not used here by ehrQL,
+but is currently required due to a current limitation of the `project.yaml` file format. 
 
 ## A minimal dataset definition
 
