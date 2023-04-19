@@ -104,8 +104,10 @@ Name the directory as `ehrql-installation-tutorial`
 
 :computer: Within your `ehrql-installation-tutorial` directory, create a directory called `example-data`
 
-:spiral_notepad: While here we have provided an example to give deterministic output,
-it is possible to randomly generate your own dummy data.
+:spiral_notepad: We have provided dummy data to give deterministic and reproducible output.
+If no dummy data is provided,
+ehrQL [[randomly generates dummy data|ehrQL-in-OpenSAFELY-Projects#dummy-data]]
+and runs the dataset definition against that data.
 
 ### Patient table
 
