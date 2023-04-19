@@ -1,4 +1,4 @@
-This page should detail how to get support with ehrQL.
+:hammer: This page should detail how to get support with ehrQL.
 
 This could be via:
 
