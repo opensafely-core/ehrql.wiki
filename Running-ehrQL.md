@@ -42,7 +42,7 @@ Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation
 # Check that you can run ehrQL
 
 Before we start working through any examples,
-we can ensure that we have everything ready to run ehrQL.
+we will ensure that you have everything ready to run ehrQL.
 
 :computer: At the command line, run:
 
