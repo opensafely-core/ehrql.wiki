@@ -35,6 +35,7 @@ You will also need to be comfortable using the command line interface on your sy
 All the commands given here are to be entered at the command line and are indicated in code blocks:
 
 ```
+This is a code block.
 ```
 
 For Linux or macOS, this is usually provided by a program called Terminal.
