@@ -13,8 +13,7 @@ you will learn how to:
 
 * setup ehrQL on your own computer
 * check that ehrQL is working correctly
-* create a minimal OpenSAFELY project that uses ehrQL
-* run OpenSAFELY projects that use ehrQL
+* run ehrQL dataset definitions against dummy data to generate output populations
 
 The computer icon :computer: indicates instructions for you to follow on your computer.\
 The notepad icon :spiral_notepad: indicates additional information.
