@@ -162,10 +162,23 @@ Information on the `project.yaml` file is elsewhere (TODO: link).
 We will only use a very simple pipeline file here.
 
 ```yaml
-TODO
+version: "3.0"
+
+expectations:
+  population_size: 3000
+
+actions:
+  extract_prescribed_pr1:
+    run: databuilder:v0 generate-dataset "./dataset_definition.py" --dummy-tables "example-data/" --output "outputs/dataset_definition.csv"
+    outputs:
+      highly_sensitive:
+        population: outputs/dataset_definition.csv
 ```
+
 :computer: Copy and paste the project pipeline file into a file called `project.yaml`
 that is stored in your tutorial working directory.
+
+TODO: can we ditch the expectations key entirely? It's unused.
 
 ## A minimal dataset definition
 
@@ -176,7 +189,18 @@ We will only use a very simple dataset definition here.
 :spiral_notepad: Dataset definitions are written in the Python language.
 
 ```py
-TODO
+from databuilder.ehrql import Dataset
+from databuilder.tables.examples.tutorial import patients, prescriptions
+
+dataset = Dataset()
+
+year_of_birth = patients.date_of_birth.year
+dataset.define_population(year_of_birth >= 2000)
+
+dataset.sex = patients.sex
+dataset.was_prescribed_pr1 = (
+    prescriptions.where(prescriptions.prescribed_dmd_code == "pr1").exists_for_patient()
+)
 ```
 
 :computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
