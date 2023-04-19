@@ -1,4 +1,4 @@
-# Core Concepts
+# Core concepts
 
 _no more than 7 concepts introduced_ 
 
