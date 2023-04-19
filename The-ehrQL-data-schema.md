@@ -4,6 +4,10 @@
 
 **For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).**
 
+The below text briefly explains how you might use that source code to know what you can access in which table.
+This is not ideal,
+but it is not as daunting as it sounds.
+
 ## Tables
 
 * Each `class` with `@table` above it defines an ehrQL table.
