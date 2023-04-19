@@ -97,7 +97,7 @@ To follow this tutorial, you need:
 * a dataset definition, to specify the population to extract
 
 :computer: Begin by creating a new directory on your computer that will hold the files that we will subsequently store.
-You could name the directory something like: `ehrql-installation-tutorial`
+Name the directory as `ehrql-installation-tutorial`
 
 ## Dummy data
 
@@ -232,7 +232,7 @@ you will see that:
 
 At this point, you should have:
 
-* a working directory for your tutorial
+* a working directory for your tutorial, named `ehrql-installation-tutorial`
 * a `project.yaml` in that working directory
 * a `dataset_definition.py` in that working directory
 * a directory called `example-data` that contains `patients.csv` and `prescriptions.csv`
