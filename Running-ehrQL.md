@@ -78,8 +78,10 @@ please contact us
 and we can help you setup ehrQL
 (TODO: means of contact to be determined).
 
-
 # Required files for this tutorial
+
+To use ehrQL,
+you write a *dataset definition* that specifies a population to extract from data.
 
 To follow this tutorial, you need:
 
@@ -197,9 +199,6 @@ that is stored in your tutorial working directory.
 * have any recorded prescribed code of `pr1`
 
 # Running ehrQL
-
-To use ehrQL,
-you write a *dataset definition* that specifies a population to extract from data.
 
 This tutorial will describe three options for running ehrQL to extract data:
 
