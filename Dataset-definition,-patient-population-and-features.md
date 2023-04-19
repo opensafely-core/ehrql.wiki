@@ -32,7 +32,7 @@ dataset.age = index_date - patients.date_of_birth.year
 dataset.define_population(dataset.age >= 45)
 ```
 
-> TODO: ADD ONE MORE EXAMPLE WITH DATA FROM A DIFFERENT TABLE
+In your OpenSAFELY project this dataset definition would be located in your `analysis/` subfolder in a file named `dataset_definition.py`.
 
 ## Specifying patient population and features of a dataset
 
