@@ -1,1 +1,0 @@
-# ehrQL's data schema
