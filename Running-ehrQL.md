@@ -198,6 +198,15 @@ that is stored in your tutorial working directory.
 * have a year of birth of 2000 or later
 * have any recorded prescribed code of `pr1`
 
+## Expected output
+
+When this dataset definition runs with this dummy data,
+the output should look like this below:
+
+```csv
+TODO
+```
+
 # Running ehrQL
 
 This tutorial will describe three options for running ehrQL to extract data:
