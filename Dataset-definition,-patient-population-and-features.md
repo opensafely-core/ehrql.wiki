@@ -37,9 +37,15 @@ In your OpenSAFELY project this dataset definition would be located in your `ana
 ## Specifying patient population and features of a dataset
 
 A valid dataset definition must contain a dataset assigned to the name dataset. 
-In this case, we have assigned `Dataset()` to the variable `dataset`. 
+In the example above, we have assigned `Dataset()` to the variable `dataset`. 
 This creates an empty dataset. 
 In subsequent steps, we specify the data from the available data tables that we wish to add to the dataset.
 For simplicity we only calculate the age of a patient here.
 However, you can access features from multiple tables (see [here](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py) for an overview) from the same dataset definition.
 For example, in your dataset definition you can use features from the patients, clinical events, medications, or hospital admissions tables.
+
+## Summary
+
+- **Dataset definition**: `dataset = Dataset()` A dataset is a container for population(s) and features? 
+- **Patient features**: These could be demographic or clinical characteristics (e.g., age, medications, hospital admissions, death) that can be defined in ehrQL using the available data (see [here](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py))
+- **Patient population**: The final population for further analysis can be specified using `dataset.define_population(criterion_1, criterion_2)`. In the example above we only use the specify that patients need to be aged 45 or older but it is possible to add multiple criteria here (e.g., patients with a hospital admission and a specific clinical diagnosis). 
