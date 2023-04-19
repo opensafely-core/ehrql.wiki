@@ -270,13 +270,13 @@ opensafely run extract_prescribed_pr1
 
 :spiral_notepad: We can also run all actions in a `project.yaml` via:
 
-This generates the output as before.
-
 `opensafely run run_all`
 
-In this case,
+This generates the output as before.
+
+:spiral_notepad: In this particular case,
 the two `opensafely` commands have the same effect:
-there is only one action,
+they run the same action,
 the action using ehrQL,
 in the `project.yaml`.
  
