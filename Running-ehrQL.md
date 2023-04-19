@@ -165,9 +165,10 @@ TODO: can we ditch the expectations key entirely? It's unused.
 
 ## A minimal dataset definition
 
+We will only use a very simple dataset definition here.
 This page is not intended to explain dataset definitions.
 Information on dataset definitions is elsewhere (TODO: link).
-We will only use a very simple dataset definition here.
+There is a brief explanation of what the dataset definition does below.
 
 :spiral_notepad: Dataset definitions are written in the Python language.
 
@@ -180,7 +181,6 @@ dataset = Dataset()
 year_of_birth = patients.date_of_birth.year
 dataset.define_population(year_of_birth >= 2000)
 
-dataset.sex = patients.sex
 dataset.was_prescribed_pr1 = (
     prescriptions.where(prescriptions.prescribed_dmd_code == "pr1").exists_for_patient()
 )
@@ -188,6 +188,11 @@ dataset.was_prescribed_pr1 = (
 
 :computer: Copy and paste the dataset definition above a file called `dataset_definition.py`
 that is stored in your tutorial working directory.
+
+:spiral_notepad: This dataset definition selects patients that:
+
+* have a year of birth of 2000 or later
+* have any recorded prescribed code of `pr1`
 
 # Running ehrQL
 
