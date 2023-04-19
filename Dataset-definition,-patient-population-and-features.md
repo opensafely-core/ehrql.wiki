@@ -13,6 +13,7 @@ The dataset definitions are written in a language that runs on Python and was sp
 
 ```python
 from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
 from datetime import date
 
 dataset = Dataset()
