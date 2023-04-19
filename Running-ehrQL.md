@@ -339,6 +339,8 @@ of running that single action.
 
 ### What you should see
 
+You should see text displayed similar to this:
+
 ```
 Running actions: extract_prescribed_pr1
 
@@ -357,6 +359,8 @@ extract_prescribed_pr1: Cleaning up container and volume
    outputs:
      outputs/dataset_definition.csv  - highly_sensitive
 ```
+
+:spiral_notepad: Some of the middle lines of this log have been omitted.
 
 ### The output file
 
