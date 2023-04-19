@@ -52,7 +52,7 @@ we will ensure that you have everything ready to run ehrQL.
 
 :computer: At the command-line, run:
 
-```sh
+```
 opensafely exec databuilder:v0
 ```
 
@@ -275,7 +275,7 @@ just as we did in the `project.yaml`.
 :computer: From the `ehrql-installation-tutorial` directory,
 use the command below to run your dataset definition with ehrQL.
 
-```sh
+```
 opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dummy-tables "example-data/" --output "./outputs/dataset_definition.csv"
 ```
 
@@ -321,7 +321,7 @@ We can run the specific action via `opensafely run`.
 use the command below to run the specific ehrQL action
 that we created in `project.yaml`:
 
-```sh
+```
 opensafely run extract_prescribed_pr1
 ```
 
@@ -334,7 +334,7 @@ we can also run *all* of the actions in a `project.yaml`.
 use the command below to run all of the actions
 in `project.yaml`:
 
-```sh
+```
 opensafely run run_all
 ```
 
