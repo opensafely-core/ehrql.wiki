@@ -225,7 +225,8 @@ In the following section,
 we will run ehrQL to generate an output CSV.
 
 When the provided dataset definition is run with the provided dummy data,
-the output that should be created is the following `dataset_definition.csv`:
+the output should be created for you in the `outputs` directory.
+The output filename is `dataset_definition.csv` and the content should be as follows:
 
 ```csv
 patient_id,sex,was_prescribed_item_123456
@@ -233,6 +234,8 @@ patient_id,sex,was_prescribed_item_123456
 5,male,T
 7,male,F
 ```
+
+### Explanation of the output
 
 Refer back to the dummy data CSVs for patients and medications.
 You will see that:
