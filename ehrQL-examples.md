@@ -1,65 +1,68 @@
 ## Finding patient demographics
 
 ### Finding each patient's age
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import patients
-
-        dataset = Dataset()
-        dataset.age = patients.age_on("2023-01-01")
+dataset = Dataset()
+dataset.age = patients.age_on("2023-01-01")
+```
 
 Alternatives:
+```python
+from datetime import date
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
 
-        from datetime import date
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import patients
-
-        dataset = Dataset()
-        dataset.age = patients.age_on(date(2023, 1, 1))
+dataset = Dataset()
+dataset.age = patients.age_on(date(2023, 1, 1))
+```
 
 Or:
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import patients
-
-        start_date = "2023-01-01"
-        dataset = Dataset()
-        dataset.age = patients.age_on(start_date)
-
+start_date = "2023-01-01"
+dataset = Dataset()
+dataset.age = patients.age_on(start_date)
+```
 
 ### Finding each patient's age band
+```python
+from databuilder.ehrql import Dataset, case, when
+from databuilder.tables.beta.tpp import patients
 
-        from databuilder.ehrql import Dataset, case, when
-        from databuilder.tables.beta.tpp import patients
-
-        dataset = Dataset()
-        age = patients.age_on("2023-01-01")
-        dataset.age_band = case(
-            when(age < 20).then("0-19"),
-            when(age < 40).then("20-39"),
-            when(age < 60).then("40-59"),
-            when(age < 80).then("60-79"),
-            when(age >= 80).then("80+"),
-            default="missing",
-        )
-
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.age_band = case(
+        when(age < 20).then("0-19"),
+        when(age < 40).then("20-39"),
+        when(age < 60).then("40-59"),
+        when(age < 80).then("60-79"),
+        when(age >= 80).then("80+"),
+        default="missing",
+)
+```
 
 ### Finding each patient's date of birth
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import patients
-
-        dataset = Dataset()
-        dataset.date_of_birth = patients.date_of_birth
-
+dataset = Dataset()
+dataset.date_of_birth = patients.date_of_birth
+```
 
 ### Finding each patient's date of death
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import patients
-
-        dataset = Dataset()
-        dataset.date_of_death = patients.date_of_death
+dataset = Dataset()
+dataset.date_of_death = patients.date_of_death
+```
 
 Note that this value comes from the patient's EHR record.
 
@@ -71,12 +74,13 @@ See XXX.
 
 
 ### Finding each patient's sex
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import patients
-
-        dataset = Dataset()
-        dataset.sex = patients.sex
+dataset = Dataset()
+dataset.sex = patients.sex
+```
 
 The possible values are "female", "male", "intersex", and "unknown".
 
@@ -90,12 +94,13 @@ This is more complicated.  TODO.
 ## Finding attributes related to each patient's address as of a given date
 
 ### Finding each patient's IMD rank
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import addresses
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import addresses
-
-        dataset = Dataset()
-        dataset.imd = addresses.for_patient_on("2023-01-01").imd_rounded
+dataset = Dataset()
+dataset.imd = addresses.for_patient_on("2023-01-01").imd_rounded
+```
 
 The original IMD ranking is rounded to the nearest 100.
 The rounded IMD ranking ranges from 0 to 32,800.
@@ -104,31 +109,33 @@ See [this code comment](XXX) about how we choose one address if a patient has mu
 
 
 ### Finding each patient's IMD band
+```python
+from databuilder.ehrql import Dataset, case, when
+from databuilder.tables.beta.tpp import addresses
 
-        from databuilder.ehrql import Dataset, case, when
-        from databuilder.tables.beta.tpp import addresses
-
-        dataset = Dataset()
-        imd = addresses.for_patient_on("2023-01-01").imd_rounded
-        dataset.imd_band = case(
-            when(imd < 32844 * 1 / 5).then("1 (most deprived)"),
-            when(imd < 32844 * 2 / 5).then("2"),
-            when(imd < 32844 * 3 / 5).then("3"),
-            when(imd < 32844 * 4 / 5).then("4"),
-            when(imd < 32844 * 5 / 5).then("5 (least deprived)"),
-            default="unknown"
-        )
+dataset = Dataset()
+imd = addresses.for_patient_on("2023-01-01").imd_rounded
+dataset.imd_band = case(
+        when(imd < 32844 * 1 / 5).then("1 (most deprived)"),
+        when(imd < 32844 * 2 / 5).then("2"),
+        when(imd < 32844 * 3 / 5).then("3"),
+        when(imd < 32844 * 4 / 5).then("4"),
+        when(imd < 32844 * 5 / 5).then("5 (least deprived)"),
+        default="unknown"
+)
+```
 
 (Is this a candidate for a method on addresses?)
 
 
 ### Finding each patient's rural/urban classification
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import addresses
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import addresses
-
-        dataset = Dataset()
-        dataset.rural_urban = addresses.for_patient_on("2023-01-01").rural_urban_classification
+dataset = Dataset()
+dataset.rural_urban = addresses.for_patient_on("2023-01-01").rural_urban_classification
+```
 
 The meaning of this value is as follows:
 
@@ -143,95 +150,103 @@ The meaning of this value is as follows:
 
 
 ### Finding each patient's MSOA
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import addresses
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import addresses
-
-        dataset = Dataset()
-        dataset.msoa = addresses.for_patient_on("2023-01-01").msoa
+dataset = Dataset()
+dataset.msoa = addresses.for_patient_on("2023-01-01").msoa
+```
 
 
 ### Finding multiple attributes of each patient's address
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import addresses
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import addresses
-
-        dataset = Dataset()
-        address = addresses.for_patient_on("2023-01-01")
-        dataset.imd = address.imd
-        dataset.rural_urban_classification = address.rural_urban_classification 
-        dataset.msoa = address.msoa
+dataset = Dataset()
+address = addresses.for_patient_on("2023-01-01")
+dataset.imd = address.imd
+dataset.rural_urban_classification = address.rural_urban_classification 
+dataset.msoa = address.msoa
+```
 
 
 ## Finding attributes related to each patient's GP practice as of a given date
 
 
 ### Finding each patient's practice's pseudonymised identifier
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import practice_registrations
-
-        dataset = Dataset()
-        dataset.practice = practice_registrations.for_patient_on("2023-01-01").practice_pseudo_id
+dataset = Dataset()
+dataset.practice = practice_registrations.for_patient_on("2023-01-01").practice_pseudo_id
+```
 
 
 ### Finding each patient's practice's STP
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import practice_registrations
-
-        dataset = Dataset()
-        dataset.stp = practice_registrations.for_patient_on("2023-01-01").practice_stp
+dataset = Dataset()
+dataset.stp = practice_registrations.for_patient_on("2023-01-01").practice_stp
+```
 
 
 ### Finding each patient's practice's region
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import practice_registrations
-
-        dataset = Dataset()
-        dataset.region = practice_registrations.for_patient_on("2023-01-01").nuts1_region_name
+dataset = Dataset()
+dataset.region = practice_registrations.for_patient_on("2023-01-01").nuts1_region_name
+```
 
 
 ### Finding multiple attributes of each patient's practice
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
 
-        from databuilder.ehrql import Dataset
-        from databuilder.tables.beta.tpp import practice_registrations
-
-        dataset = Dataset()
-        registration = practice_registrations.for_patient_on("2023-01-01")
-        dataset.practice = registration.practice_pseudo_id
-        dataset.stp = registration.practice_stp
-        dataset.region = registration.nuts1_region_name
+dataset = Dataset()
+registration = practice_registrations.for_patient_on("2023-01-01")
+dataset.practice = registration.practice_pseudo_id
+dataset.stp = registration.practice_stp
+dataset.region = registration.nuts1_region_name
+```
 
 
 ## Does each patient have an event matching some criteria?
 
 ### Does each patient have a clinical event matching a code in a codelist?
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
 
-        from databuilder.ehrql import Dataset, codelist_from_csv
-        from databuilder.tables.beta.tpp import clinical_events
+asthma_codelist = codelist_from_csv(XXX)
 
-        asthma_codelist = codelist_from_csv(XXX)
-
-        dataset = Dataset()
-        dataset.has_had_astha_diagnosis = clinical_events.where(
-            clinical_events.snomedct_code.is_in(asthma_codelist)
-        ).exists_for_patient()
+dataset = Dataset()
+dataset.has_had_astha_diagnosis = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).exists_for_patient()
+```
 
 ### Does each patient have a clinical event matching a code in a codelist in a time period?
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
 
-        from databuilder.ehrql import Dataset, codelist_from_csv
-        from databuilder.tables.beta.tpp import clinical_events
+asthma_codelist = codelist_from_csv(XXX)
 
-        asthma_codelist = codelist_from_csv(XXX)
-
-        dataset = Dataset()
-        dataset.has_recent_astha_diagnosis = clinical_events.where(
-            clinical_events.snomedct_code.is_in(asthma_codelist)
-        ).where(
-            clinical_events.date.is_on_or_between("2022-07-01", "2023-01-01")
-        ).exists_for_patient()
+dataset = Dataset()
+dataset.has_recent_astha_diagnosis = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date.is_on_or_between("2022-07-01", "2023-01-01")
+).exists_for_patient()
+```
 
 ### Does each patient have a medication event matching some criteria?
 
