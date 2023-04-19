@@ -287,6 +287,24 @@ TODO: does this actually work? Get permissions errors, but that could be my Dock
 * `--output "./outputs/dataset_definition.csv"` specifies the location of the output population CSV
   as the file `dataset_definition.csv` stored in the `outputs` directory 
 
+### What you should see
+
+You should see text displayed similar to this:
+
+```
+2023-04-19 08:53:41 [info     ] Compiling dataset definition from dataset_definition.py [databuilder.main
+]                                                                                                        
+2023-04-19 08:53:41 [info     ] Generating dummy dataset       [databuilder.main]                        
+2023-04-19 08:53:41 [info     ] Reading CSV data from example-data [databuilder.main]                    
+2023-04-19 08:53:41 [info     ] Building dataset and writing results [databuilder.main]
+```
+
+:spiral_notepad: The date and time you see will differ from that here.
+
+### The output file
+
+The output should be stored in the `outputs` directory as `dataset_definition.csv`.
+
 ## 2. `opensafely run` with dummy data
 
 In the `project.yaml`,
@@ -316,7 +334,28 @@ This generates the output as before.
 we only have the single action in `project.yaml`.
 The two `opensafely` commands here have the same effect
 of running that single action.
- 
+
+### What you should see
+
+```
+Running actions: extract_prescribed_pr1
+
+jobrunner.run loop started
+extract_prescribed_pr1: Preparing your code and workspace files
+…
+extract_prescribed_pr1: Extracting output file: outputs/dataset_definition.csv
+extract_prescribed_pr1: Finished recording results
+extract_prescribed_pr1: Completed successfully
+extract_prescribed_pr1: Cleaning up container and volume
+
+=> extract_prescribed_pr1
+   Completed successfully
+
+   log file: metadata/extract_prescribed_pr1.log
+   outputs:
+     outputs/dataset_definition.csv  - highly_sensitive
+```
+
 ## 3. On the OpenSAFELY platform, with real data
 
 This particular dataset definition is not intended to solve a useful problem,
