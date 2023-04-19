@@ -83,8 +83,8 @@ From this code, we can deduce that:
   ```python
   from databuilder.tables.beta.tpp import practice_registrations
   ```
-* It is an `EventFrame`.
-* It has five columns:
+* The `practice_registrations` table is an `EventFrame`.
+* The `practice_registrations` table has five columns:
   * `start_date`
     * `datetime.date` type
   * `end_date`
@@ -100,5 +100,6 @@ From this code, we can deduce that:
     * `practice_nuts1_region_name` has the constraint that it must match one of several names of UK geographical regions.
       For example, `North East`.
 * If we use the above `import` statement in the dataset definition,
-  we can access columns by referring to the column as follows in this example:
-  `practice_registrations.start_date`
+  we can access columns on the `practice_registrations` table
+  by specifying the table name and column name separated by a dot.
+  * Example: `practice_registrations.start_date`
