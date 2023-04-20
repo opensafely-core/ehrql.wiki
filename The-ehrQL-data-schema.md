@@ -41,7 +41,7 @@ It may not represent the current schema.
 
 ## Practice registrations
 
-https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py#L69-L100
+The code below is taken from https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py#L69-L100
 
 ```python
 @table
