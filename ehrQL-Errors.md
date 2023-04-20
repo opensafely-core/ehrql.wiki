@@ -435,7 +435,7 @@ from databuilder.tables.beta.tpp import patients
 dataset = Dataset()
 age = patients.age_on("2000-01-01")
 dataset.define_population(age > 16) 
-dataset.age = age  # dataset.age is now defined
+dataset.age = age # dataset.age is now defined
 ```
 
 ### Trying to set a variable on a dataset that has more than one row per patient
