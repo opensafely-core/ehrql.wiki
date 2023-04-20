@@ -14,10 +14,10 @@ The following output formats are supported:
 :warning: **The uncompressed CSV format is not recommended,
 because this produces *much larger* files than the alternative formats.**
 
-## :hammer_and_pick: Not yet supported
+# :hammer_and_pick: Unsupported output formats
 
 * `.dta` and `.dta.gz` — Stata formats
-  * This is still in development.
+  * Stata output support is still in development for ehrQL
   * There is an [open ehrQL issue](https://github.com/opensafely-core/ehrql/issues/794) that discusses the work
     of supporting a suitable format for Stata.
 
