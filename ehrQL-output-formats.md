@@ -2,19 +2,19 @@
 
 The following output formats are supported:
 
-## Recommended
+## :heavy_check_mark: Recommended
 
 * `.arrow` — Apache Arrow format
 * `.csv.gz` — compressed CSV format
 
-## Not recommended
+## :x: Not recommended
 
 * `.csv` — uncompressed CSV format 
 
 :warning: **The uncompressed CSV format is not recommended,
 because this produces *much larger* files than the alternative formats.**
 
-## Not yet supported
+## :hammer_and_pick: Not yet supported
 
 * `.dta` and `.dta.gz` — Stata formats
   * This is still in development.
