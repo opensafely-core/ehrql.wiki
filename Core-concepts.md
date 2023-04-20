@@ -1,5 +1,3 @@
-_no more than 7 concepts introduced_ 
-
 This page gives a very concise guide to ehrQL,
 with links in each section to a more detailed explanation.
 
