@@ -194,7 +194,6 @@ This page is not intended to explain dataset definitions.
 that you can refer to.
 
 ```py
-from databuilder.codes import DMDCode
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import medications, patients
 
@@ -205,7 +204,7 @@ dataset.define_population(year_of_birth >= 2000)
 
 dataset.sex = patients.sex
 dataset.was_prescribed_item_123456 =(
-    medications.where(medications.dmd_code == DMDCode("123456")).exists_for_patient()
+    medications.where(medications.dmd_code == "123456").exists_for_patient()
 )
 ```
 
