@@ -244,8 +244,8 @@ Error:
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 7, in <module>
-    dataset._age = age
-    ^^^^^^^^^^^^
+    dataset.__age = age
+    ^^^^^^^^^^^^^
 AttributeError: Variable names must not start with underscores (you defined a variable '__age')
 ```
 
