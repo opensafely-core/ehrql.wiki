@@ -1,9 +1,11 @@
 ## ehrQL error messages
 
-ehrQL will report error messages when an error is found in your code. These will be 
-reported in the form of a [python traceback](https://realpython.com/python-traceback/).
-These can be a bit confusing, but they also give you lots of information to use to debug 
-and fix your code.
+ehrQL will give you an error messages, if an error is found in your dataset definition.
+ehrQL error messages are shown as a [Python error report, known as a "traceback")](https://realpython.com/python-traceback/).
+
+These error messages can be confusing to read,
+but they also give you lots of information to use to debug 
+and fix your dataset definition.
 
 ## Common ehrQL errors
 
