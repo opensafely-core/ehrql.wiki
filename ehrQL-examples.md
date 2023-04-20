@@ -29,7 +29,7 @@ dataset = Dataset()
 dataset.age = patients.age_on(index_date)
 ```
 
-### Finding each patient's age band
+### Assigning each patient an age band
 ```python
 from databuilder.ehrql import Dataset, case, when
 from databuilder.tables.beta.tpp import patients
@@ -55,7 +55,7 @@ dataset = Dataset()
 dataset.date_of_birth = patients.date_of_birth
 ```
 
-### Finding each patient's date of death
+### Finding each patient's date of death in their primary care record
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -70,7 +70,22 @@ There is generally a lag between the death being recorded in ONS data and appear
 but the date itself is usually reliable when it appears.
 By contrast, cause of death is often not accurate in the primary care record so we don't make it available to query here.
 
-See XXX.
+
+### Finding each patient's date, place, and cause of death from ONS records
+
+```python
+from databuilder.ehql import Dataset
+from databuilder.tables.beta.tpp import ons_deaths
+
+dataset = Dataset()
+dataset.date_of_death = ons_deaths.date
+dataset.place_of_death = ons_deaths.place
+dataset.cause_of_death = ons_deaths.cause_of_death_01
+```
+
+Note that there are currently [multiple](https://github.com/opensafely-core/ehrql/blob/8341a03ec55114fe026f326d55e81a462ad8d8c2/databuilder/tables/beta/tpp.py#L140-L155) cause of death fields, we endeavour to resolve these to a single feature in the future.
+
+
 
 
 ### Finding each patient's sex
@@ -105,10 +120,10 @@ dataset.imd = addresses.for_patient_on("2023-01-01").imd_rounded
 The original IMD ranking is rounded to the nearest 100.
 The rounded IMD ranking ranges from 0 to 32,800.
 
-See [this code comment](XXX) about how we choose one address if a patient has multiple registered addresses on the given date.
+See [this code comment](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L194-L205) about how we choose one address if a patient has multiple registered addresses on the given date.
 
 
-### Finding each patient's IMD band
+### Calculating each patient's IMD quintile
 ```python
 from databuilder.ehrql import Dataset, case, when
 from databuilder.tables.beta.tpp import addresses
@@ -249,9 +264,36 @@ dataset.has_recent_astha_diagnosis = clinical_events.where(
 ```
 
 ### Does each patient have a medication event matching some criteria?
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import medications
+dataset = Dataset
+
+statin_medications = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.has_recent_statin_prescription = medications.where(
+        medications.dmd_code.is_in(statin_medications)
+).where(
+        medications.is_on_or_between("2022-07-01", "2023-01-01")
+).exists_for_patient()
+```
 
 ### Does each patient have a hospitalisation event matching some criteria?
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import hospital_admissions
+dataset = Dataset
 
+cardiac_diagnosis_codes = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.has_recent_cardiac_admission = hospital_admissions.where(
+        hospital_admissions.primary_diagnoses .is_in(cardiac_diagnosis_codes)
+).where(
+        hospital_admissions.is_on_or_between("2022-07-01", "2023-01-01")
+).exists_for_patient()
+```
 
 ## How many events does each patient have matching some criteria?
 
