@@ -11,6 +11,9 @@ and fix your dataset definition.
 
 ## Python syntax errors
 
+These can occur because Python has its own syntactic rules
+that ehrQL code must also adhere to.
+
 ### Code indentation error
 
 If a dataset definition contains python errors, you will probably see an error message 
@@ -207,11 +210,11 @@ dataset.age = patients.age_on("2023-01-01")
 dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset.
 ```
 
-### Invalid variable names
+### Invalid variable name: `population` is a reserved name
 
 There are a few constraints on variable names in ehrQL.
 
-#### `population` is a reserved name
+#### Failing dataset definition :x:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -226,7 +229,8 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-##### Error
+#### Error
+
 ```
 2023-04-19 15:35:03 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
 Failed to import 'analysis/dataset_definition.py':
@@ -238,7 +242,7 @@ Traceback (most recent call last):
 AttributeError: Cannot set variable 'population'; use define_population() instead
 ```
 
-##### Fixed dataset definition :heavy_check_mark:
+#### Fixed dataset definition :heavy_check_mark:
 
 Define population with the `define_population` syntax:
 
@@ -260,7 +264,9 @@ dataset = Dataset()
 dataset.over_16 = patients.age_on("2023-01-01") > 16
 ```
 
-#### `variables` is a reserved name
+### Invalid variable name: `variables` is a reserved name
+
+#### Failing dataset definition :x:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -276,7 +282,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-##### Error
+#### Error
 
 ```
 2023-04-19 15:38:12 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
@@ -288,12 +294,22 @@ Traceback (most recent call last):
     ^^^^^^^^^^^^^^^^^
 AttributeError: 'variables' is not an allowed variable name
 ```
-
-##### Fix
+#### Fixed dataset definition :heavy_check_mark:
 
 Rename the variable to something other than `variables`.
 
-#### Variable names cannot start with underscores
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.age_greater_than_16 = patients.age_on("2023-01-01") > 16)
+...
+```
+
+### Invalid variable name: variable names cannot start with underscores
+
+#### Failing dataset definition :x:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -310,7 +326,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-##### Error
+#### Error
 
 ```
 Traceback (most recent call last):
@@ -320,7 +336,7 @@ Traceback (most recent call last):
 AttributeError: Variable names must not start with underscores (you defined a variable '__age')
 ```
 
-##### Fix
+#### Fixed data definition :heavy_check_mark:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -329,13 +345,15 @@ from databuilder.tables.beta.tpp import patients
 dataset = Dataset()
 age = patients.age_on("2023-01-01")
 dataset.define_population(age > 16)
-dataset.age = age  # Variable renamed without the leading underscores
+dataset.age = age # __age variable renamed to remove the leading underscores.
 ```
 
 ### Re-defining a variable
 
-In the following dataset definiton, `dataset.age` is first defined as `age` and then defined again as `age1`.
- 
+In the following dataset definition, `dataset.age` is first defined as `age` and then defined again as `age1`.
+
+#### Failing dataset definition :x:
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -363,7 +381,7 @@ Traceback (most recent call last):
 AttributeError: 'age' is already set and cannot be reassigned
 ```
 
-#### Fix
+#### Fixed dataset definition :heavy_check_mark:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -374,13 +392,15 @@ age = patients.age_on("2000-01-01")
 age1 = patients.age_on("2023-01-01")
 dataset.define_population(age > 16) 
 dataset.age = age
-dataset.age1 = age1  # the second definition now has a unique name on the dataset
+dataset.age1 = age1 # The second age variable now has a unique name on the dataset
 ```
 
 ### Undefined variables
 
 All variables set on a dataset must be defined; in the following dataset, `age` has been 
 defined on its own, but has not been defined when set on the dataset:
+
+#### Failing dataset definition :x:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -406,7 +426,7 @@ Traceback (most recent call last):
 AttributeError: Variable 'age' has not been defined
 ```
 
-#### Fix
+#### Fixed dataset definition :heavy_check_mark:
 
 ```python
 from databuilder.ehrql import Dataset
