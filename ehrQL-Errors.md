@@ -9,6 +9,8 @@ and fix your code.
 
 ### Forgetting to set a population
 
+#### Failing dataset definition
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -53,7 +55,7 @@ KeyError: 'population'
 
 A population has not been defined on the dataset.
 
-#### Fix
+#### Fixed dataset definition
 
 ```python
 from databuilder.ehrql import Dataset
@@ -63,6 +65,7 @@ dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
 dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset
 ```
+
 ### Python Syntax and Indentation errors
 
 If a dataset definition contains python errors, you will probably see an error message 
