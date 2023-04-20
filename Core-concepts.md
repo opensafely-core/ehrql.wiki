@@ -32,7 +32,7 @@ with links in each section to a more detailed explanation.
 
 * In just one concise line: write a dataset definition,
   and then use `opensafely-cli` to run the ehrQL in that dataset definition.
-* :bulb: There is a [tutorial example introduces how to run ehrQL](running-ehrql).
+* :bulb: There is a [tutorial example that introduces how to run ehrQL](running-ehrql).
 
 # How does ehrQL fits in with a full OpenSAFELY project?
 
