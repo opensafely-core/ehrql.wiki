@@ -232,7 +232,7 @@ from databuilder.tables.beta.tpp import patients
 dataset = Dataset()
 age = patients.age_on("2023-01-01")
 dataset.define_population(age > 16)
-dataset._age = age
+dataset.__age = age
 ```
 
 Run the dataset definition with:
@@ -243,28 +243,10 @@ opensafely exec ehrql:v0 path/to/dataset_definition.py
 Error:
 ```
 Traceback (most recent call last):
-  File "/opt/venv/bin/databuilder", line 8, in <module>
-    sys.exit(entrypoint())
-             ^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 35, in entrypoint
-    return main(sys.argv[1:], environ=os.environ)  # pragma: no cover
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 75, in main
-    function(**kwargs)
-  File "/app/databuilder/main.py", line 61, in generate_dataset
-    generate_dataset_with_dummy_data(
-  File "/app/databuilder/main.py", line 102, in generate_dataset_with_dummy_data
-    results = eager_iterator(results)
-              ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/utils/itertools_utils.py", line 11, in eager_iterator
-    first_item = next(iterator)
-                 ^^^^^^^^^^^^^^
-  File "/app/databuilder/query_engines/in_memory.py", line 50, in get_results
-    Row = namedtuple("Row", table.name_to_col.keys())
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/usr/lib/python3.11/collections/__init__.py", line 402, in namedtuple
-    raise ValueError('Field names cannot start with an underscore: '
-ValueError: Field names cannot start with an underscore: '_age'
+  File "/workspace/analysis/dataset_definition.py", line 7, in <module>
+    dataset._age = age
+    ^^^^^^^^^^^^
+AttributeError: Variable names must not start with underscores (you defined a variable '__age')
 ```
 
 ### Re-defining a variable
