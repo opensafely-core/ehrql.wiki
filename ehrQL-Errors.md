@@ -106,7 +106,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.age! = patients.age_on("2023-01-01") # This variable name is invalid.
+dataset.age! = patients.age_on("2023-01-01") # age! is an invalid variable name.
 ```
 
 Run the dataset definition with:
