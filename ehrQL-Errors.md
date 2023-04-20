@@ -140,7 +140,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.age = patients.age_on("2023-01-01") # We have changed the variable name to a valid one. 
+dataset.age = patients.age_on("2023-01-01") # We have changed the invalid variable name, "age!", to a valid one, "age". 
 ```
 
 ## Common ehrQL errors
