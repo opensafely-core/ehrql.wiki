@@ -58,7 +58,7 @@ from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
-dataset.define_population(dataset.age > 16)
+dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset
 ```
 ### Python Syntax and Indentation errors
 
@@ -130,7 +130,7 @@ is the error raised when ehrQL failed to execute. The actual error is found in t
 IndentationError: unexpected indent
 ```
 
-Similarly, if we try to use a variable name that is not allowed in ehrQL, for example, a name
+Similarly, if we try to use a variable name that is not allowed in ehrQL, for example, a name - `age!` -
 with a non-alphanumeric character:
 
 ```python
