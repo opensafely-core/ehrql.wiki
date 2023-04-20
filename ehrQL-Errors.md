@@ -183,7 +183,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+##### Error:
 ```
 2023-04-19 15:35:03 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
 Failed to import 'analysis/dataset_definition.py':
@@ -193,6 +193,27 @@ Traceback (most recent call last):
     dataset.population = patients.age_on("2023-01-01") > 16
     ^^^^^^^^^^^^^^^^^^
 AttributeError: Cannot set variable 'population'; use define_population() instead
+```
+##### Fix:
+
+Define population with the `define_population` syntax:
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.define_population(patients.age_on("2023-01-01") > 16)
+```
+
+Or rename the variable, if it is required as a separate output:
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.over_16 = patients.age_on("2023-01-01") > 16
 ```
 
 #### `variables` is a reserved name
@@ -211,7 +232,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+##### Error:
 ```
 2023-04-19 15:38:12 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
 Failed to import 'analysis/dataset_definition.py':
@@ -222,6 +243,10 @@ Traceback (most recent call last):
     ^^^^^^^^^^^^^^^^^
 AttributeError: 'variables' is not an allowed variable name
 ```
+
+##### Fix:
+Rename the variable to something other than `variables`.
+
 
 #### Variable names cannot start with underscores
 
@@ -240,13 +265,25 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+##### Error:
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 7, in <module>
     dataset.__age = age
     ^^^^^^^^^^^^^
 AttributeError: Variable names must not start with underscores (you defined a variable '__age')
+```
+
+##### Fix:
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.define_population(age > 16)
+dataset.age = age  # Variable renamed without the leading underscores
 ```
 
 ### Re-defining a variable
