@@ -19,7 +19,7 @@ dataset = Dataset()
 dataset.age = patients.age_on(date(2023, 1, 1))
 ```
 
-Or using an index date variable
+Or using an `index_date` variable
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
