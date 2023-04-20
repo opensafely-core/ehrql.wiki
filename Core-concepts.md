@@ -17,10 +17,6 @@ _no more than 7 concepts introduced_
     * There is a [[full explanation of these concepts|Dataset-definition,-patient-population-and-features]].
 
 * 4: [How ehrQL fits in with a full openSAFELY project](ehrQL-in-OpenSAFELY-Projects)
-    * pipeline and that it's defined using `project.yaml` _state that it exists without going into detail and link to existing docs?_
-    * dummy data
-    * the real data
-    * job server _state that it exists without going into detail and link to existing docs?_
 
 * 5: How to run ehrQL
     * In just one concise line: write a dataset definition,
