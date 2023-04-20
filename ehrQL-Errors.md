@@ -81,7 +81,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 
 ```
 Traceback (most recent call last):
@@ -146,7 +146,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 ```
 Traceback (most recent call last):
   File "/app/databuilder/main.py", line 246, in load_module
@@ -183,7 +183,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 ```
 2023-04-19 15:35:03 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
 Failed to import 'analysis/dataset_definition.py':
@@ -211,7 +211,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 ```
 2023-04-19 15:38:12 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
 Failed to import 'analysis/dataset_definition.py':
@@ -240,7 +240,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 7, in <module>
@@ -251,6 +251,8 @@ AttributeError: Variable names must not start with underscores (you defined a va
 
 ### Re-defining a variable
 
+In the following dataset definiton, `dataset.age` is first defined as `age` and then defined again as `age1`.
+ 
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -268,7 +270,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 9, in <module>
@@ -277,7 +279,7 @@ Traceback (most recent call last):
 AttributeError: 'age' is already set and cannot be reassigned
 ```
 
-Fix:
+#### Fix:
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -287,7 +289,7 @@ age = patients.age_on("2000-01-01")
 age1 = patients.age_on("2023-01-01")
 dataset.define_population(age > 16) 
 dataset.age = age
-dataset.age1 = age1
+dataset.age1 = age1  # the second definition now has a unique name on the dataset
 ```
 
 ### Undefined variables
@@ -311,7 +313,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 8, in <module>
@@ -319,7 +321,7 @@ Traceback (most recent call last):
 AttributeError: Variable 'age' has not been defined
 ```
 
-Fix:
+#### Fix:
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -327,7 +329,7 @@ from databuilder.tables.beta.tpp import patients
 dataset = Dataset()
 age = patients.age_on("2000-01-01")
 dataset.define_population(age > 16) 
-dataset.age = age
+dataset.age = age  # dataset.age is now defined
 ```
 
 ###  Trying to set a variable on a dataset that has more than one row per patient
