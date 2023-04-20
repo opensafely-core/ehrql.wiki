@@ -20,7 +20,7 @@ You will also find several examples of ehrQL in XXX.
 ## An example dataset definition
 
 Here is a very short dataset definition:
-
+```python
         from databuilder.ehrql import Dataset, codelist_from_csv
         from databuilder.tables.examples.tutorial import patients, prescriptions
 
@@ -37,7 +37,7 @@ Here is a very short dataset definition:
 
         dataset.asthma_med_date = latest_asthma_medication.date
         dataset.asthma_med_code = latest_asthma_medication.code
-
+```
 When this dataset definition is run, it produces a table of data containing two columns,
 `asthma_med_date` and `asthma_med_code`.
 The table contains rows only for patients born in or after the year 2000.
