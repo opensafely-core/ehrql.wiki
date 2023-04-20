@@ -11,10 +11,9 @@ _no more than 7 concepts introduced_
     * A full list of datasets available through OpenSAFELY is available [here](https://docs.opensafely.org/data-sources/). We are working on making these available through ehrQL, but all may not yet be available.
 
 * 3: Datasets, Populations, and Features
-    * show the code for an executable minimal dataset definition by adding each concept line-by-line
-    * `dataset = Dataset()` A dataset is a container for population(s) and features? 
-    * `population = patients....` 
-    * `age = ...`
+    * ehrQL uses *dataset definitions* to create *datasets*
+    * Datasets are a tabular collection of *features* describing *populations*.
+    * These ideas are [[explained in detail|Dataset-definition,-patient-population-and-features]]
 
 * 4: [How ehrQL fits in with a full openSAFELY project](ehrQL-in-OpenSAFELY-Projects)
     * pipeline and that it's defined using `project.yaml` _state that it exists without going into detail and link to existing docs?_
