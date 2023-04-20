@@ -3,6 +3,7 @@
 ehrQL will give you an error message,
 if an error is found in your dataset definition.
 ehrQL error messages are shown as a [Python error report, known as a "traceback")](https://realpython.com/python-traceback/).
+This is because ehrQL runs in Python.
 
 These error messages can be confusing to read,
 but they also give you lots of information to use to debug 
@@ -95,8 +96,8 @@ dataset.define_population(dataset.age > 16) # This line now has correct indentat
 
 ### Forbidden variable names
 
-Similarly, if we try to use a variable name that is not allowed in ehrQL, for example, a name - `age!` -
-with a non-alphanumeric character:
+Python has constraints on allowed variable names.
+For example, a name — `age!` — with a non-alphanumeric character is invalid:
 
 #### Failing dataset definition :x:
 
@@ -143,6 +144,9 @@ dataset.age = patients.age_on("2023-01-01") # We have changed the variable name 
 ```
 
 ## Common ehrQL errors
+
+These errors are specific to ehrQL,
+rather than Python.
 
 ### Forgetting to set a population
 
