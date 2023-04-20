@@ -12,7 +12,7 @@ and fix your dataset definition.
 
 ### Forgetting to set a population
 
-#### Failing dataset definition
+#### Failing dataset definition :x:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -58,7 +58,7 @@ KeyError: 'population'
 
 A population has not been defined on the dataset.
 
-#### Fixed dataset definition
+#### Fixed dataset definition :heavy_check_mark:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -69,11 +69,13 @@ dataset.age = patients.age_on("2023-01-01")
 dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset
 ```
 
-### Python Syntax and Indentation errors
+### Python syntax and indentation errors
 
 If a dataset definition contains python errors, you will probably see an error message 
 with two tracebacks.  The first is the actual error, the second is the error that was
-raised by ehrQL itself.  For example, there is an indentation error in the following dataset:
+raised by ehrQL itself.  For example, there is an indentation error in the following dataset.
+
+#### Failing dataset definition :x:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -137,6 +139,17 @@ During handling of the above exception, another exception occurred:
 is the error raised when ehrQL failed to execute. The actual error is found in the first traceback. The key line is:
 ```
 IndentationError: unexpected indent
+```
+
+#### Fixed dataset definition :heavy_check_mark:
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.age = patients.age_on("2023-01-01")
+ dataset.define_population(dataset.age > 16)
 ```
 
 Similarly, if we try to use a variable name that is not allowed in ehrQL, for example, a name - `age!` -
