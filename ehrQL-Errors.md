@@ -307,7 +307,7 @@ dataset.age_greater_than_16 = patients.age_on("2023-01-01") > 16)
 ...
 ```
 
-### Invalid variable name: variable names cannot start with underscores
+### Invalid variable name: variable names must not start with underscores
 
 #### Failing dataset definition :x:
 
