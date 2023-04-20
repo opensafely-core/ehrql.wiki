@@ -21,4 +21,5 @@ because this produces *much larger* files than the alternative formats.
 
 # Selecting an output format
 
-With ehrQL, …
+When using ehrQL, select an output format via the `--output` option.
+The filename extension that you provide determines …
