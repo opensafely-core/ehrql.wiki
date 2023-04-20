@@ -9,7 +9,7 @@ with links in each section to more detailed explanations.
   * age
   * BMI
   * number of prescriptions of a particular drug
-* :bulb: This [[tutorial gives a quick overview of what ehrQL is and how it works|ehrQL-concepts]].
+* :bulb: This [[explanation gives an overview of what ehrQL is and how it works|ehrQL-concepts]].
 
 # What data can I access through ehrQL?
 
@@ -33,7 +33,7 @@ with links in each section to more detailed explanations.
 
 * In just one concise line: write a dataset definition,
   and then use `opensafely-cli` to run the ehrQL in that dataset definition.
-* :bulb: There is a [tutorial example that introduces how to run ehrQL](running-ehrql).
+* :bulb: There is a [tutorial that introduces how to run ehrQL](running-ehrql).
 
 # How does ehrQL fits in with a full OpenSAFELY project?
 
