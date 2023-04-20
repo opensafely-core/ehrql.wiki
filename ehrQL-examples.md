@@ -317,6 +317,9 @@ dataset.number_of_statin_prescriptions_in_last_year = medications.where(
 
 ## What is the first/last event matching some criteria?
 
+The `first_for_patient()` and `last_for_patient()` methods can only be used on a sorted frame.
+Frames can be sorted by calling the `sort_by()` method with the column to sort the frame by.
+
 ### What is the earliest/latest clinical event matching some criteria?
 
 ```python
@@ -326,11 +329,13 @@ from databuilder.tables.beta.tpp import clinical_events
 asthma_codelist = codelist_from_csv(XXX)
 
 dataset = Dataset()
-dataset.first_asthma_diagnosis = clinical_events.where(
+dataset.first_asthma_diagnosis_date = clinical_events.where(
         clinical_events.snomedct_code.is_in(asthma_codelist)
 ).where(
         clinical_events.date.is_on_or_after("2022-07-01")
-).sort_by(clinical_events.date).first_for_patient()
+).sort_by(
+        clinical_events.date
+).first_for_patient().date
 ```
 
 ```python
@@ -340,16 +345,82 @@ from databuilder.tables.beta.tpp import clinical_events
 asthma_codelist = codelist_from_csv(XXX)
 
 dataset = Dataset()
-dataset.last_asthma_diagnosis = clinical_events.where(
+dataset.last_asthma_diagnosis_date = clinical_events.where(
         clinical_events.snomedct_code.is_in(asthma_codelist)
 ).where(
         clinical_events.date.is_on_or_after("2022-07-01")
-).sort_by(clinical_events.date).last_for_patient()
+).sort_by(
+        clinical_events.date
+).last_for_patient().date
 ```
 
 ### What is the earliest/latest medication event matching some criteria?
 
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import medications
+
+statin_medications = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.first_statin_prescription_date = medications.where(
+        medications.snomedct_code.is_in(statin_medications)
+).where(
+        medications.date.is_on_or_after("2022-07-01")
+).sort_by(
+        medications.date
+).first_for_patient().date
+```
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import medications
+
+statin_medications = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.last_statin_prescription_date = medications.where(
+        medications.snomedct_code.is_in(statin_medications)
+).where(
+        medications.date.is_on_or_after("2022-07-01")
+).sort_by(
+        medications.date
+).last_for_patient().date
+```
+
 ### What is the earliest/latest hospitalisation event matching some criteria?
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import hospital_admissions
+
+cardiac_diagnosis_codes = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.first_cardiac_hospitalisation_date = hospital_admissions.where(
+        hospital_admissions.snomedct_code.is_in(cardiac_diagnosis_codes)
+).where(
+        hospital_admissions.date.is_on_or_after("2022-07-01")
+).sort_by(
+        hospital_admissions.date
+).first_for_patient().date
+```
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import medications
+
+cardiac_diagnosis_codes = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.last_cardiac_hospitalisation_date = medications.where(
+        medications.snomedct_code.is_in(cardiac_diagnosis_codes)
+).where(
+        medications.date.is_on_or_after("2022-07-01")
+).sort_by(
+        medications.date
+).last_for_patient().date
+```
 
 ### What is the clinical event, matching some criteria, with the least/greatest value?
 
