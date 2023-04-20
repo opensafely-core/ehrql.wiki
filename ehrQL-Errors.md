@@ -24,7 +24,7 @@ from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
- dataset.define_population(dataset.age > 16)
+ dataset.define_population(dataset.age > 16) # This line has incorrect indentation.
 ```
 Note the last line has a leading space; this is a python syntax error.
 
@@ -90,7 +90,7 @@ from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
-dataset.define_population(dataset.age > 16)
+dataset.define_population(dataset.age > 16) # This line now has correct indentation.
 ```
 
 ### Forbidden variable names
@@ -105,7 +105,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.age! = patients.age_on("2023-01-01")
+dataset.age! = patients.age_on("2023-01-01") # This variable name is invalid.
 ```
 
 Run the dataset definition with:
@@ -139,7 +139,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.age = patients.age_on("2023-01-01")
+dataset.age = patients.age_on("2023-01-01") # We have changed the variable name to a valid one. 
 ```
 
 ## Common ehrQL errors
@@ -200,7 +200,7 @@ from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
-dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset
+dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset.
 ```
 
 ### Invalid variable names
@@ -234,7 +234,7 @@ Traceback (most recent call last):
 AttributeError: Cannot set variable 'population'; use define_population() instead
 ```
 
-##### Fix
+##### Fixed dataset definition :heavy_check_mark:
 
 Define population with the `define_population` syntax:
 
