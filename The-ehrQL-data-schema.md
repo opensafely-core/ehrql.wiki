@@ -7,7 +7,7 @@
 The below text briefly explains how you might use that source code
 to know what you can access in which table.
 This is not ideal,
-but it is not as daunting as it sounds.
+but it is not as daunting as it might sound.
 
 ## Tables
 
