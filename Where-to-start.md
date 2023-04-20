@@ -1,7 +1,7 @@
 # This documentation discusses how to use ehrQL
 
 ehrQL is a Python-based query language for electronic health record (EHR) data.
-It has been designed for use on the OpenSAFELY platform.
+It has been designed for use with the OpenSAFELY platform.
 
 # For all ehrQL users
 
