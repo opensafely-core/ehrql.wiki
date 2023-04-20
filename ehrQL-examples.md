@@ -1,6 +1,7 @@
 ## Finding patient demographics
 
 ### Finding each patient's age
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -10,6 +11,7 @@ dataset.age = patients.age_on("2023-01-01")
 ```
 
 Alternatively, using a native Python `date`
+
 ```python
 from datetime import date
 from databuilder.ehrql import Dataset
@@ -20,6 +22,7 @@ dataset.age = patients.age_on(date(2023, 1, 1))
 ```
 
 Or using an `index_date` variable
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -30,6 +33,7 @@ dataset.age = patients.age_on(index_date)
 ```
 
 ### Assigning each patient an age band
+
 ```python
 from databuilder.ehrql import Dataset, case, when
 from databuilder.tables.beta.tpp import patients
@@ -47,6 +51,7 @@ dataset.age_band = case(
 ```
 
 ### Finding each patient's date of birth
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -56,6 +61,7 @@ dataset.date_of_birth = patients.date_of_birth
 ```
 
 ### Finding each patient's date of death in their primary care record
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -69,7 +75,6 @@ Note that this value comes from the patient's EHR record.
 There is generally a lag between the death being recorded in ONS data and appearing in the primary care record,
 but the date itself is usually reliable when it appears.
 By contrast, cause of death is often not accurate in the primary care record so we don't make it available to query here.
-
 
 ### Finding each patient's date, place, and cause of death from ONS records
 
@@ -85,10 +90,8 @@ dataset.cause_of_death = ons_deaths.cause_of_death_01
 
 Note that there are currently [multiple](https://github.com/opensafely-core/ehrql/blob/8341a03ec55114fe026f326d55e81a462ad8d8c2/databuilder/tables/beta/tpp.py#L140-L155) cause of death fields, we endeavour to resolve these to a single feature in the future.
 
-
-
-
 ### Finding each patient's sex
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -99,16 +102,14 @@ dataset.sex = patients.sex
 
 The possible values are "female", "male", "intersex", and "unknown".
 
-
-
 ### Finding each patient's ethnicity
 
 This is more complicated.  TODO.
 
-
 ## Finding attributes related to each patient's address as of a given date
 
 ### Finding each patient's IMD rank
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import addresses
@@ -122,8 +123,8 @@ The rounded IMD ranking ranges from 0 to 32,800.
 
 See [this code comment](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L194-L205) about how we choose one address if a patient has multiple registered addresses on the given date.
 
-
 ### Calculating each patient's IMD quintile
+
 ```python
 from databuilder.ehrql import Dataset, case, when
 from databuilder.tables.beta.tpp import addresses
@@ -142,8 +143,8 @@ dataset.imd_band = case(
 
 (Is this a candidate for a method on addresses?)
 
-
 ### Finding each patient's rural/urban classification
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import addresses
@@ -163,8 +164,8 @@ The meaning of this value is as follows:
 7 - Rural village and dispersed
 8 - Rural village and dispersed in a sparse setting
 
-
 ### Finding each patient's MSOA
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import addresses
@@ -173,8 +174,8 @@ dataset = Dataset()
 dataset.msoa = addresses.for_patient_on("2023-01-01").msoa
 ```
 
-
 ### Finding multiple attributes of each patient's address
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import addresses
@@ -186,11 +187,10 @@ dataset.rural_urban_classification = address.rural_urban_classification
 dataset.msoa = address.msoa
 ```
 
-
 ## Finding attributes related to each patient's GP practice as of a given date
 
-
 ### Finding each patient's practice's pseudonymised identifier
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
@@ -199,8 +199,8 @@ dataset = Dataset()
 dataset.practice = practice_registrations.for_patient_on("2023-01-01").practice_pseudo_id
 ```
 
-
 ### Finding each patient's practice's STP
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
@@ -209,8 +209,8 @@ dataset = Dataset()
 dataset.stp = practice_registrations.for_patient_on("2023-01-01").practice_stp
 ```
 
-
 ### Finding each patient's practice's region
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
@@ -219,8 +219,8 @@ dataset = Dataset()
 dataset.region = practice_registrations.for_patient_on("2023-01-01").nuts1_region_name
 ```
 
-
 ### Finding multiple attributes of each patient's practice
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
@@ -232,10 +232,10 @@ dataset.stp = registration.practice_stp
 dataset.region = registration.nuts1_region_name
 ```
 
-
 ## Does each patient have an event matching some criteria?
 
 ### Does each patient have a clinical event matching a code in a codelist?
+
 ```python
 from databuilder.ehrql import Dataset, codelist_from_csv
 from databuilder.tables.beta.tpp import clinical_events
@@ -249,6 +249,7 @@ dataset.has_had_astha_diagnosis = clinical_events.where(
 ```
 
 ### Does each patient have a clinical event matching a code in a codelist in a time period?
+
 ```python
 from databuilder.ehrql import Dataset, codelist_from_csv
 from databuilder.tables.beta.tpp import clinical_events
@@ -264,6 +265,7 @@ dataset.has_recent_astha_diagnosis = clinical_events.where(
 ```
 
 ### Does each patient have a medication event matching some criteria?
+
 ```python
 from databuilder.ehrql import Dataset, codelist_from_csv
 from databuilder.tables.beta.tpp import medications
@@ -280,6 +282,7 @@ dataset.has_recent_statin_prescription = medications.where(
 ```
 
 ### Does each patient have a hospitalisation event matching some criteria?
+
 ```python
 from databuilder.ehrql import Dataset, codelist_from_csv
 from databuilder.tables.beta.tpp import hospital_admissions
@@ -297,7 +300,6 @@ dataset.has_recent_cardiac_admission = hospital_admissions.where(
 
 ## How many events does each patient have matching some criteria?
 
-
 ## What is the first/last event matching some criteria?
 
 ### What is the earliest/latest clinical event matching some criteria?
@@ -308,7 +310,6 @@ dataset.has_recent_cardiac_admission = hospital_admissions.where(
 
 ### What is the clinical event, matching some criteria, with the least/greatest value?
 
-
 ## Getting properties of an event matching some criteria
 
 ### What is the code of the first/last clinical event matching some criteria?
@@ -316,7 +317,6 @@ dataset.has_recent_cardiac_admission = hospital_admissions.where(
 ### What is the date of the first/last clinical event matching some criteria?
 
 ### What is the code and date of the first/last clinical event matching some criteria?
-
 
 ## Finding events occuring close in time to another event
 
