@@ -1,10 +1,11 @@
 # A very brief introduction to navigating the TPP schema
 
-:hammer: We intend to add more information here.
+:hammer: We intend to add more information, in an easier to use form here.
 
 **For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).**
 
-The below text briefly explains how you might use that source code to know what you can access in which table.
+The below text briefly explains how you might use that source code
+to know what you can access in which table.
 This is not ideal,
 but it is not as daunting as it sounds.
 
