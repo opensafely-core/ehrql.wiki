@@ -293,7 +293,6 @@ opensafely exec databuilder:v0 "./dataset_definition.py" generate-dataset --dumm
 ```
 
 :hammer: **TODO: Should we refer to `.csv.gz` files instead of `.csv`? It's better practice, but means an additional explanation of how to open the output file to check it.**\
-:hammer: **TODO: Does this `opensafely exec` method work? I get permissions errors, but that could be my Docker setup.**
 
 ### What each part of this command does
 
