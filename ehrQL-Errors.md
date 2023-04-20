@@ -440,6 +440,12 @@ dataset.age = age # dataset.age is now defined
 
 ### Trying to set a variable on a dataset that has more than one row per patient
 
+#### Failing dataset definition :x:
+
+#### Error
+
+#### Fixed dataset definition :heavy_check_mark:
+
 ### Type errors in ehrQL expressions
 
 ### Trying to set a variable to a row rather than a value
