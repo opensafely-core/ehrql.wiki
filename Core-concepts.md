@@ -11,6 +11,7 @@ with links in each section to a more detailed explanation.
   * age
   * BMI
   * number of prescriptions of a particular drug
+* This tutorial gives a quick overview of what ehrQL is and how it works.
 
 # What data can I access through ehrQL?
 
