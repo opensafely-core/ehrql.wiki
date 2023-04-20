@@ -8,6 +8,7 @@ and fix your code.
 ## Common ehrQL errors
 
 ### Forgetting to set a population
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -21,7 +22,8 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+#### Error
+
 ```
 Traceback (most recent call last):
   File "/opt/venv/bin/databuilder", line 8, in <module>
@@ -51,7 +53,8 @@ KeyError: 'population'
 
 A population has not been defined on the dataset.
 
-#### Fix:
+#### Fix
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -81,7 +84,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+#### Error
 
 ```
 Traceback (most recent call last):
@@ -146,7 +149,8 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+#### Error
+
 ```
 Traceback (most recent call last):
   File "/app/databuilder/main.py", line 246, in load_module
@@ -183,7 +187,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-##### Error:
+##### Error
 ```
 2023-04-19 15:35:03 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
 Failed to import 'analysis/dataset_definition.py':
@@ -194,7 +198,8 @@ Traceback (most recent call last):
     ^^^^^^^^^^^^^^^^^^
 AttributeError: Cannot set variable 'population'; use define_population() instead
 ```
-##### Fix:
+
+##### Fix
 
 Define population with the `define_population` syntax:
 
@@ -232,7 +237,8 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-##### Error:
+##### Error
+
 ```
 2023-04-19 15:38:12 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
 Failed to import 'analysis/dataset_definition.py':
@@ -244,9 +250,9 @@ Traceback (most recent call last):
 AttributeError: 'variables' is not an allowed variable name
 ```
 
-##### Fix:
-Rename the variable to something other than `variables`.
+##### Fix
 
+Rename the variable to something other than `variables`.
 
 #### Variable names cannot start with underscores
 
@@ -265,7 +271,8 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-##### Error:
+##### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 7, in <module>
@@ -274,7 +281,7 @@ Traceback (most recent call last):
 AttributeError: Variable names must not start with underscores (you defined a variable '__age')
 ```
 
-##### Fix:
+##### Fix
 
 ```python
 from databuilder.ehrql import Dataset
@@ -307,7 +314,8 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+#### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 9, in <module>
@@ -316,7 +324,8 @@ Traceback (most recent call last):
 AttributeError: 'age' is already set and cannot be reassigned
 ```
 
-#### Fix:
+#### Fix
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -344,13 +353,13 @@ dataset.define_population(age > 16)
 dataset.age
 ```
 
-
 Run the dataset definition with:
 ```
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-#### Error:
+#### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 8, in <module>
@@ -358,7 +367,8 @@ Traceback (most recent call last):
 AttributeError: Variable 'age' has not been defined
 ```
 
-#### Fix:
+#### Fix
+
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
@@ -369,7 +379,7 @@ dataset.define_population(age > 16)
 dataset.age = age  # dataset.age is now defined
 ```
 
-###  Trying to set a variable on a dataset that has more than one row per patient
+### Trying to set a variable on a dataset that has more than one row per patient
 
 ### Type errors in ehrQL expressions
 
