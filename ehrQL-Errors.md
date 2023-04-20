@@ -207,7 +207,7 @@ from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
-dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset.
+dataset.define_population(dataset.age > 16) # Here we have now defined a population for the dataset.
 ```
 
 ### Invalid variable name: `population` is a reserved name
