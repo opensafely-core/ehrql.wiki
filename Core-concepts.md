@@ -11,7 +11,7 @@ _no more than 7 concepts introduced_
     * A full list of datasets available through OpenSAFELY is available [here](https://docs.opensafely.org/data-sources/). We are working on making these available through ehrQL, but all may not yet be available.
 
 * 3: Datasets, populations, and features
-    * ehrQL uses *dataset definitions* to create *datasets*
+    * ehrQL uses *dataset definitions* to query electronic health record data to create *datasets*.
     * Datasets are a tabular collection of *features* describing *populations*.
     * There is a [[full explanation of these concepts|Dataset-definition,-patient-population-and-features]].
 
