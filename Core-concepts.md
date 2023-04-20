@@ -38,4 +38,4 @@ with links in each section to a more detailed explanation.
   A project may involve data querying and extraction,
   analysis.
   and presentation steps.
-* :bulb: There is an [explanation of how to use ehrQL in an OpenSAFELY project|ehrQL-in-OpenSAFELY-Projects].
+* :bulb: There is an [[explanation of how to use ehrQL in an OpenSAFELY project|ehrQL-in-OpenSAFELY-Projects]].
