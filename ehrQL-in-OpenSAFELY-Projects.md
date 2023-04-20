@@ -1,4 +1,4 @@
-# How does ehrQL fit into a full openSAFELY project?
+# How does ehrQL fit into a full OpenSAFELY project?
 
 ## The project analysis workflow
 
