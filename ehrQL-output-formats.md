@@ -11,8 +11,8 @@ The following output formats are supported:
 
 * `.csv` — uncompressed CSV format 
 
-:warning: The uncompressed CSV format is not recommended,
-because this produces *much larger* files than the alternative formats.
+:warning: **The uncompressed CSV format is not recommended,
+because this produces *much larger* files than the alternative formats.**
 
 ## Not yet supported
 
