@@ -35,7 +35,7 @@ with links in each section to more detailed explanations.
   and then use `opensafely-cli` to run the ehrQL in that dataset definition.
 * :bulb: There is a [tutorial that introduces how to run ehrQL](running-ehrql).
 
-# How does ehrQL fits in with a full OpenSAFELY project?
+# How does ehrQL fit in with a full OpenSAFELY project?
 
 * Typically, ehrQL is used when working on a full OpenSAFELY project.
   A project may involve data querying and extraction,
