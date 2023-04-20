@@ -1,5 +1,5 @@
 This page gives a very concise guide to ehrQL,
-with links in each section to a more detailed explanation.
+with links in each section to more detailed explanations.
 
 # What is ehrQL?
 
