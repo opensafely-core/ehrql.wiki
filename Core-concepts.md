@@ -24,13 +24,13 @@ with links in each section to a more detailed explanation.
 * ehrQL uses *dataset definitions* to query electronic health record data.
 * The result of a *dataset definition* is a *dataset*.
 * Datasets are a tabular collection of *features* describing *populations*.
-* There is a [[full explanation of these concepts|Dataset-definition,-patient-population-and-features]].
+* :bulb: There is a [[full explanation of these concepts|Dataset-definition,-patient-population-and-features]].
 
 # How to run ehrQL
 
 * In just one concise line: write a dataset definition,
   and then use `opensafely-cli` to run the ehrQL in that dataset definition.
-* See the [tutorial example that introduces how to run ehrQL](running-ehrql).
+* :bulb: There is a [tutorial example introduces how to run ehrQL](running-ehrql).
 
 # How does ehrQL fits in with a full OpenSAFELY project?
 
@@ -38,4 +38,4 @@ with links in each section to a more detailed explanation.
   A project may involve data querying and extraction,
   analysis.
   and presentation steps.
-* There is an [explanation of how to use ehrQL in an OpenSAFELY project|ehrQL-in-OpenSAFELY-Projects].
+* :bulb: There is an [explanation of how to use ehrQL in an OpenSAFELY project|ehrQL-in-OpenSAFELY-Projects].
