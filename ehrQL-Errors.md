@@ -1,3 +1,10 @@
+## ehrQL error messages
+
+ehrQL will report error messages when an error is found in your code. These will be 
+reported in the form of a [python traceback](https://realpython.com/python-traceback/).
+These can be a bit confusing, but they also give you lots of information to use to debug 
+and fix your code.
+
 ## Common ehrQL errors
 
 ### Forgetting to set a population
@@ -54,109 +61,6 @@ dataset.age = patients.age_on("2023-01-01")
 dataset.define_population(dataset.age > 16)
 ```
 
-### Python Syntax and Indentation errors
-
-If a dataset definition contains python errors, you will probably see an error message 
-with two tracebacks.  The first is the actual error, the second is the error that was
-raised by ehrQL itself.  For example, there is an indentation error in the following dataset:
-
-```python
-from databuilder.ehrql import Dataset
-from databuilder.tables.beta.tpp import patients
-
-dataset = Dataset()
-dataset.age = patients.age_on("2023-01-01")
- dataset.define_population(dataset.age > 16)
-```
-Note the last line has a leading space; this is a python syntax error.
-
-Run the dataset definition with:
-```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
-```
-
-Error:
-
-```
-Traceback (most recent call last):
-  File "/app/databuilder/main.py", line 246, in load_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/workspace/analysis/dataset_definition.py", line 6
-    dataset.define_population(dataset.age > 16)
-IndentationError: unexpected indent
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/venv/bin/databuilder", line 8, in <module>
-    sys.exit(entrypoint())
-             ^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 35, in entrypoint
-    return main(sys.argv[1:], environ=os.environ)  # pragma: no cover
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 75, in main
-    function(**kwargs)
-  File "/app/databuilder/main.py", line 46, in generate_dataset
-    dataset_definition = load_dataset_definition(definition_file, user_args)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/main.py", line 217, in load_dataset_definition
-    module = load_module(definition_file, user_args)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/main.py", line 249, in load_module
-    traceback = get_trimmed_traceback(exc, module.__file__)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/utils/traceback_utils.py", line 17, in get_trimmed_traceback
-    first_user_frame = next(
-                       ^^^^^
-StopIteration
-```
-
-Everything from 
-```
-During handling of the above exception, another exception occurred:
-```
-is the error raised when ehrQL failed to execute. The actual error is found in the first traceback. The key line is:
-```
-IndentationError: unexpected indent
-```
-
-Similarly, if we try to use a variable name that is not allowed in ehrQL, for example, a name
-with a non-alphanumeric character:
-
-```python
-from databuilder.ehrql import Dataset
-from databuilder.tables.beta.tpp import patients
-
-dataset = Dataset()
-dataset.age! = patients.age_on("2023-01-01")
-```
-
-Run the dataset definition with:
-```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
-```
-
-Error:
-```
-Traceback (most recent call last):
-  File "/app/databuilder/main.py", line 246, in load_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/workspace/analysis/dataset_definition.py", line 7
-    dataset.age! = age
-               ^
-SyntaxError: invalid syntax
-
-During handling of the above exception, another exception occurred:
-...
-```
 
 ### Invalid variable names
 
