@@ -19,14 +19,14 @@ dataset = Dataset()
 dataset.age = patients.age_on(date(2023, 1, 1))
 ```
 
-Or:
+Or using an index date variable
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
-start_date = "2023-01-01"
+index_date = "2023-01-01"
 dataset = Dataset()
-dataset.age = patients.age_on(start_date)
+dataset.age = patients.age_on(index_date)
 ```
 
 ### Finding each patient's age band
