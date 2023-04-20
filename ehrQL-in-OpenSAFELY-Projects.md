@@ -8,7 +8,7 @@ using cohort-extractor](https://docs.opensafely.org/workflow/).
 In summary:
 
 1) Create a git repository from the template repository provided and clone it on your local machine. 
-2) Write a Dataset Definition in ehrQL that specifies what data you want to extract from the database.**
+2) Write a dataset definition in ehrQL that specifies what data you want to extract from the database.**
 3) Develop analysis scripts using [the dummy data](#dummy-data) in R, Stata, or Python to process and analyse
 the dataset(s) created by ehrQL.
 4) Test the code by running the analysis steps specified in the [project pipeline](#the-project-pipeline).
