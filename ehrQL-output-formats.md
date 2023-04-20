@@ -17,7 +17,7 @@ because this produces *much larger* files than the alternative formats.
 ## Not yet supported
 
 * `.dta` and `.dta.gz` — Stata formats
-  * There is an [open ehrQL issue](https://github.com/opensafely-core/ehrql/issues/794) discussing the addition of support for these formats.
+  * There is an [open ehrQL issue](https://github.com/opensafely-core/ehrql/issues/794) discussing supporting a suitable format for Stata.
 
 # Selecting an output format
 
