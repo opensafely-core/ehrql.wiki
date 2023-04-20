@@ -42,3 +42,4 @@ the content here may be less relevant for you.
 * For now, consult the [[ehrQL examples|ehrQL-examples]] which may cover what you want to do.
 * TODO: Should we link to repositories that use both cohort-extractor
   and ehrQL to do the same task?
+* You can also [[ask use for help|Getting-help-with-ehrQL]].
