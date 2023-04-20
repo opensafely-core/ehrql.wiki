@@ -1,6 +1,6 @@
 ## ehrQL error messages
 
-ehrQL will give you an error messages, if an error is found in your dataset definition.
+ehrQL will give you an error message, if an error is found in your dataset definition.
 ehrQL error messages are shown as a [Python error report, known as a "traceback")](https://realpython.com/python-traceback/).
 
 These error messages can be confusing to read,
