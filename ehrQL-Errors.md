@@ -21,7 +21,7 @@ Run the dataset definition with:
 opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 
-Error:
+#### Error:
 ```
 Traceback (most recent call last):
   File "/opt/venv/bin/databuilder", line 8, in <module>
@@ -51,7 +51,7 @@ KeyError: 'population'
 
 A population has not been defined on the dataset.
 
-Fix:
+#### Fix:
 ```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
