@@ -8,72 +8,13 @@ These error messages can be confusing to read,
 but they also give you lots of information to use to debug 
 and fix your dataset definition.
 
-## Common ehrQL errors
+## Python syntax errors
 
-### Forgetting to set a population
-
-#### Failing dataset definition :x:
-
-```python
-from databuilder.ehrql import Dataset
-from databuilder.tables.beta.tpp import patients
-
-dataset = Dataset()
-dataset.age = patients.age_on("2023-01-01")
-```
-
-Run the dataset definition with:
-```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
-```
-
-#### Error
-
-```
-Traceback (most recent call last):
-  File "/opt/venv/bin/databuilder", line 8, in <module>
-    sys.exit(entrypoint())
-             ^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 35, in entrypoint
-    return main(sys.argv[1:], environ=os.environ)  # pragma: no cover
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 75, in main
-    function(**kwargs)
-  File "/app/databuilder/main.py", line 61, in generate_dataset
-    generate_dataset_with_dummy_data(
-  File "/app/databuilder/main.py", line 99, in generate_dataset_with_dummy_data
-    results = DummyDataGenerator(variable_definitions).get_results()
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/dummy_data/generator.py", line 40, in __init__
-    self.patient_generator = DummyPatientGenerator(
-                             ^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/dummy_data/generator.py", line 122, in __init__
-    self.query_info = QueryInfo.from_variable_definitions(variable_definitions)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/dummy_data/query_info.py", line 163, in from_variable_definitions
-    for node in walk_tree(variable_definitions["population"])
-                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-KeyError: 'population'
-```
-
-A population has not been defined on the dataset.
-
-#### Fixed dataset definition :heavy_check_mark:
-
-```python
-from databuilder.ehrql import Dataset
-from databuilder.tables.beta.tpp import patients
-
-dataset = Dataset()
-dataset.age = patients.age_on("2023-01-01")
-dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset
-```
-
-### Python syntax and indentation errors
+### Code indentation error
 
 If a dataset definition contains python errors, you will probably see an error message 
 with two tracebacks.  The first is the actual error, the second is the error that was
-raised by ehrQL itself.  For example, there is an indentation error in the following dataset.
+raised by ehrQL itself. For example, there is an indentation error in the following dataset.
 
 #### Failing dataset definition :x:
 
@@ -149,11 +90,15 @@ from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
- dataset.define_population(dataset.age > 16)
+dataset.define_population(dataset.age > 16)
 ```
+
+### Forbidden variable names
 
 Similarly, if we try to use a variable name that is not allowed in ehrQL, for example, a name - `age!` -
 with a non-alphanumeric character:
+
+#### Failing dataset definition :x:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -185,6 +130,77 @@ SyntaxError: invalid syntax
 
 During handling of the above exception, another exception occurred:
 ...
+```
+
+#### Fixed dataset definition :heavy_check_mark:
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.age = patients.age_on("2023-01-01")
+```
+
+## Common ehrQL errors
+
+### Forgetting to set a population
+
+#### Failing dataset definition :x:
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.age = patients.age_on("2023-01-01")
+```
+
+Run the dataset definition with:
+```
+opensafely exec ehrql:v0 path/to/dataset_definition.py
+```
+
+#### Error
+
+```
+Traceback (most recent call last):
+  File "/opt/venv/bin/databuilder", line 8, in <module>
+    sys.exit(entrypoint())
+             ^^^^^^^^^^^^
+  File "/app/databuilder/__main__.py", line 35, in entrypoint
+    return main(sys.argv[1:], environ=os.environ)  # pragma: no cover
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/databuilder/__main__.py", line 75, in main
+    function(**kwargs)
+  File "/app/databuilder/main.py", line 61, in generate_dataset
+    generate_dataset_with_dummy_data(
+  File "/app/databuilder/main.py", line 99, in generate_dataset_with_dummy_data
+    results = DummyDataGenerator(variable_definitions).get_results()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/databuilder/dummy_data/generator.py", line 40, in __init__
+    self.patient_generator = DummyPatientGenerator(
+                             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/databuilder/dummy_data/generator.py", line 122, in __init__
+    self.query_info = QueryInfo.from_variable_definitions(variable_definitions)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/databuilder/dummy_data/query_info.py", line 163, in from_variable_definitions
+    for node in walk_tree(variable_definitions["population"])
+                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+KeyError: 'population'
+```
+
+A population has not been defined on the dataset.
+
+#### Fixed dataset definition :heavy_check_mark:
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.age = patients.age_on("2023-01-01")
+dataset.define_population(dataset.age > 16)  # Here we have now defined a population for the dataset
 ```
 
 ### Invalid variable names
