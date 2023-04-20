@@ -57,7 +57,7 @@ actions:
         population: outputs/data_extract.arrow
 ```
 
-:warning: The `population` filename specified *must* match the ehrQL output filename.
+:warning: The `population` filename *must* be identical to the output filename specified by `--output`.
 Otherwise you will see the following error when you use `opensafely run`
 to run the project actions:
 
