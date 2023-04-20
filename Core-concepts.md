@@ -13,7 +13,10 @@ with links in each section to a more detailed explanation.
 
 # What data can I access through ehrQL?
 
-* Primary care EHR data such as [patient demographics](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L27-L58), [medication events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L167-L170), [other clinical events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L159-L163)
+* Primary care EHR data such as:
+  * [patient demographics](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L27-L58)
+  * [medication events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L167-L170)
+  * [other clinical events](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L159-L163)
 * Some data from [secondary care](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L230-L271)
 * External data sets such as [death data from ONS](https://github.com/opensafely-core/ehrql/blob/c28b2e82defe43c2c1e8f379fb9308a952455d52/databuilder/tables/beta/tpp.py#L123-L155)
 * A full [list of datasets available through OpenSAFELY is available](https://docs.opensafely.org/data-sources/).
