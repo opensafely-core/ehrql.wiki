@@ -21,5 +21,49 @@ because this produces *much larger* files than the alternative formats.
 
 # Selecting an output format
 
-When using ehrQL, select an output format via the `--output` option.
-The filename extension that you provide determines …
+You select an output format
+when you specify an output filename to ehrQL with the `--output` option.
+The filename *extension* — for example, `.arrow` — that you provide determines the output format file.
+
+## Examples with `opensafely exec`
+
+### `.arrow`
+
+```
+opensafely exec databuilder:v0 generate-dataset "./dataset-definition.py" --dummy-tables "example-data/" --output "./outputs/data_extract.arrow"
+```
+
+### `.csv.gz`
+
+```
+opensafely exec databuilder:v0 generate-dataset "./dataset-definition.py" --dummy-tables "example-data/" --output "./outputs/data_extract.csv.gz"
+```
+
+## Example `project.yaml`
+
+```yaml
+version: "3.0"
+
+expectations:
+  population_size: 1000
+
+actions:
+  extract_data:
+    run: databuilder:v0 generate-dataset "./dataset_definition.py" --output "outputs/data_extract.arrow"
+    outputs:
+      highly_sensitive:
+        population: outputs/data_extract.arrow
+```
+
+:warning: The `population` filename specified *must* match the ehrQL output filename.
+Otherwise you will see the following error when you use `opensafely run`
+to run the project actions:
+
+```
+$ opensafely run run_all
+=> ProjectValidationError
+   Invalid project: 
+   1 validation error for Pipeline
+   __root__
+     --output in run command and outputs must match (type=value_error)
+```
