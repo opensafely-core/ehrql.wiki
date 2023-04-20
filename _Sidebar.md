@@ -6,6 +6,7 @@
     * [Where to start](https://github.com/opensafely-core/ehrql/wiki/Where-to-start)
     * [Core concepts](https://github.com/opensafely-core/ehrql/wiki/Core-concepts)
       * [Dataset definition, patient population and features](https://github.com/opensafely-core/ehrql/wiki/Dataset-definition,-patient-population-and-features)
+      * [ehrQL concepts](https://github.com/opensafely-core/ehrql/wiki/ehrQL-concepts)
       * [How ehrQL fits with a full OpenSAFELY project](https://github.com/opensafely-core/ehrql/wiki/ehrQL-in-OpenSAFELY-Projects)
       * [How to run ehrQL](https://github.com/opensafely-core/ehrql/wiki/running-ehrql)
     * More ehrQL details
