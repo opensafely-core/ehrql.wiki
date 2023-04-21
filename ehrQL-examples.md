@@ -574,4 +574,65 @@ dataset.mean_of_proportion_of_max_hba1c_observed = max_hba1c - clinical_events.w
 ).numeric_value.mean_for_patient()
 ```
 
+## Finding events within a date range
+
+### Finding events within a fixed date range
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.has_recent_astha_diagnosis = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date.is_on_or_between("2022-07-01", "2023-01-01")
+).exists_for_patient()
+```
+
+### Finding events within a date range plus a constant
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.query_language import weeks
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+
+index_date = "2022-07-01"
+
+dataset = Dataset()
+dataset.has_recent_astha_diagnosis = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date.is_on_or_between(index_date, index_date + weeks(2))
+).exists_for_patient()
+```
+
+### Finding events within a dynamic date range
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.query_language import months
+from databuilder.tables.beta.tpp import clinical_events
+
+diabetes_codelist = codelist_from_csv(XXX)
+hba1c_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+first_diabetes_code_date = clinical_events.where(
+        clinical_events.snomedct_code.is_in(diabetes_codelist)
+).sort_by(
+        clinical_events.date
+).first_for_patient().date
+
+dataset.count_of_hba1c_tests_6mo_post_first_diabetes_code = clinical_events.where(
+        clinical_events.snomedct_code.is_in(hba1c_codelist)
+).where(
+        clinical_events.date.is_on_or_between(first_diabetes_code_date, first_diabetes_code_date + months(6))
+).count_for_patient()
+```
+
 ### etc
