@@ -364,7 +364,7 @@ statin_medications = codelist_from_csv(XXX)
 
 dataset = Dataset()
 dataset.first_statin_prescription_date = medications.where(
-        medications.snomedct_code.is_in(statin_medications)
+        medications.dmd_code.is_in(statin_medications)
 ).where(
         medications.date.is_on_or_after("2022-07-01")
 ).sort_by(
@@ -380,7 +380,7 @@ statin_medications = codelist_from_csv(XXX)
 
 dataset = Dataset()
 dataset.last_statin_prescription_date = medications.where(
-        medications.snomedct_code.is_in(statin_medications)
+        medications.dmd_code.is_in(statin_medications)
 ).where(
         medications.date.is_on_or_after("2022-07-01")
 ).sort_by(
@@ -414,7 +414,7 @@ cardiac_diagnosis_codes = codelist_from_csv(XXX)
 
 dataset = Dataset()
 dataset.last_cardiac_hospitalisation_date = medications.where(
-        medications.snomedct_code.is_in(cardiac_diagnosis_codes)
+        medications.dmd_code.is_in(cardiac_diagnosis_codes)
 ).where(
         medications.date.is_on_or_after("2022-07-01")
 ).sort_by(
@@ -500,5 +500,30 @@ dataset.first_asthma_diagnosis_date = first_asthma_diagnosis.date
 ## Finding events occuring close in time to another event
 
 ### Finding the code of the first medication after the first clinical event matching some criteria
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.query_language import weeks
+from databuilder.tables.beta.tpp import clinical_events, medications
+
+asthma_codelist = codelist_from_csv(XXX)
+inhaled_corticosteroid_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+first_asthma_diagnosis_date = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date.is_on_or_after("2022-07-01")
+).sort_by(
+        clinical_events.date
+).first_for_patient().date
+dataset.first_asthma_diagnosis_date = first_asthma_diagnosis_date
+dataset.count_ics_prescriptions_2wks_post_diagnosis = medications.where(
+        medications.dmd_code.isin(inhaled_corticosteroid_codelist
+).where(
+        medications.date.is_on_or_between(first_asthma_diagnosis_date,first_asthma_diagnosis_date + weeks(2))
+)
+
+```
 
 ### etc
