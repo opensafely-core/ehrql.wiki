@@ -16,9 +16,8 @@ that ehrQL code must also adhere to.
 
 ### Code indentation error
 
-If a dataset definition contains python errors, you will probably see an error message 
-with two tracebacks.  The first is the actual error, the second is the error that was
-raised by ehrQL itself. For example, there is an indentation error in the following dataset.
+Python has quite particular rules about indentation. If a dataset definition contains indentation errors, 
+the error message will tell you about them. For example, there is an indentation error in the following dataset.
 
 #### Failing dataset definition :x:
 
@@ -30,60 +29,25 @@ dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
  dataset.define_population(dataset.age > 16) # This line has incorrect indentation.
 ```
-Note the last line has a leading space; this is a python syntax error.
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
 
 ```
-Traceback (most recent call last):
-  File "/app/databuilder/main.py", line 246, in load_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+Failed to import 'analysis/dataset_definition.py':
+
   File "/workspace/analysis/dataset_definition.py", line 6
     dataset.define_population(dataset.age > 16)
 IndentationError: unexpected indent
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/venv/bin/databuilder", line 8, in <module>
-    sys.exit(entrypoint())
-             ^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 35, in entrypoint
-    return main(sys.argv[1:], environ=os.environ)  # pragma: no cover
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 75, in main
-    function(**kwargs)
-  File "/app/databuilder/main.py", line 46, in generate_dataset
-    dataset_definition = load_dataset_definition(definition_file, user_args)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/main.py", line 217, in load_dataset_definition
-    module = load_module(definition_file, user_args)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/main.py", line 249, in load_module
-    traceback = get_trimmed_traceback(exc, module.__file__)
-                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/utils/traceback_utils.py", line 17, in get_trimmed_traceback
-    first_user_frame = next(
-                       ^^^^^
-StopIteration
 ```
 
-Everything from 
-```
-During handling of the above exception, another exception occurred:
-```
-is the error raised when ehrQL failed to execute. The actual error is found in the first traceback. The key line is:
-```
-IndentationError: unexpected indent
+The error message tells us that there is an indentation error, and also the line that 
+the error occurred on.
+
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
@@ -114,26 +78,18 @@ dataset.age! = patients.age_on("2023-01-01") # age! is an invalid variable name.
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
 
 ```
-Traceback (most recent call last):
-  File "/app/databuilder/main.py", line 246, in load_module
-    spec.loader.exec_module(module)
-  File "<frozen importlib._bootstrap_external>", line 936, in exec_module
-  File "<frozen importlib._bootstrap_external>", line 1074, in get_code
-  File "<frozen importlib._bootstrap_external>", line 1004, in source_to_code
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/workspace/analysis/dataset_definition.py", line 7
-    dataset.age! = age
+Failed to import 'analysis/dataset_definition.py':
+
+  File "/workspace/analysis/dataset_definition.py", line 5
+    dataset.age! = patients.age_on("2023-01-01") # age! is an invalid variable name.
                ^
 SyntaxError: invalid syntax
-
-During handling of the above exception, another exception occurred:
-...
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
@@ -165,7 +121,7 @@ dataset.age = patients.age_on("2023-01-01")
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
@@ -226,15 +182,12 @@ dataset.population = patients.age_on("2023-01-01") > 16)
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
 
 ```
-2023-04-19 15:35:03 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
-Failed to import 'analysis/dataset_definition.py':
-
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 6, in <module>
     dataset.population = patients.age_on("2023-01-01") > 16
@@ -279,15 +232,12 @@ dataset.variables = patients.age_on("2023-01-01") > 16)
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
 
 ```
-2023-04-19 15:38:12 [info     ] Compiling dataset definition from analysis/dataset_definition.py [databuilder.main] 
-Failed to import 'analysis/dataset_definition.py':
-
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 5, in <module>
     dataset.variables = patients.age_on("2023-01-01") > 16
@@ -318,12 +268,12 @@ from databuilder.tables.beta.tpp import patients
 dataset = Dataset()
 age = patients.age_on("2023-01-01")
 dataset.define_population(age > 16)
-dataset.__age = age
+dataset._age = age
 ```
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
@@ -331,9 +281,10 @@ opensafely exec ehrql:v0 path/to/dataset_definition.py
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 7, in <module>
-    dataset.__age = age
+    dataset._age = age
     ^^^^^^^^^^^^^
-AttributeError: Variable names must not start with underscores (you defined a variable '__age')
+AttributeError: Variable names must start with a letter, and contain only alphanumeric characters and underscores (you defined a variable '_age')
+
 ```
 
 #### Fixed data definition :heavy_check_mark:
@@ -345,7 +296,7 @@ from databuilder.tables.beta.tpp import patients
 dataset = Dataset()
 age = patients.age_on("2023-01-01")
 dataset.define_population(age > 16)
-dataset.age = age # __age variable renamed to remove the leading underscores.
+dataset.age = age # _age variable renamed to remove the leading underscores.
 ```
 
 ### Re-defining a variable
@@ -368,7 +319,7 @@ dataset.age = age1
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
@@ -414,7 +365,7 @@ dataset.age
 
 Run the dataset definition with:
 ```
-opensafely exec ehrql:v0 path/to/dataset_definition.py
+opensafely exec ehrql:v0 analysis/dataset_definition.py
 ```
 
 #### Error
