@@ -136,24 +136,13 @@ Traceback (most recent call last):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/app/databuilder/__main__.py", line 75, in main
     function(**kwargs)
-  File "/app/databuilder/main.py", line 61, in generate_dataset
-    generate_dataset_with_dummy_data(
-  File "/app/databuilder/main.py", line 99, in generate_dataset_with_dummy_data
-    results = DummyDataGenerator(variable_definitions).get_results()
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/dummy_data/generator.py", line 40, in __init__
-    self.patient_generator = DummyPatientGenerator(
-                             ^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/dummy_data/generator.py", line 122, in __init__
-    self.query_info = QueryInfo.from_variable_definitions(variable_definitions)
-                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/dummy_data/query_info.py", line 163, in from_variable_definitions
-    for node in walk_tree(variable_definitions["population"])
-                          ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
-KeyError: 'population'
+  File "/app/databuilder/main.py", line 42, in generate_dataset
+    variable_definitions = compile(dataset_definition)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/app/databuilder/query_language.py", line 80, in compile
+    raise AttributeError(
+AttributeError: A population has not been defined; define one with define_population()
 ```
-
-A population has not been defined on the dataset.
 
 #### Fixed dataset definition :heavy_check_mark:
 
