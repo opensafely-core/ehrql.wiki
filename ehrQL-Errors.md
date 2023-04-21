@@ -48,7 +48,6 @@ IndentationError: unexpected indent
 The error message tells us that there is an indentation error, and also the line that 
 the error occurred on.
 
-```
 
 #### Fixed dataset definition :heavy_check_mark:
 
