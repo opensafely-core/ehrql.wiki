@@ -22,7 +22,7 @@
       * [Getting properties of an event matching some criteria](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#getting-properties-of-an-event-matching-some-criteria)
       * [Finding events occuring close in time to another event](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#finding-events-occuring-close-in-time-to-another-event)
       * [Performing arithmetic on numeric values of clinical events](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#performing-arithmetic-on-numeric-values-of-clinical-events)
-      * [Finding events within a date range](https://github.com/opensafely-core/ehrql/wiki/ehQL-examples#finding-events-within-a-date-range)
+      * [Finding events within a date range](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#finding-events-within-a-date-range)
       * [Extracting parts of dates and date differences](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#extracting-parts-of-dates-and-date-differences)
     * [ehrQL errors](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors)
       * [Python syntax errors](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#python-syntax-errors)
