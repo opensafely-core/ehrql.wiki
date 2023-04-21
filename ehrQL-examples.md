@@ -635,4 +635,24 @@ dataset.count_of_hba1c_tests_6mo_post_first_diabetes_code = clinical_events.wher
 ).count_for_patient()
 ```
 
-### etc
+### Excluding events which have happened in the future
+
+Data quality issues with many sources may result in events apparently happening in future dates (e.g. 9999-01-01), it is useful to filter these from your analysis.
+
+```python
+from datetime import date
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.has_recent_astha_diagnosis = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date > "2022-07-01"
+).where(
+        clinical_events.date < datetime.today()
+).exists_for_patient()
+
+```
