@@ -424,13 +424,78 @@ dataset.last_cardiac_hospitalisation_date = medications.where(
 
 ### What is the clinical event, matching some criteria, with the least/greatest value?
 
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+hba1c_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.first_asthma_diagnosis_date = clinical_events.where(
+        clinical_events.snomedct_code.is_in(hba1c_codelist)
+).where(
+        clinical_events.date.is_on_or_after("2022-07-01")
+).numeric_value.maximum_for_patient()
+```
+
 ## Getting properties of an event matching some criteria
 
 ### What is the code of the first/last clinical event matching some criteria?
 
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.first_asthma_diagnosis_date = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date.is_on_or_after("2022-07-01")
+).sort_by(
+        clinical_events.date
+).first_for_patient().snomedct_code
+```
+
 ### What is the date of the first/last clinical event matching some criteria?
 
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.first_asthma_diagnosis_date = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date.is_on_or_after("2022-07-01")
+).sort_by(
+        clinical_events.date
+).first_for_patient().date
+```
+
 ### What is the code and date of the first/last clinical event matching some criteria?
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+first_asthma_diagnosis = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).where(
+        clinical_events.date.is_on_or_after("2022-07-01")
+).sort_by(
+        clinical_events.date
+).first_for_patient()
+dataset.first_asthma_diagnosis_code = first_asthma_diagnosis.snomedct_code
+dataset.first_asthma_diagnosis_date = first_asthma_diagnosis.date
+
+```
 
 ## Finding events occuring close in time to another event
 
