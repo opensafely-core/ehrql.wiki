@@ -535,4 +535,43 @@ dataset.count_ics_prescriptions_2wks_post_diagnosis = medications.where(
 
 ## Performing arithmetic on numeric values of clinical events
 
+## Finding the mean observed value of clinical events matching some criteria
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+hba1c_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.mean_hba1c = clinical_events.where(
+        clinical_events.snomedct_code.is_in(hba1c_codelist)
+).where(
+        clinical_events.date.is_on_or_after("2022-07-01")
+).numeric_value.mean_for_patient()
+```
+
+### Finding the observed value of clinical events matching some criteria expressed relative to another value
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+hba1c_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+max_hba1c = clinical_events.where(
+        clinical_events.snomedct_code.is_in(hba1c_codelist)
+).where(
+        clinical_events.date.is_on_or_after("2022-07-01")
+).numeric_value.maximum_for_patient()
+
+dataset.mean_of_proportion_of_max_hba1c_observed = max_hba1c - clinical_events.where(clinical_events.snomedct_code.is_in(hba1c_codelist)
+).where(
+        clinical_events.numeric_value == max_hba1c
+).sort_by(
+        clinical_events.date
+).numeric_value.mean_for_patient()
+```
+
 ### etc
