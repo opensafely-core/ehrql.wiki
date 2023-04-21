@@ -431,11 +431,18 @@ from databuilder.tables.beta.tpp import clinical_events
 hba1c_codelist = codelist_from_csv(XXX)
 
 dataset = Dataset()
-dataset.first_asthma_diagnosis_date = clinical_events.where(
+max_hba1c = clinical_events.where(
         clinical_events.snomedct_code.is_in(hba1c_codelist)
 ).where(
         clinical_events.date.is_on_or_after("2022-07-01")
 ).numeric_value.maximum_for_patient()
+
+dataset.date_of_max_hba1c_observed = clinical_events.where(clinical_events.snomedct_code.is_in(hba1c_codelist)
+).where(
+        clinical_events.numeric_value == max_hba1c
+).sort_by(
+        clinical_events.date
+).last_for_patient().date
 ```
 
 ## Getting properties of an event matching some criteria
@@ -525,5 +532,7 @@ dataset.count_ics_prescriptions_2wks_post_diagnosis = medications.where(
 )
 
 ```
+
+## Performing arithmetic on numeric values of clinical events
 
 ### etc
