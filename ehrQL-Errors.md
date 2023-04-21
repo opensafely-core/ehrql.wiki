@@ -634,22 +634,128 @@ dataset.date_at_age_16 = patients.date_of_birth + years(16)
 
 #### Failing dataset definition :x:
 
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import clinical_events
+
+dataset = Dataset()
+first_event = clinical_events.sort_by(date).first_for_patient()
+dataset.event_date = first_event.date
+```
+
 #### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 5, in <module>
+    first_event = clinical_events.sort_by(date).first_for_patient()
+                                          ^^^^
+NameError: name 'date' is not defined
+```
 
 #### Fixed dataset definition :heavy_check_mark:
+
+Columns can be specified as the table attribute:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import clinical_events
+
+dataset = Dataset()
+first_event = clinical_events.sort_by(clinical_events.date).first_for_patient()
+dataset.event_date = first_event.date
+```
+They can also be specified as a name string:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import clinical_events
+
+dataset = Dataset()
+first_event = clinical_events.sort_by("date").first_for_patient()
+dataset.event_date = first_event.date
+```
 
 ### Specifying a default for `case` which is a different type to the values
 
+In the following dataset definition, two age groups are defined as integers (1 and 2). A default
+value (for patients who don't fall into one of the categories) is defined as "unknown".  This is
+an error - any default value given for a case statement must be of the same type (or None).
+
 #### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import case, patients, when
+
+dataset = Dataset()
+
+age = patients.age_on("2023-01-01")
+dataset.age_group = case(
+   when(age < 10).then(1),
+   when(age > 80).then(2),
+   default="unknown",
+)
+```
 
 #### Error
-
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 7, in <module>
+    dataset.age_group5 = case(
+                         ^^^^^
+databuilder.query_model.nodes.TypeValidationError: Case.default requires 'databuilder.query_model.nodes.Series[int] | None' but got 'databuilder.query_model.nodes.Series[str]'
+```
 #### Fixed dataset definition :heavy_check_mark:
 
+```
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import case, patients, when
+
+dataset = Dataset()
+
+age = patients.age_on("2023-01-01")
+dataset.age_group = case(
+   when(age < 10).then(1),
+   when(age > 80).then(2),
+   default=0,
+)
+```
 ### Using is_in without a container
 
 #### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+
+age = patients.age_on("2023-01-01")
+dataset.age_30 = age.is_in(30)
+```
 
 #### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 7, in <module>
+    dataset.age_30 = age.is_in(30)
+                     ^^^^^^^^^^^^^
+databuilder.query_model.nodes.TypeValidationError: In.rhs requires 'databuilder.query_model.nodes.Series[collections.abc.Set[int]]' but got 'databuilder.query_model.nodes.Series[int]'
+```
+
+Note that this is also an error:
+```
+dataset.age_30_or_40 = age.is_in(30, 40)
+```
 
 #### Fixed dataset definition :heavy_check_mark:
+Arguments passed to `is_in` must be wrapped in a python container - a set, list or tuple.
+All of the following features defined with `is_in` are valid.
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+
+age = patients.age_on("2023-01-01")
+dataset.age_30_list = age.is_in([30])
+dataset.age_30_or_40_set = age.is_in({30, 40})
+dataset.age_30_or_40_tuple = age.is_in((30, 40))
+```
