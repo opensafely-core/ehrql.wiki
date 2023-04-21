@@ -467,18 +467,83 @@ age = patients.age_on("2023-01-01")
 dataset.define_population(age >= 10)  # age is now being compared to the integer 10
 ```
 
+### Invalid keywords "and", "or", "not"
 
-### Trying to use keywords “and”, “or”, “not”
+In normal python, logical operations can be performed using the keywords `and`, `or` and `not`. In ehrQL
+these are prohibited and will raise an error.
+
+#### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.define_population((age >= 16) and (age <= 80))
+```
+
+#### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 6, in <module>
+    dataset.define_population((age >= 16) and (age <= 80))
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: The keywords 'and', 'or', and 'not' cannot be used with ehrQL, please use the operators '&', '|' and '~' instead.
+(You will also see this error if you try use a chained comparison, such as 'a < b < c'.)
+```
+
+#### Fixed dataset definition :heavy_check_mark:
+As described in the error message, use the operator `&` instead:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.define_population((age >= 16) & (age <= 80))
+```
+
+### Chaining comparisons
+
+Chained comparisons are not allowed in ehrQL.
+
+#### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.define_population(16 < age <= 80)
+```
+
+#### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 6, in <module>
+    dataset.define_population(16 < age <= 80)
+                              ^^^^^^^^^^^^^^
+TypeError: The keywords 'and', 'or', and 'not' cannot be used with ehrQL, please use the operators '&', '|' and '~' instead.
+(You will also see this error if you try use a chained comparison, such as 'a < b < c'.)
+```
+
+#### Fixed dataset definition :heavy_check_mark:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.define_population((age >= 16) & (age <= 80))
+```
+
+### Trying to perform arithmetic operations with an integer column and a float constant
 
 #### Failing dataset definition :x:
 
 #### Error
 
 #### Fixed dataset definition :heavy_check_mark:
-
-### Chaining comparisons
-
-### Trying to perform arithmetic operations with an integer column and a float constant
 
 ### Calculate a date difference without specifying return units
 
