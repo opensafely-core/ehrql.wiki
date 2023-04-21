@@ -539,18 +539,117 @@ dataset.define_population((age >= 16) & (age <= 80))
 
 ### Trying to perform arithmetic operations with an integer column and a float constant
 
+In the following dataset, `age` is an integer. We cannot subtract a float from it.
+
+#### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.age_minus_5 = age - 5.5
+```
+
+#### Error
+
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 6, in <module>
+    dataset.age_minus_5 = age - 5.5
+                          ~~~~^~~~~
+databuilder.query_model.nodes.TypeValidationError: Subtract.rhs requires 'databuilder.query_model.nodes.Series[int]' but got 'databuilder.query_model.nodes.Series[float]'
+```
+
+#### Fixed dataset definition :heavy_check_mark:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.age_minus_5 = age - 5
+```
+
+### Calculate a date difference without specifying return units
+
+#### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.age_in_may = "2023-05-01" - patients.date_of_birth
+```
+#### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 5, in <module>
+    dataset.age_in_may = "2023-05-01" - patients.date_of_birth
+    ^^^^^^^^^^^^^^^^^^
+TypeError: Invalid variable 'age_in_may'. Dataset variables must be values not whole rows
+```
+To fix this error, specify the units of the date difference that you want in the feature:
+
+#### Fixed dataset definition :heavy_check_mark:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.age_in_may = ("2023-05-01" - patients.date_of_birth).years
+```
+
+### Trying to subtract/add constants to dates
+
+#### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.date_at_age_16 = patients.date_of_birth + 16
+```
+#### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 5, in <module>
+    dataset.date_at_age_16 = patients.date_of_birth + 16
+                             ~~~~~~~~~~~~~~~~~~~~~~~^~~~
+TypeError: unsupported operand type(s) for +: 'DatePatientSeries' and 'int'
+```
+ehrQL cannot add an integer to a date - it needs to know what sort of time unit
+we are adding (days, months, years).
+
+#### Fixed dataset definition :heavy_check_mark:
+```
+from databuilder.ehrql import Dataset, years
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+dataset.date_at_age_16 = patients.date_of_birth + years(16)
+```
+
+### Incorrectly referencing a table column
+
 #### Failing dataset definition :x:
 
 #### Error
 
 #### Fixed dataset definition :heavy_check_mark:
 
-### Calculate a date difference without specifying return units
-
-### Trying to subtract/add constants to dates
-
-### Incorrectly referencing a table column
-
 ### Specifying a default for `case` which is a different type to the values
 
+#### Failing dataset definition :x:
+
+#### Error
+
+#### Fixed dataset definition :heavy_check_mark:
+
 ### Using is_in without a container
+
+#### Failing dataset definition :x:
+
+#### Error
+
+#### Fixed dataset definition :heavy_check_mark:
