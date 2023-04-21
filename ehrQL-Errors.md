@@ -60,9 +60,9 @@ dataset.age = patients.age_on("2023-01-01")
 dataset.define_population(dataset.age > 16) # This line now has correct indentation.
 ```
 
-### Forbidden variable names
+### Forbidden feature names
 
-Python has constraints on allowed variable names.
+Python has constraints on allowed variable names, which also apply to the names of dataset features.
 For example, a name — `age!` — with a non-alphanumeric character is invalid:
 
 #### Failing dataset definition :x:
@@ -72,7 +72,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.age! = patients.age_on("2023-01-01") # age! is an invalid variable name.
+dataset.age! = patients.age_on("2023-01-01") # age! is an invalid feature name.
 ```
 
 Run the dataset definition with:
@@ -86,7 +86,7 @@ opensafely exec ehrql:v0 analysis/dataset_definition.py
 Failed to import 'analysis/dataset_definition.py':
 
   File "/workspace/analysis/dataset_definition.py", line 5
-    dataset.age! = patients.age_on("2023-01-01") # age! is an invalid variable name.
+    dataset.age! = patients.age_on("2023-01-01") # age! is an invalid feature name.
                ^
 SyntaxError: invalid syntax
 ```
@@ -98,7 +98,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.age = patients.age_on("2023-01-01") # We have changed the invalid variable name, "age!", to a valid one, "age". 
+dataset.age = patients.age_on("2023-01-01") # We have changed the invalid feature name, "age!", to a valid one, "age". 
 ```
 
 ## Common ehrQL errors
@@ -140,9 +140,9 @@ dataset.age = patients.age_on("2023-01-01")
 dataset.define_population(dataset.age > 16) # Here we have now defined a population for the dataset.
 ```
 
-### Invalid variable name: `population` is a reserved name
+### Invalid feature name: `population` is a reserved name
 
-There are a few constraints on variable names in ehrQL.
+There are a few constraints on feature names in ehrQL.
 
 #### Failing dataset definition :x:
 
@@ -181,7 +181,7 @@ dataset = Dataset()
 dataset.define_population(patients.age_on("2023-01-01") > 16)
 ```
 
-Or rename the variable, if it is required as a separate output:
+Or rename the feature, if it is required as a separate output:
 
 ```python
 from databuilder.ehrql import Dataset
@@ -191,7 +191,7 @@ dataset = Dataset()
 dataset.over_16 = patients.age_on("2023-01-01") > 16
 ```
 
-### Invalid variable name: `variables` is a reserved name
+### Invalid feature name: `variables` is a reserved name
 
 #### Failing dataset definition :x:
 
@@ -220,7 +220,7 @@ AttributeError: 'variables' is not an allowed variable name
 ```
 #### Fixed dataset definition :heavy_check_mark:
 
-Rename the variable to something other than `variables`.
+Rename the feature to something other than `variables`.
 
 ```python
 from databuilder.ehrql import Dataset
@@ -231,7 +231,7 @@ dataset.age_greater_than_16 = patients.age_on("2023-01-01") > 16)
 ...
 ```
 
-### Invalid variable name: variable names must not start with underscores
+### Invalid feature name: feature names must not start with underscores
 
 #### Failing dataset definition :x:
 
@@ -270,10 +270,10 @@ from databuilder.tables.beta.tpp import patients
 dataset = Dataset()
 age = patients.age_on("2023-01-01")
 dataset.define_population(age > 16)
-dataset.age = age # _age variable renamed to remove the leading underscores.
+dataset.age = age # _age feature renamed to remove the leading underscores.
 ```
 
-### Re-defining a variable
+### Re-defining a feature
 
 In the following dataset definition, `dataset.age` is first defined as `age` and then defined again as `age1`.
 
@@ -317,12 +317,12 @@ age = patients.age_on("2000-01-01")
 age1 = patients.age_on("2023-01-01")
 dataset.define_population(age > 16) 
 dataset.age = age
-dataset.age1 = age1 # The second age variable now has a unique name on the dataset
+dataset.age1 = age1 # The second age feature now has a unique name on the dataset
 ```
 
-### Undefined variables
+### Undefined features
 
-All variables set on a dataset must be defined; in the following dataset, `age` has been 
+All features set on a dataset must be defined; in the following dataset, `age` has been 
 defined on its own, but has not been defined when set on the dataset:
 
 #### Failing dataset definition :x:
@@ -363,7 +363,7 @@ dataset.define_population(age > 16)
 dataset.age = age # dataset.age is now defined
 ```
 
-### Trying to set a variable on a dataset that has more than one row per patient
+### Trying to set a feature that has more than one row per patient
 
 #### Failing dataset definition :x:
 ```
@@ -397,17 +397,84 @@ latest_registration_per_patient = practice_registrations.sort_by(practice_regist
 dataset.registered_on = latest_registration_per_patient.start_date
 ```
 
+### Trying to set a feature to a row rather than a value
+
+In the following dataset definition, we have reduce the practice registrations to one row per patient, but
+we have not selected a value as the feature:
+
+#### Failing dataset definition :x:
+
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
+
+dataset = Dataset()
+dataset.registered_on = practice_registrations.sort_by(practice_registrations.start_date).last_for_patient()
+```
+
+#### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 5, in <module>
+    dataset.registered_on = practice_registrations.sort_by(practice_registrations.start_date).last_for_patient()
+    ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Invalid variable 'registered_on'. Dataset variables must be values not whole rows
+```
+Fix the dataset definition by setting the feature to a single value, in this case, `start_date`.
+
+#### Fixed dataset definition :heavy_check_mark:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
+
+dataset = Dataset()
+latest_registration_per_patient = practice_registrations.sort_by(practice_registrations.start_date).last_for_patient()
+dataset.registered_on = latest_registration_per_patient.start_date
+```
+
 ### Type errors in ehrQL expressions
+
+Many ehrQL comparisons require the elements being compared to be of the same type.
+
+In the following dataset definition, `age` is an integer, but in the last line we
+try to define the population by comparing age to the string `"10"`
+
+#### Failing dataset definition :x:
+```from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.define_population(age >= "10")
+```
+
+#### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 6, in <module>
+    dataset.define_population(age >= "10")
+                              ^^^^^^^^^^^
+databuilder.query_model.nodes.TypeValidationError: GE.rhs requires 'databuilder.query_model.nodes.Series[int]' but got 'databuilder.query_model.nodes.Series[str]'
+```
+
+#### Fixed dataset definition :heavy_check_mark:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import patients
+
+dataset = Dataset()
+age = patients.age_on("2023-01-01")
+dataset.define_population(age >= 10)  # age is now being compared to the integer 10
+```
+
+
+### Trying to use keywords “and”, “or”, “not”
 
 #### Failing dataset definition :x:
 
 #### Error
 
 #### Fixed dataset definition :heavy_check_mark:
-
-### Trying to set a variable to a row rather than a value
-
-### Trying to use keywords “and”, “or”, “not”
 
 ### Chaining comparisons
 
