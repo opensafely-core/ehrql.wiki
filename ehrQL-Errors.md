@@ -126,21 +126,7 @@ opensafely exec ehrql:v0 analysis/dataset_definition.py
 #### Error
 
 ```
-Traceback (most recent call last):
-  File "/opt/venv/bin/databuilder", line 8, in <module>
-    sys.exit(entrypoint())
-             ^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 35, in entrypoint
-    return main(sys.argv[1:], environ=os.environ)  # pragma: no cover
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/__main__.py", line 75, in main
-    function(**kwargs)
-  File "/app/databuilder/main.py", line 42, in generate_dataset
-    variable_definitions = compile(dataset_definition)
-                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/app/databuilder/query_language.py", line 80, in compile
-    raise AttributeError(
-AttributeError: A population has not been defined; define one with define_population()
+A population has not been defined; define one with define_population()
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
@@ -380,12 +366,44 @@ dataset.age = age # dataset.age is now defined
 ### Trying to set a variable on a dataset that has more than one row per patient
 
 #### Failing dataset definition :x:
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
+
+dataset = Dataset()
+dataset.registered_on = practice_registrations.start_date
+```
+The `practice_registrations` table contains multiple rows per patient.
+
+#### Error
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 5, in <module>
+    dataset.registered_on = practice_registrations.start_date
+    ^^^^^^^^^^^^^^^^^^^^^
+TypeError: Invalid variable 'registered_on'. Dataset variables must return one row per patient
+```
+
+#### Fixed dataset definition :heavy_check_mark:
+To return the latest `registered_on` date, first sort the practice registrations table, find the 
+last registration for each patient, and *then* get the start date.
+
+```
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import practice_registrations
+
+dataset = Dataset()
+latest_registration_per_patient = practice_registrations.sort_by(practice_registrations.start_date).last_for_patient()
+dataset.registered_on = latest_registration_per_patient.start_date
+```
+
+### Type errors in ehrQL expressions
+
+#### Failing dataset definition :x:
 
 #### Error
 
 #### Fixed dataset definition :heavy_check_mark:
-
-### Type errors in ehrQL expressions
 
 ### Trying to set a variable to a row rather than a value
 
