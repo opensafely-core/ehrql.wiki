@@ -38,7 +38,7 @@
         * [Trying to set a feature that has more than one row per patient](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#trying-to-set-a-feature-that-has-more-than-one-row-per-patient)
         * [Trying to set a feature to a row rather than a value](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#trying-to-set-a-feature-to-a-row-rather-than-a-value)
         * [Type errors in ehrQL expressions](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#type-errors-in-ehrql-expressions)
-        * [Trying to use keywords “and”, “or”, “not”](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#trying-to-use-keywords--and----or----not-)
+        * [Invalid keywords “and”, “or”, “not”](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#invalid-keywords--and----or----not-)
         * [Chaining comparisons](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#chaining-comparisons)
         * [Trying to perform arithmetic operations with an integer column and a float constant](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#trying-to-perform-arithmetic-operations-with-an-integer-column-and-a-float-constant)
         * [Calculate a date difference without specifying return units](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#calculate-a-date-difference-without-specifying-return-units)
