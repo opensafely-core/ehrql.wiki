@@ -566,12 +566,13 @@ max_hba1c = clinical_events.where(
         clinical_events.date.is_on_or_after("2022-07-01")
 ).numeric_value.maximum_for_patient()
 
-dataset.mean_of_proportion_of_max_hba1c_observed = max_hba1c - clinical_events.where(clinical_events.snomedct_code.is_in(hba1c_codelist)
+dataset.mean_of_proportion_of_max_hba1c_observed = max_hba1c - (
+clinical_events.where(clinical_events.snomedct_code.is_in(hba1c_codelist)
 ).where(
         clinical_events.numeric_value == max_hba1c
 ).sort_by(
         clinical_events.date
-).numeric_value.mean_for_patient()
+).numeric_value.mean_for_patient())
 ```
 
 ## Finding events within a date range
