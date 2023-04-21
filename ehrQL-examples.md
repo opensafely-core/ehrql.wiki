@@ -243,7 +243,7 @@ from databuilder.tables.beta.tpp import clinical_events
 asthma_codelist = codelist_from_csv(XXX)
 
 dataset = Dataset()
-dataset.has_had_astha_diagnosis = clinical_events.where(
+dataset.has_had_asthma_diagnosis = clinical_events.where(
         clinical_events.snomedct_code.is_in(asthma_codelist)
 ).exists_for_patient()
 ```
@@ -257,7 +257,7 @@ from databuilder.tables.beta.tpp import clinical_events
 asthma_codelist = codelist_from_csv(XXX)
 
 dataset = Dataset()
-dataset.has_recent_astha_diagnosis = clinical_events.where(
+dataset.has_recent_asthma_diagnosis = clinical_events.where(
         clinical_events.snomedct_code.is_in(asthma_codelist)
 ).where(
         clinical_events.date.is_on_or_between("2022-07-01", "2023-01-01")
@@ -586,7 +586,7 @@ from databuilder.tables.beta.tpp import clinical_events
 asthma_codelist = codelist_from_csv(XXX)
 
 dataset = Dataset()
-dataset.has_recent_astha_diagnosis = clinical_events.where(
+dataset.has_recent_asthma_diagnosis = clinical_events.where(
         clinical_events.snomedct_code.is_in(asthma_codelist)
 ).where(
         clinical_events.date.is_on_or_between("2022-07-01", "2023-01-01")
@@ -605,7 +605,7 @@ asthma_codelist = codelist_from_csv(XXX)
 index_date = "2022-07-01"
 
 dataset = Dataset()
-dataset.has_recent_astha_diagnosis = clinical_events.where(
+dataset.has_recent_asthma_diagnosis = clinical_events.where(
         clinical_events.snomedct_code.is_in(asthma_codelist)
 ).where(
         clinical_events.date.is_on_or_between(index_date, index_date + weeks(2))
@@ -648,7 +648,7 @@ from databuilder.tables.beta.tpp import clinical_events
 asthma_codelist = codelist_from_csv(XXX)
 
 dataset = Dataset()
-dataset.has_recent_astha_diagnosis = clinical_events.where(
+dataset.has_recent_asthma_diagnosis = clinical_events.where(
         clinical_events.snomedct_code.is_in(asthma_codelist)
 ).where(
         clinical_events.date > "2022-07-01"
@@ -656,4 +656,65 @@ dataset.has_recent_astha_diagnosis = clinical_events.where(
         clinical_events.date < datetime.today()
 ).exists_for_patient()
 
+```
+
+## Extracting parts of dates and date differences
+
+### Finding the year an event occurred
+
+```python
+from datetime import date
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+dataset.year_of_first = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).sort_by(
+        clinical_events.date
+).first_for_patient().date.year
+
+```
+
+### Finding prescriptions made in paricular months of the year
+
+```python
+from databuilder.ehrql import Dataset
+from databuilder.tables.beta.tpp import medications
+
+amoxicillin_codelist = codelist_from_csv(XXX)
+
+winter_months = [10,11,12,1,2,3]
+
+dataset = Dataset()
+dataset.winter_amoxicillin_count = medications.where(
+        medications.dmd_code.isin(amoxicillin_codelist)
+).where(
+        medications.date.month.isin(winter_months)
+)
+```
+
+### Finding the number of weeks between two events
+
+```python
+from databuilder.ehrql import Dataset, codelist_from_csv
+from databuilder.tables.beta.tpp import clinical_events
+
+asthma_codelist = codelist_from_csv(XXX)
+asthma_review_codelist = codelist_from_csv(XXX)
+
+dataset = Dataset()
+first_asthma_diagnosis = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_codelist)
+).sort_by(clinical_events.date).first_for_patient()
+
+first_asthma_review = clinical_events.where(
+        clinical_events.snomedct_code.is_in(asthma_review_codelist)
+).where(
+        clinical_events.date.is_on_or_after(first_asthma_diagnosis)
+).sort_by(clinical_events.date).first_for_patient()
+
+dataset.weeks_between_diagnosis_and_review = (first_asthma_review - first_asthma_diagnosis).weeks
 ```
