@@ -13,7 +13,7 @@ The pages are designed to be read in order.
 
 ## Table of contents
 
-* [Getting help](XXX)
+* [Getting help](getting-help)
 * [Introduction to ehrQL concepts](introduction-to-ehrql-concepts)
 * [ehrQL and OpenSAFELY](ehrql-and-opensafely)
 * [Installation and setup](installation-and-setup)
