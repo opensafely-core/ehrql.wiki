@@ -23,7 +23,7 @@ Features of interest might include:
 * whether a patient has received a particular medication in a given interval;
 * a patient's recorded cause of death.
 
-Refer to the [collection of examples](examples) for more examples of features
+Refer to the [collection of examples](ehrql-examples) for more examples of features
 (and how to include them in an ehrQL query).
 
 A dataset is restricted to only the patients who belong to specified **population**.
