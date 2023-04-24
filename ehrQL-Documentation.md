@@ -12,7 +12,7 @@ These documents are a work in progress, but there should be enough for new users
 ## Table of contents
 
 * [Getting help](XXX)
-* [Introduction to ehrQL concepts](XXX)
+* [Introduction to ehrQL concepts](introduction-to-ehrql-concepts)
 * [ehrQL and OpenSAFELY](XXX)
 * [Installation and setup](XXX)
 * [Running ehrQL](XXX)
