@@ -226,7 +226,7 @@ an error message will be displayed on the screen:
                                ^^^^^^^^^^^^^^^^^^^
         AttributeError: 'medications' object has no attribute 'dat'
 
-Refer to [the catalogue of errors](errors) for help with interpreting error messages.
+Refer to [the catalogue of errors](ehrql-errors) for help with interpreting error messages.
 
 
 ### In an OpenSAFELY pipeline
