@@ -332,4 +332,4 @@ Once you are happy with your ehrQL queries and any analysis code,
 you can submit your project to run against real data in an OpenSAFELY backend database.
 
 To submit your project to run against real data, refer to the
-[existing documentation on using the OpenSAFELY jobs site](https://docs.opensafely.org/jobs-
+[existing documentation on using the OpenSAFELY jobs site](https://docs.opensafely.org/jobs-site).
