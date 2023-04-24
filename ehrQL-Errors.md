@@ -200,7 +200,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.variables = patients.age_on("2023-01-01") > 16)
+dataset.variables = patients.age_on("2023-01-01") > 16
 ...
 ```
 
@@ -227,7 +227,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.age_greater_than_16 = patients.age_on("2023-01-01") > 16)
+dataset.age_greater_than_16 = patients.age_on("2023-01-01") > 16
 ...
 ```
 
