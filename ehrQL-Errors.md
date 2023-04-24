@@ -151,7 +151,7 @@ from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
-dataset.population = patients.age_on("2023-01-01") > 16)
+dataset.population = patients.age_on("2023-01-01") > 16
 ```
 
 Run the dataset definition with:
