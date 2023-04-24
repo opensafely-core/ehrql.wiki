@@ -17,7 +17,7 @@ These documents are a work in progress, but there should be enough for new users
 * [Installation and setup](installation-and-setup)
 * [Running ehrQL](running-ehrql)
 * [ehrQL concepts in depth](ehrql-concepts-in-depth)
-* [Available data](XXX)
+* [Data schema](the-ehrql-data-schema)
 * [Examples](XXX)
 * [Errors](XXX)
 * [Output formats](XXX)
