@@ -8,6 +8,8 @@ It has been designed for use with the OpenSAFELY platform.
 :construction:
 These documents are a work in progress, but there should be enough for new users to get started.
 
+The pages are designed to be read in order.
+
 
 ## Table of contents
 
