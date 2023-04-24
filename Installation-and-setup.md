@@ -71,7 +71,7 @@ Generate datasets in OpenSAFELY
 then everything is set up correctly.
 You can continue with the rest of this tutorial.\
 :x: If you do not see similar help text to above or you get an error,
-please [[contact us|Getting-help-with-ehrQL]]
+please [[contact us|getting-help]]
 and we can help you get started.
 
 ## Downloading some dummy data
