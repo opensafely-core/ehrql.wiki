@@ -37,7 +37,9 @@ further analysis can be carried out.
 Refer to [ehrQL and OpenSAFELY](ehrql-and-opensafely) for more details.
 
 
-## An example dataset definition
+## An example
+
+### The dataset definition
 
 There is an example of a simple dataset definition:
 
@@ -63,17 +65,15 @@ the dataset is restricted to the population of patiens who were born on or befor
 The features of interest are the dm+d code and date of the last asthma medication that the patient was prescribed.
 
 
-## Example output
+### The output
 
 The above dataset definition,
 when executed against some simple dummy data,
 might generate a CSV file containing the following rows:
 
-`patient_id` | `med_code` | `med_date`
--+-+-
-0 | 2014-01-11 | 39113611000001102
-1 | 2018-09-21 | 39113311000001107
-4 | 2017-05-11 | 39113611000001102
-5 | 2019-07-06 | 39113611000001102
-
-For more, refer to the documentation on [Running ehrQL](running-ehrql).
+| `patient_id` | `med_code` | `med_date`
+|-|-|-
+| 0 | 2014-01-11 | 39113611000001102
+| 1 | 2018-09-21 | 39113311000001107
+| 4 | 2017-05-11 | 39113611000001102
+| 5 | 2019-07-06 | 39113611000001102
