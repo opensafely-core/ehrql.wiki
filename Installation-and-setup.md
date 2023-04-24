@@ -1,0 +1,106 @@
+# Installation and setup
+
+This page contains instructions for:
+
+* installing the necessary prerequisites for running ehrQL on your own computer;
+* checking that ehrQL is working correctly;
+* downloading a directory of dummy data that we will use
+  for demonstrations in the rest of the documentation
+
+The computer icon :computer: indicates instructions for you to follow on your computer.\
+The notepad icon :spiral_notepad: indicates additional information.
+
+## Installing the prerequisites
+
+:computer: Before you start using ehrQL,
+you need to have additional software installed:
+
+* Docker
+* opensafely-cli
+
+If you are already working on OpenSAFELY projects using cohort-extractor,
+then you should already have everything ready
+and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
+
+You will also need to be comfortable using the command-line interface on your system.
+All the commands given here are to be entered at the command-line.
+
+For Linux or macOS, this is usually provided by a program called Terminal.
+For Windows, this might be the Command Prompt, PowerShell or Anaconda Prompt,
+depending on what you prefer.
+
+### Install Docker
+
+Follow the [Docker installation guidance in the OpenSAFELY documentation](https://docs.opensafely.org/install-docker/).
+
+### Install the opensafely-cli
+
+Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation](https://docs.opensafely.org/opensafely-cli/).
+
+## Checking that you can run ehrQL
+
+Before we start working through any examples,
+we will ensure that you have everything ready to run ehrQL.
+
+:computer: At the command-line, run:
+
+```
+opensafely exec ehrql:v0
+```
+
+:spiral_notepad: This command does not specify anything for ehrQL to do as yet.
+As a result, it should show ehrQL's help text.
+
+If you have not already downloaded the `ehrql` Docker image,
+this may take a little time to download the Docker image, depending on your internet connection speed.
+
+When the command completes,
+you should see a text help message that starts something like:
+
+```
+usage: ehrql [-h] [--version]
+                   {generate-dataset,dump-dataset-sql,create-dummy-tables,generate-measures,sandbox,test-connection} ...
+
+Generate datasets in OpenSAFELY
+...
+```
+
+:computer: Check the output that you got from running the command.
+
+:heavy_check_mark: If you see the help text as above,
+then everything is set up correctly.
+You can continue with the rest of this tutorial.\
+:x: If you do not see similar help text to above or you get an error,
+please [[contact us|Getting-help-with-ehrQL]]
+and we can help you get started.
+
+## Downloading some dummy data
+
+Before running queries against real data in an OpenSAFELY backend,
+you can test your queries against dummy data on your own computer.
+
+In the rest of this documentation,
+we will the same small set of dummy data.
+
+:computer: Begin by creating a new directory on your computer and call it `learning-ehrql`.
+
+:spiral_notepad: Any instructions in the documentation
+that tell you to run a command from the command-line
+will assume that you are in this `learning-ehrql` directory.
+
+:computer: Download [this zip file](https://github.com/opensafely-core/ehrql-example-data/archive/refs/heads/main.zip)
+and unzip it into a directory called `example-data` inside `learning-ehrql`.
+ 
+### Check all the files are in the correct place
+
+Before continuing to learn more about [running ehrQL](running-ehrql),
+check that you have the following structure for your files:
+
+        learning-ehrql
+         └─ example-data
+             ├─ addresses.csv
+             ├─ clinical_events.csv
+             ├─ medications.csv
+             ├─ ons_deaths.csv
+             ├─ patients.csv
+             └─ practice_registrations.csv
