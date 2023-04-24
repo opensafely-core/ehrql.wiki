@@ -20,7 +20,7 @@ you need to have additional software installed:
 
 If you are already working on OpenSAFELY projects using cohort-extractor,
 then you should already have everything ready
-and you can skip to ["Check that you can run ehrQL"](#check-that-you-can-run-ehrql).
+and you can skip to [Checking that you can run ehrQL](#checking-that-you-can-run-ehrql).
 
 You will also need to be comfortable using the command-line interface on your system.
 All the commands given here are to be entered at the command-line.
