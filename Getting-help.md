@@ -9,7 +9,7 @@ and cannot easily find what you are looking for in this documentation, then:
 For now, you should ask for help the `#ehrql-support` channel in Slack.
 
 And in particular,
-if you see a strange error message that's not documented in [our catalogue of common errors](errors),
+if you see a strange error message that's not documented in [our catalogue of common errors](ehrql-errors),
 let us know.
 
 In future, we plan to hold regular ehrQL clinics for new users.
