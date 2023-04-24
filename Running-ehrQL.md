@@ -131,7 +131,7 @@ If you enter some invalid ehrQL, you will see an error message:
 
 (Can you work out what this is telling us?)
 
-Refer to [the catalogue of errors](errors) for details of common error messages and what they mean.
+Refer to [the catalogue of errors](ehrql-errors) for details of common error messages and what they mean.
 
 
 ### A standalone action
