@@ -31,90 +31,90 @@ from the `learning-ehrql` directory run `opensafely exec ehrql:v0 sandbox exampl
 You will now be in a session with an interactive Python console,
 and you should see something like this:
 
-        $ opensafely exec ehrql:v0 sandbox example-data
-        Python 3.11.3 (main, Apr  5 2023, 14:15:06) [GCC 9.4.0] on linux
-        Type "help", "copyright", "credits" or "license" for more information.
-        (InteractiveConsole)
-        >>> 
+    $ opensafely exec ehrql:v0 sandbox example-data
+    Python 3.11.3 (main, Apr  5 2023, 14:15:06) [GCC 9.4.0] on linux
+    Type "help", "copyright", "credits" or "license" for more information.
+    (InteractiveConsole)
+    >>> 
 
 The `>>>` is the Python prompt.
 When you see this, you can enter Python commands, hit return,
 and if the command returns a value, it will be displayed here.
 For example if you enter `1 + 1` and hit return, you should see:
 
-        >>> 1 + 1
-        2
-        >>> 
+    >>> 1 + 1
+    2
+    >>> 
 
 To use ehrQL, you'll first need to import the tables that you want to interact with:
 
-        >>> from ehrql.tables.beta.tpp import patients, medications
+    >>> from ehrql.tables.beta.tpp import patients, medications
 
 Now, you can inspect the contents of these tables, by entering the names of the tables:
 
-        >>> patients
-        patient_id        | date_of_birth     | sex               | date_of_death
-        ------------------+-------------------+-------------------+------------------
-        0                 | 1973-07-01        | female            | 2015-09-14
-        1                 | 1948-03-01        | male              | None
-        2                 | 2003-04-01        | male              | None
-        3                 | 2007-06-01        | female            | None
-        4                 | 1938-10-01        | male              | 2018-05-23
-        5                 | 1994-04-01        | female            | None
-        6                 | 1953-05-01        | male              | None
-        7                 | 1992-08-01        | female            | None
-        8                 | 1931-10-01        | female            | 2017-11-10
-        9                 | 1979-04-01        | male              | None
-        >>> medications
-        patient_id        | row_id            | date              | dmd_code
-        ------------------+-------------------+-------------------+------------------
-        0                 | 0                 | 2014-01-11        | 39113611000001102
-        1                 | 1                 | 2015-08-06        | 39113611000001102
-        1                 | 2                 | 2018-09-21        | 39113311000001107
-        1                 | 3                 | 2020-05-17        | 22777311000001105
-        3                 | 4                 | 2022-11-09        | 22777311000001105
-        4                 | 5                 | 2017-05-11        | 39113611000001102
-        5                 | 6                 | 2017-07-11        | 3484711000001105
-        5                 | 7                 | 2019-07-06        | 39113611000001102
-        7                 | 8                 | 2021-01-27        | 3484711000001105
-        9                 | 9                 | 2015-03-14        | 3484711000001105
+    >>> patients
+    patient_id        | date_of_birth     | sex               | date_of_death
+    ------------------+-------------------+-------------------+------------------
+    0                 | 1973-07-01        | female            | 2015-09-14
+    1                 | 1948-03-01        | male              | None
+    2                 | 2003-04-01        | male              | None
+    3                 | 2007-06-01        | female            | None
+    4                 | 1938-10-01        | male              | 2018-05-23
+    5                 | 1994-04-01        | female            | None
+    6                 | 1953-05-01        | male              | None
+    7                 | 1992-08-01        | female            | None
+    8                 | 1931-10-01        | female            | 2017-11-10
+    9                 | 1979-04-01        | male              | None
+    >>> medications
+    patient_id        | row_id            | date              | dmd_code
+    ------------------+-------------------+-------------------+------------------
+    0                 | 0                 | 2014-01-11        | 39113611000001102
+    1                 | 1                 | 2015-08-06        | 39113611000001102
+    1                 | 2                 | 2018-09-21        | 39113311000001107
+    1                 | 3                 | 2020-05-17        | 22777311000001105
+    3                 | 4                 | 2022-11-09        | 22777311000001105
+    4                 | 5                 | 2017-05-11        | 39113611000001102
+    5                 | 6                 | 2017-07-11        | 3484711000001105
+    5                 | 7                 | 2019-07-06        | 39113611000001102
+    7                 | 8                 | 2021-01-27        | 3484711000001105
+    9                 | 9                 | 2015-03-14        | 3484711000001105
 
 And you can enter ehrQL to perform queries, such as this one:
 
-        >>> patients.date_of_birth.year
-        0 | 1973
-        1 | 1948
-        2 | 2003
-        3 | 2007
-        4 | 1938
-        5 | 1994
-        6 | 1953
-        7 | 1992
-        8 | 1931
-        9 | 1979
+    >>> patients.date_of_birth.year
+    0 | 1973
+    1 | 1948
+    2 | 2003
+    3 | 2007
+    4 | 1938
+    5 | 1994
+    6 | 1953
+    7 | 1992
+    8 | 1931
+    9 | 1979
 
 Or this one:
 
-        >>> patients.date_of_birth.is_on_or_before("1999-12-31")
-        0 | True
-        1 | True
-        2 | False
-        3 | False
-        4 | True
-        5 | True
-        6 | True
-        7 | True
-        8 | True
-        9 | True
+    >>> patients.date_of_birth.is_on_or_before("1999-12-31")
+    0 | True
+    1 | True
+    2 | False
+    3 | False
+    4 | True
+    5 | True
+    6 | True
+    7 | True
+    8 | True
+    9 | True
 
 
 Or this one:
 
-        >>> medications.where(medications.dmd_code == "9207411000001106").sort_by(medications.date).first_for_patient()
-        patient_id        | date              | dmd_code          | multilex_code
-        ------------------+-------------------+-------------------+------------------
-        1                 | 2023-01-01        | 9207411000001106  | None
-        4                 | 2023-04-04        | 9207411000001106  | None
+    >>> medications.where(medications.dmd_code == "9207411000001106").sort_by(medications.date).first_for_patient()
+    patient_id        | date              | dmd_code          | multilex_code
+    ------------------+-------------------+-------------------+------------------
+    1                 | 2023-01-01        | 9207411000001106  | None
+    4                 | 2023-04-04        | 9207411000001106  | None
 
 (Can you work out what these do?)
 
@@ -124,10 +124,10 @@ Finally, to quit, type exit() and hit return.
 
 If you enter some invalid ehrQL, you will see an error message:
 
-        >>> medications.where(medications.date >= "2016-01-01").sort_by(medications.dat).first_for_patient()
-        Traceback (most recent call last):
-          File "<console>", line 1, in <module>
-        AttributeError: 'medications' object has no attribute 'dat'
+    >>> medications.where(medications.date >= "2016-01-01").sort_by(medications.dat).first_for_patient()
+    Traceback (most recent call last):
+      File "<console>", line 1, in <module>
+    AttributeError: 'medications' object has no attribute 'dat'
 
 (Can you work out what this is telling us?)
 
@@ -146,22 +146,22 @@ to produce an output file that you can inspect.
 :computer: Copy and paste the following into a new file called `dataset_definition.py`
 in your `learning-ehrql` directory:
 
-        from ehrql import Dataset
-        from ehrql.tables.beta.tpp import patients, medications
+    from ehrql import Dataset
+    from ehrql.tables.beta.tpp import patients, medications
 
-        dataset = Dataset()
+    dataset = Dataset()
 
-        dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
+    dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
 
-        asthma_codes = ["39113311000001107", "39113611000001102"]
-        latest_asthma_med = (
-            medications.where(medications.dmd_code.is_in(asthma_codes))
-            .sort_by(medications.date)
-            .last_for_patient()
-        )
+    asthma_codes = ["39113311000001107", "39113611000001102"]
+    latest_asthma_med = (
+        medications.where(medications.dmd_code.is_in(asthma_codes))
+        .sort_by(medications.date)
+        .last_for_patient()
+    )
 
-        dataset.med_date = latest_asthma_med.date
-        dataset.med_code = latest_asthma_med.dmd_code
+    dataset.med_date = latest_asthma_med.date
+    dataset.med_code = latest_asthma_med.dmd_code
 
 (Can you work out what the dataset definition will generate?)
 
@@ -187,11 +187,11 @@ opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables e
 
 You should see output displayed similar to this:
 
-        2023-04-19 08:53:41 [info     ] Compiling dataset definition from dataset_definition.py [ehrql.main
-        ]                                                                                                        
-        2023-04-19 08:53:41 [info     ] Generating dummy dataset       [ehrql.main]                        
-        2023-04-19 08:53:41 [info     ] Reading CSV data from example-data [ehrql.main]                    
-        2023-04-19 08:53:41 [info     ] Building dataset and writing results [ehrql.main]
+    2023-04-19 08:53:41 [info     ] Compiling dataset definition from dataset_definition.py [ehrql.main
+    ]                                                                                                        
+    2023-04-19 08:53:41 [info     ] Generating dummy dataset       [ehrql.main]                        
+    2023-04-19 08:53:41 [info     ] Reading CSV data from example-data [ehrql.main]                    
+    2023-04-19 08:53:41 [info     ] Building dataset and writing results [ehrql.main]
 
 :spiral_notepad: The date and time you see will differ from that here.
 
@@ -201,30 +201,30 @@ The output will be stored in a file called `dataset.csv` in the `output` directo
 
 The file will contain the following CSV data:
 
-        patient_id,med_date,med_code
-        0,2014-01-11,39113611000001102
-        1,2018-09-21,39113311000001107
-        4,2017-05-11,39113611000001102
-        5,2019-07-06,39113611000001102
-        6,,
-        7,,
-        8,,
-        9,,
+    patient_id,med_date,med_code
+    0,2014-01-11,39113611000001102
+    1,2018-09-21,39113311000001107
+    4,2017-05-11,39113611000001102
+    5,2019-07-06,39113611000001102
+    6,,
+    7,,
+    8,,
+    9,,
 
 #### When things go wrong
 
 If your dataset definition contains some invalid ehrQL,
 an error message will be displayed on the screen:
 
-        $ opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv
-        2023-04-21 17:53:42 [info     ] Compiling dataset definition from dataset_definition.py [ehrql.main] 
-        Failed to import 'dataset_definition.py':
+    $ opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv
+    2023-04-21 17:53:42 [info     ] Compiling dataset definition from dataset_definition.py [ehrql.main] 
+    Failed to import 'dataset_definition.py':
 
-        Traceback (most recent call last):
-          File "/workspace/dataset_definition.py", line 10, in <module>
-            dataset.med_date = latest_asthma_med.dat
-                               ^^^^^^^^^^^^^^^^^^^
-        AttributeError: 'medications' object has no attribute 'dat'
+    Traceback (most recent call last):
+      File "/workspace/dataset_definition.py", line 10, in <module>
+        dataset.med_date = latest_asthma_med.dat
+                           ^^^^^^^^^^^^^^^^^^^
+    AttributeError: 'medications' object has no attribute 'dat'
 
 Refer to [the catalogue of errors](ehrql-errors) for help with interpreting error messages.
 
@@ -242,24 +242,24 @@ you would already have a basic `project.yaml` file.
 However, you have not done so, so instead, copy the following into a file called
 `project.yaml` in your `learning-ehrql` directory:
 
-        version: '3.0'
+    version: '3.0'
 
-        expectations:
-          population_size: 1000
+    expectations:
+      population_size: 1000
 
-        actions:
-          generate_dataset:
-            run: ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv.gz
-            outputs:
-              highly_sensitive:
-                cohort: output/dataset.csv.gz
+    actions:
+      generate_dataset:
+        run: ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv.gz
+        outputs:
+          highly_sensitive:
+            cohort: output/dataset.csv.gz
 
-          summarise_dataset:
-            run: python:latest summarise_dataset.py
-            needs: [generate_dataset]
-            outputs:
-              moderately_sensitive:
-                cohort: output/summary.txt
+      summarise_dataset:
+        run: python:latest summarise_dataset.py
+        needs: [generate_dataset]
+        outputs:
+          moderately_sensitive:
+            cohort: output/summary.txt
 
 This defines two actions: `generate_dataset` and `summarise_dataset`.
 
@@ -269,50 +269,50 @@ However, note that the `--output` path is now to a compressed CSV file.
 `summarise_dataset` uses a Python script called `summarise_dataset.py`.
 Copy the following into a file called `summarise_dataset.py` in your `learning-ehrql` directory.
 
-        import pandas as pd
+    import pandas as pd
 
-        df = pd.read_csv("output/dataset.csv.gz")
-        num_rows = len(df)
+    df = pd.read_csv("output/dataset.csv.gz")
+    num_rows = len(df)
 
-        with open("output/summary.txt", "w") as f:
-            f.write(f"There are {num_rows} patients in the population\n")
+    with open("output/summary.txt", "w") as f:
+        f.write(f"There are {num_rows} patients in the population\n")
 
 
 :computer: From the `learning-ehrql` directory,
 use the command below to run all of the actions
 in `project.yaml`:
 
-        opensafely run run_all
+    opensafely run run_all
 
 #### What you should see when you run the command
 
 You should see output displayed similar to this:
 
-        $ opensafely run run_all
+    $ opensafely run run_all
 
-        Running actions: generate_dataset, summarise_dataset
+    Running actions: generate_dataset, summarise_dataset
 
-        jobrunner.run loop started
-        generate_dataset: Preparing your code and workspace files
-        ...
-        summarise_dataset: Extracting output file: output/summary.txt
-        summarise_dataset: Finished recording results
-        summarise_dataset: Completed successfully
-        summarise_dataset: Cleaning up container and volume
+    jobrunner.run loop started
+    generate_dataset: Preparing your code and workspace files
+    ...
+    summarise_dataset: Extracting output file: output/summary.txt
+    summarise_dataset: Finished recording results
+    summarise_dataset: Completed successfully
+    summarise_dataset: Cleaning up container and volume
 
-        => generate_dataset
-           Completed successfully
+    => generate_dataset
+       Completed successfully
 
-           log file: metadata/generate_dataset.log
-           outputs:
-             output/dataset.csv.gz  - highly_sensitive
+       log file: metadata/generate_dataset.log
+       outputs:
+         output/dataset.csv.gz  - highly_sensitive
 
-        => summarise_dataset
-           Completed successfully
+    => summarise_dataset
+       Completed successfully
 
-           log file: metadata/summarise_dataset.log
-           outputs:
-             output/summary.txt  - moderately_sensitive
+       log file: metadata/summarise_dataset.log
+       outputs:
+         output/summary.txt  - moderately_sensitive
 
 
 :spiral_notepad: Some of the middle lines of this log have been omitted.
