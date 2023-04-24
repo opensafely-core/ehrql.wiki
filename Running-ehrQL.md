@@ -110,11 +110,13 @@ Or this one:
 
 Or this one:
 
-    >>> medications.where(medications.dmd_code == "9207411000001106").sort_by(medications.date).first_for_patient()
-    patient_id        | date              | dmd_code          | multilex_code
-    ------------------+-------------------+-------------------+------------------
-    1                 | 2023-01-01        | 9207411000001106  | None
-    4                 | 2023-04-04        | 9207411000001106  | None
+    >>> medications.where(medications.dmd_code == "39113611000001102").sort_by(medications.date).first_for_patient()
+    patient_id        | date              | dmd_code
+    ------------------+-------------------+------------------
+    0                 | 2014-01-11        | 39113611000001102
+    1                 | 2015-08-06        | 39113611000001102
+    4                 | 2017-05-11        | 39113611000001102
+    5                 | 2019-07-06        | 39113611000001102
 
 (Can you work out what these do?)
 
