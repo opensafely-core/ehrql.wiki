@@ -194,8 +194,7 @@ opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables e
 
 You should see output displayed similar to this:
 
-    2023-04-19 08:53:41 [info     ] Compiling dataset definition from dataset_definition.py [ehrql.main
-    ]                                                                                                        
+    2023-04-19 08:53:41 [info     ] Compiling dataset definition from dataset_definition.py [ehrql.main]                                                                                                        
     2023-04-19 08:53:41 [info     ] Generating dummy dataset       [ehrql.main]                        
     2023-04-19 08:53:41 [info     ] Reading CSV data from example-data [ehrql.main]                    
     2023-04-19 08:53:41 [info     ] Building dataset and writing results [ehrql.main]
