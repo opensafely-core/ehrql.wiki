@@ -38,7 +38,7 @@ and you should see something like this:
     (InteractiveConsole)
     >>> 
 
-The `>>>` is the Python prompt.
+The `>>>` is the Python prompt for user input.
 When you see this, you can input Python statements,
 press the return key,
 and if the statement returns a value,
