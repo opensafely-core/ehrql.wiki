@@ -254,6 +254,7 @@ you would already have a basic `project.yaml` file.
 
 However, we have not done so here.
 Instead, we can manually create the `project.yaml`.
+
 :computer: Copy the following into a file called
 `project.yaml` in your `learning-ehrql` directory:
 
@@ -330,7 +331,6 @@ You should see output displayed similar to this:
        outputs:
          output/summary.txt  - moderately_sensitive
 
-
 :spiral_notepad: Some of the middle lines of this log have been omitted.
 
 #### The output files
@@ -341,7 +341,6 @@ If you unzip this, you should see the same output as the previous example.
 The `summarise_dataset` action will generate a small text file called `summary.txt` in the `output` directory.
 This will tell you how many patients are in your population.
 
-
 ## Running ehrQL on an OpenSAFELY backend database
 
 Once you are happy with your ehrQL queries and any analysis code,
@@ -349,3 +348,7 @@ you can submit your project to run against real data in an OpenSAFELY backend da
 
 To submit your project to run against real data, refer to the
 [existing documentation on using the OpenSAFELY jobs site](https://docs.opensafely.org/jobs-site).
+
+# What to read next
+
+:fast_forward: [ehrQL concepts in depth](ehrql-concepts-in-depth)
