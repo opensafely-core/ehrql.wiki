@@ -48,11 +48,10 @@ we will ensure that you have everything ready to run ehrQL.
 opensafely exec ehrql:v0
 ```
 
-:spiral_notepad: This command does not specify anything for ehrQL to do as yet.
-As a result, it should show ehrQL's help text.
-
-If you have not already downloaded the `ehrql` Docker image,
-this may take a little time to download the Docker image, depending on your internet connection speed.
+`opensafely exec` the `ehrql` OpenSAFELY Docker image.
+If you have not already downloaded the `ehrql` OpenSAFELY Docker image,
+this may take a little time before the command completes,
+depending on your internet connection speed.
 
 When the command completes,
 you should see a text help message that starts something like:
@@ -60,6 +59,9 @@ you should see a text help message that starts something like:
 ```
 usage: ehrql [-h] [--version]
                    {generate-dataset,dump-dataset-sql,create-dummy-tables,generate-measures,sandbox,test-connection} ...
+
+
+:spiral_notepad: This command does not specify anything for ehrQL to do as yet.
 
 Generate datasets in OpenSAFELY
 ...
