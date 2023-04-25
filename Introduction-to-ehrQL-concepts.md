@@ -14,6 +14,9 @@ and is saved in a file.
 When a dataset definition is **executed** against data,
 a **dataset** is generated and written to an output file.
 
+A dataset definition may run against **dummy data**, when developing the ehrQL query on your own computer,
+or real patient data, when the dataset definition runs on the OpenSAFELY platform.
+
 A dataset is a table containing **one row per patient**,
 and **one column per feature of interest**.
 
@@ -41,7 +44,7 @@ Refer to [ehrQL and OpenSAFELY](ehrql-and-opensafely) for more details.
 
 ### The dataset definition
 
-There is an example of a simple dataset definition:
+This is an example of a simple dataset definition:
 
 ```python
 from ehrql import Dataset
@@ -63,8 +66,10 @@ dataset.med_code = latest_asthma_med.dmd_code
 ```
 
 In this dataset definition,
-the dataset is restricted to the population of patiens who were born on or before 31st December 1999.
-The features of interest are the dm+d code and date of the last asthma medication that the patient was prescribed.
+the dataset is restricted to the population of patients born on or before 31st December 1999.
+The features of interest are the Dictionary of Medicines and Devices (dm+d) code,
+and date of the last asthma medication
+that the patient was prescribed.
 
 ### The output
 
