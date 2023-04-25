@@ -40,7 +40,7 @@ Once a dataset has been generated,
 further analysis can be carried out.
 Refer to [ehrQL and OpenSAFELY](ehrql-and-opensafely) for more details.
 
-## An example
+## A simple ehrQL example
 
 ### The dataset definition
 
