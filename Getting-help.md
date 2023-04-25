@@ -8,7 +8,7 @@ and cannot easily find what you are looking for in this documentation, then:
 
 For now, you should ask for help in the `#ehrql-support` channel in Slack.
 
-We're still working on ehrQL and its documentation:
+:construction: We're still working on ehrQL and its documentation:
 **hearing from ehrQL users what you find trickier to do or understand will help us improve ehrQL**
 
 And in particular,
