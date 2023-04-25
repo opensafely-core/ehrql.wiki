@@ -7,8 +7,8 @@ It has been designed for use with the [OpenSAFELY platform](https://docs.opensaf
 
 ## How to use this documentation
 
-:construction:
-These documents are a work in progress, but there should be enough for new users to get started.
+:construction: These documents are a work in progress,
+but there should be enough for new users to get started.
 
 The pages are designed to be read in order.
 
