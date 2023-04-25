@@ -4,16 +4,16 @@ You can run ehrQL in two places:
 
 * on your own computer,
   where you can try out ehrQL against dummy data,
-  and test that your analysis code runs correctly;
-* on an OpenSAFELY backend database.
+  and test that your analysis code runs correctly
+* on an OpenSAFELY backend database
 
 ## Running ehrQL on your own computer against dummy data
 
 There are three ways to run ehrQL on your own computer against dummy data:
 
-* with the sandbox mode, to try out ehrQL in an interactive Python console;
-* as a standalone action, to test your dataset definition;
-* as the first step in an OpenSAFELY pipeline, to test the whole pipeline.
+* with the sandbox mode, to try out ehrQL in an interactive Python console
+* as a standalone action, to test your dataset definition
+* as the first step in an OpenSAFELY pipeline, to test the whole pipeline
 
 ### Sandbox mode
 
