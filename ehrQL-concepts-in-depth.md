@@ -209,6 +209,8 @@ containing all rows except the rows for 100mcg/dose Salbutamol like this:
 Finally, there are many ways a series can be transformed to produce another series.
 We describe some of the most important and useful ways here.
 
+#### Filtering an event frame for rows matching a condition
+
 To filter an event frame for rows that match a given condition,
 we need an event series with Boolean values.
 
@@ -232,6 +234,8 @@ Or we can do this by querying whether an event's date is before/after another da
     3 | 4 | True
     ...
 
+#### Extracting dates
+
 Given a series of dates, we can extract the year (or month or day):
 
     >>> medications.date.year
@@ -251,7 +255,6 @@ And we can perform arithmetic with dates:
     1 | 3 | 2020-06-16
     3 | 4 | 2022-12-09
     ...
-
 
 ## Explaining the example
 
