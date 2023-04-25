@@ -88,4 +88,4 @@ might generate a CSV file containing the following rows:
 
 # What to read next
 
-:fast_forward: [ehrQL and OpenSAFELY](https://github.com/opensafely-core/ehrql/wiki/ehrql-and-opensafely)
+:fast_forward: [ehrQL and OpenSAFELY](ehrql-and-opensafely)
