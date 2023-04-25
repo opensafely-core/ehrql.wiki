@@ -16,7 +16,7 @@ The workflow for a single study using ehrQL follows a similar
 
 In summary:
 
-1) Create a git repository from the template repository provided and clone it on your local machine.
+1) Create a Git repository from the template repository provided and clone it on your local machine.
 2) Write a dataset definition in ehrQL that specifies what data you want to extract from the database.  **Only this step is specific to ehrQL.**
 3) Develop analysis scripts using [dummy data](#dummy-data) in R, Stata, or Python to process and analyse the dataset(s) created by ehrQL.
 4) Test the code by running the analysis steps specified in the [project pipeline](https://docs.opensafely.org/actions-pipelines/).
