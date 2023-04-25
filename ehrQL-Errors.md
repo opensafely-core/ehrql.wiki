@@ -73,9 +73,12 @@ To narrow down the search, you could try:
   These are useful to see where the problem is.
   However, they are possibly less useful to search for.
   What will stay more constant is the final error message.
-  Searching in this text for parts of that line,
+  Searching in this page for parts of that line,
   for example `AttributeError` or `Variable names must start with a letter`
-  may be helpful.
+  may show you the relevant error.
+
+  :warning: This page covers many of the common ehrQL errors you may see,
+  but is not an exhaustive list.
 
   :warning: Notice that even the error message may contain references to the precise code.
   In this example: `you defined a variable '_age'`.
