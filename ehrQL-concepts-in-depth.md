@@ -30,7 +30,7 @@ dataset.med_code = latest_asthma_med.dmd_code
 When this dataset definition is exectued,
 it generates a table of data containing two columns,
 `med_date` and `med_code`.
-The table contains rows only for patients born before 2000.
+The table contains rows only for patients born before the year 2000.
 
 We will break down how it works below, but before we do that,
 we need to explain four important related types of object.
