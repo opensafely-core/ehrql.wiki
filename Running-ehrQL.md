@@ -149,7 +149,7 @@ to produce an output file that you can inspect.
 
 :computer: Copy and paste the following dataset definition
 into a new file called `dataset_definition.py`
-saved in your `learning-ehrql` directory:
+that is saved in your `learning-ehrql` directory:
 
     from ehrql import Dataset
     from ehrql.tables.beta.tpp import patients, medications
