@@ -187,7 +187,8 @@ opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables e
   * The dataset definition file is in the directory that we are running `opensafely exec`
     so we do not need to specify the full path to the file in this case.
 * `--dummy-tables example-data` specifies that the dummy CSV input data is in the `example-data` directory.
-  * :spiral_notepad: If the `--dummy-tables` option is omitted, [randomly generated data will be used instead](ehrQL-in-OpenSAFELY-Projects#dummy-data.)
+  * :spiral_notepad: If the `--dummy-tables` option is omitted,
+    randomly generated data will be used instead.
 * `--output output/dataset.csv` specifies the path to the output CSV file.
 
 #### What you should see when you run the command
