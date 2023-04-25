@@ -10,7 +10,6 @@ These documents are a work in progress, but there should be enough for new users
 
 The pages are designed to be read in order.
 
-
 ## Table of contents
 
 * [Getting help](getting-help)
