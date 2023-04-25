@@ -74,7 +74,7 @@ To narrow down the search, you could try:
   What will stay more constant is the final error message.
   Searching in this text for parts of that line,
   for example `AttributeError` or `Variable names must start with a letter`
-  may be helpful.
+  may be helpful.\
   :warning: Notice that even the error message may contain references to the precise code.
   In this example: `you defined a variable '_age'`.
 
