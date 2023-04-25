@@ -66,14 +66,17 @@ To narrow down the search, you could try:
   AttributeError: Variable names must start with a letter, and contain only alphanumeric characters and underscores (you defined a variable '_age')
   ```
   The first part of this traceback depends on the specific code that has been written here.
-  It refers to:
-  * the name of the file
-  * the line number in the file causing the error
-  * the actual line of code
+  It shows:
+  * the name of the file —
+    `dataset_definition.py` stored in the `analysis` directory
+  * the line number in the file causing the error —
+    line 7
+  * the line of code causing the error
 
   All of these will vary depending on the code being run.
-  These are useful to see where the problem is.
-  However, they are possibly less useful to search for,
+  These are useful to point you to where your error is.
+
+  However, they are possibly less useful to search for in the list provided here,
   because this part of the error report will vary.
   What *will* stay more constant is the final error message.
   Searching in this page for parts of that line,
@@ -86,7 +89,7 @@ To narrow down the search, you could try:
   :warning: Notice that even the error message may contain references to the precise code.
   In this example: `you defined a variable '_age'`.
 
-:question: Can you find the part of this page that explains this error?
+:question: Can you find the part of this page that does explain this error?
 
 ## Python syntax errors
 
@@ -95,8 +98,10 @@ that ehrQL code must also adhere to.
 
 ### Code indentation error
 
-Python has quite particular rules about indentation. If a dataset definition contains indentation errors, 
-the error message will tell you about them. For example, there is an indentation error in the following dataset.
+Python has particular rules about indentation.
+If a dataset definition contains indentation errors, 
+the error message will tell you about them.
+For example, there is an indentation error in the following dataset definition.
 
 #### Failing dataset definition :x:
 
