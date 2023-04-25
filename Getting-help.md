@@ -16,3 +16,7 @@ if you see a strange error message that's not documented in [our catalogue of co
 let us know.
 
 In future, we plan to hold regular ehrQL help clinics for new users.
+
+# What to read next
+
+[Introduction to ehrQL concepts](https://github.com/opensafely-core/ehrql/wiki/introduction-to-ehrql-concepts)
