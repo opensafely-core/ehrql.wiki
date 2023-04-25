@@ -307,7 +307,8 @@ This can be broken down.
 
 `dataset.define_population(s)` tells ehrQL that our dataset's population is only
 the patients whose value in the series `s` is `True`.
-So in this case, our dataset's population is the patients born before 2000.
+So in this case,
+our dataset's population consists of all patients born before the year 2000.
 
 We're interested in asthma medications,
 so we want to filter the medications event frame to contain
