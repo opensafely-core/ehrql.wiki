@@ -12,7 +12,7 @@ In one sentence:
 ## Project workflow summary
 
 The workflow for a single study using ehrQL is much like that for
-[a study using cohort-extractor](https://docs.opensafely.org/workflow/).
+[existing studies that use cohort-extractor](https://docs.opensafely.org/workflow/).
 
 In summary:
 
