@@ -151,22 +151,24 @@ to produce an output file that you can inspect.
 into a new file called `dataset_definition.py`
 that is saved in your `learning-ehrql` directory:
 
-    from ehrql import Dataset
-    from ehrql.tables.beta.tpp import patients, medications
+```python
+from ehrql import Dataset
+from ehrql.tables.beta.tpp import patients, medications
 
-    dataset = Dataset()
+dataset = Dataset()
 
-    dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
+dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
 
-    asthma_codes = ["39113311000001107", "39113611000001102"]
-    latest_asthma_med = (
-        medications.where(medications.dmd_code.is_in(asthma_codes))
-        .sort_by(medications.date)
-        .last_for_patient()
-    )
+asthma_codes = ["39113311000001107", "39113611000001102"]
+latest_asthma_med = (
+    medications.where(medications.dmd_code.is_in(asthma_codes))
+    .sort_by(medications.date)
+    .last_for_patient()
+)
 
-    dataset.med_date = latest_asthma_med.date
-    dataset.med_code = latest_asthma_med.dmd_code
+dataset.med_date = latest_asthma_med.date
+dataset.med_code = latest_asthma_med.dmd_code
+```
 
 :grey_question: Can you work out what the dataset definition will generate?
 
@@ -246,7 +248,8 @@ Refer to [the catalogue of errors](ehrql-errors) for help with interpreting erro
 
 To run your ehrQL queries as part of an OpenSAFELY pipeline,
 you need to have a file called `pipeline.yaml`.
-(Refer to [the OpenSAFELY documentation on the project pipeline](https://docs.opensafely.org/actions-pipelines/) for more details.)
+
+:spiral_notepad: Refer to [the OpenSAFELY documentation on the project pipeline](https://docs.opensafely.org/actions-pipelines/) for more details.
 
 If you had started a new project by cloning the
 [OpenSAFELY research template](https://github.com/opensafely/research-template)
@@ -289,13 +292,15 @@ However, note that the `--output` path is now to a compressed CSV file.
 `summarise_dataset` uses a Python script called `summarise_dataset.py`.
 Copy the following into a file called `summarise_dataset.py` in your `learning-ehrql` directory.
 
-    import pandas as pd
+```python
+import pandas as pd
 
-    df = pd.read_csv("output/dataset.csv.gz")
-    num_rows = len(df)
+df = pd.read_csv("output/dataset.csv.gz")
+num_rows = len(df)
 
-    with open("output/summary.txt", "w") as f:
-        f.write(f"There are {num_rows} patients in the population\n")
+with open("output/summary.txt", "w") as f:
+    f.write(f"There are {num_rows} patients in the population\n")
+```
 
 :computer: From the `learning-ehrql` directory,
 use the command below to run all of the actions
