@@ -28,13 +28,12 @@ dataset.med_code = latest_asthma_med.dmd_code
 ```
 
 When this dataset definition is executed,
-it generates a table of data containing two columns,
+it generates a table of data containing rows only for patients born before the year 2000.
+The table contains two columns:
 `med_date` and `med_code`.
-The table contains rows only for patients born before the year 2000.
 
-We will explain how it works below,
-but before we do that,
-we need to explain four important related types of object.
+We will explain how the dataset definition works below.
+Before that, we need to explain four important related types of object.
 
 ## Running in the sandbox
 
@@ -57,7 +56,8 @@ and importing the tables that we want to interact with:
 
 ### Series
 
-A series represents a column of data, and there are two types: patient series and event series.
+A series represents a column of data,
+and there are two types: patient series and event series.
 A series either represents a column in a backend table,
 or some columnar data that has been derived by transforming one or more columns in one or more backend tables.
 
@@ -95,7 +95,8 @@ and the middle column shows the row number.
 
 ### Frames
 
-A frame represents a table of data, and contains one or more series.
+A frame represents a table of data,
+and contains one or more series.
 A frame either represents a backend table,
 or some tabular data that has been derived by transforming data from one or more backend tables.
 
@@ -116,7 +117,7 @@ For instance, a patient frame containing demographic data might look like:
 
 #### Event frames
 
-An event frame represents a table of data where there can be multiple rows per patient.
+An event frame represents a table of data where there may be multiple rows per patient.
 
 For instance, an event frame containing medication data might look like:
 
@@ -136,16 +137,15 @@ For instance, an event frame containing medication data might look like:
 A dataset is a table containing **one row per patient**,
 and **one column per feature of interest**.
 
-The challenge is to to **transform** the tables in an OpenSAFELY backend
+The challenge is to **transform** the tables in an OpenSAFELY backend
 (which are all either event frames or patient frames)
 into one or more patient series that we can then add to a dataset definition.
-
 
 ## Transformations
 
 ### Transforming a frame into a series
 
-Transforming an event frame or a patient frame into an event series or a patient series is straightforward:
+Transforming an event frame or a patient frame into an event series or a patient series requires one step:
 we select the column using Python’s attribute lookup notation.
 
 We can transform the `patients` patient frame into a patient series like this:
@@ -161,8 +161,9 @@ We can transform the `patients` patient frame into a patient series like this:
 
 Transforming an event frame into a patient frame involves selecting one row per patient.
 We do this in two steps:
-first we choose one or more columns of the event frame to sort on,
-and then we pick either the first or last row for each patient.
+
+1. Choose one or more columns of the event frame to sort on.
+2. Pick either the first or last row for each patient.
 
 We can transform the `medications` event frame into a patient frame
 containing just the earliest medication for each patient like this:
@@ -209,9 +210,9 @@ Finally, there are many ways a series can be transformed to produce another seri
 We describe some of the most important and useful ways here.
 
 To filter an event frame for rows that match a given condition,
-we need an event series with boolean values.
+we need an event series with Boolean values.
 
-We can do this by asking whether an event's code is in a list of codes:
+We can do this by querying whether an event's code is in a list of codes:
 
     >>> medications.dmd_code.is_in(["39113311000001107", "39113611000001102"])
     0 | 0 | True
@@ -221,7 +222,7 @@ We can do this by asking whether an event's code is in a list of codes:
     3 | 4 | False
     ...
 
-Or we can do this by asking whether an event's date is before/after another date:
+Or we can do this by querying whether an event's date is before/after another date:
 
     >>> medications.date.is_on_or_after("2020-01-01")
     0 | 0 | False
