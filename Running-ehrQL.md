@@ -281,7 +281,7 @@ This defines two actions: `generate_dataset` and `summarise_dataset`.
 The `generate_dataset` action's `run:` command should look familiar from the previous section.
 However, note that the `--output` path is now to a compressed CSV file.
 
-:spiral_notepad: We recommend the use of compressed CSV files when running code via the jobs ist
+:spiral_notepad: We recommend the use of compressed CSV files when running code via the jobs site.
 
 `summarise_dataset` uses a Python script called `summarise_dataset.py`.
 Copy the following into a file called `summarise_dataset.py` in your `learning-ehrql` directory.
