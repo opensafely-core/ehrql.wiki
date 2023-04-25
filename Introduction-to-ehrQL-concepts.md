@@ -12,7 +12,7 @@ A dataset definition is written in [Python](https://docs.python.org/3/tutorial/i
 and is saved in a file.
 
 When a dataset definition is **executed** against data,
-a **dataset** is generated and written to a file.
+a **dataset** is generated and written to an output file.
 
 A dataset is a table containing **one row per patient**,
 and **one column per feature of interest**.
