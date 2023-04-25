@@ -241,7 +241,7 @@ This is one example:
 
 Refer to [the catalogue of errors](ehrql-errors) for help with interpreting error messages.
 
-### In an OpenSAFELY pipeline
+## In an OpenSAFELY pipeline
 
 To run your ehrQL queries as part of an OpenSAFELY pipeline,
 you need to have a file called `pipeline.yaml`.
@@ -300,7 +300,7 @@ in `project.yaml`:
 
     opensafely run run_all
 
-#### What you should see when you run the command
+### What you should see when you run the command
 
 You should see output displayed similar to this:
 
@@ -332,7 +332,7 @@ You should see output displayed similar to this:
 
 :spiral_notepad: Some of the middle lines of this log have been omitted.
 
-#### The output files
+### The output files
 
 The `generate_dataset` action will generate a compressed CSV file called `dataset.csv.gz` in the `output` directory.
 If you unzip this, you should see the same output as the previous example.
