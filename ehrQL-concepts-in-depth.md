@@ -253,17 +253,23 @@ We're now in a position to explain our example dataset definition.
 
 To begin with, we import the Python objects that we'll need.
 
-    from ehrql import Dataset
-    from ehrql.tables.beta.tpp import patients, medications
+```python
+from ehrql import Dataset
+from ehrql.tables.beta.tpp import patients, medications
+```
 
 Next, we create a dataset object.
 Don't worry about exactly what this line does!
 
-    dataset = Dataset()
+```python
+dataset = Dataset()
+```
 
 Now, we define the population of our dataset.
 
-    dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
+```python
+dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
+```
 
 This can be broken down.
 
@@ -301,12 +307,14 @@ We then want details of just the latest asthma medication.
 So we need to transform the `medications` event frame into another, filtered, event frame,
 and then we need to transform this into a patient frame.
 
-    asthma_codes = ["39113311000001107", "39113611000001102"]
-    latest_asthma_med = (
-        medications.where(medications.dmd_code.is_in(asthma_codes))
-        .sort_by(medications.date)
-        .last_for_patient()
-    )
+```python
+asthma_codes = ["39113311000001107", "39113611000001102"]
+latest_asthma_med = (
+    medications.where(medications.dmd_code.is_in(asthma_codes))
+    .sort_by(medications.date)
+    .last_for_patient()
+)
+```
 
 Again, this can be broken down.
 
@@ -349,8 +357,10 @@ Again, this can be broken down.
 Finally, we can transform this patient frame into two patient series,
 which we can then add to our dataset.
 
-    dataset.asthma_med_date = latest_asthma_medication.date
-    dataset.asthma_med_code = latest_asthma_medication.code
+```python
+dataset.asthma_med_date = latest_asthma_medication.date
+dataset.asthma_med_code = latest_asthma_medication.code
+```
 
 ## Where to go next
 
