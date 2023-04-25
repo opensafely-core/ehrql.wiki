@@ -38,6 +38,10 @@ we need to explain four important related types of object.
 ## Running in the sandbox
 
 The explanations that follow make use of the [ehrQL sandbox](XXX).
+
+:spiral_notepad: You need to have already followed the steps in the [Installation and setup](installation-and-setup) page
+to have the `opensafely` command installed and the example dummy data downloaded.
+
 You can follow along by starting the sandbox:
 
     opensafely exec ehrql:v0 sandbox example-data
@@ -46,7 +50,7 @@ and importing the tables that we want to interact with:
 
     >>> from ehrql.tables.beta.tpp import patients, medications
 
-Note that the outputs below are truncated.
+:spiral_notepad: The outputs below are truncated.
 
 ## Core types of object
 
