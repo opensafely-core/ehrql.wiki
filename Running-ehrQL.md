@@ -39,9 +39,9 @@ and you should see something like this:
     >>> 
 
 The `>>>` is the Python prompt.
-When you see this, you can enter Python commands, hit return,
-and if the command returns a value, it will be displayed here.
-For example if you enter `1 + 1` and hit return, you should see:
+When you see this, you can type Python statements, press return,
+and if the statement returns a value, it will be displayed here.
+For example if you type `1 + 1` and press return, you should see:
 
     >>> 1 + 1
     2
