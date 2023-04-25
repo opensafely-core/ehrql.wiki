@@ -4,7 +4,7 @@ This page describes how ehrQL fits in with a full OpenSAFELY project.
 
 In one sentence:
 
-> Researchers develop analysis code on their own computers
+> Researchers develop an ehrQL query and analysis code on their own computers
 > and test it against dummy data,
 > before submitting it to the [OpenSAFELY](https://jobs.opensafely.org) jobs site
 > to run it against real data in an OpenSAFELY backend.
