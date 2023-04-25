@@ -372,6 +372,16 @@ dataset.asthma_med_date = latest_asthma_medication.date
 dataset.asthma_med_code = latest_asthma_medication.code
 ```
 
+:spiral_notepad: Notice how the ehrQL sandbox can be useful
+when developing your ehrQL queries.
+It can sometimes be quicker to try out ideas interactively first
+then add them to your dataset definition once you have them working;
+as opposed to
+editing a dataset definition, 
+running the dataset definition,
+assessing whether the change does what you want,
+and repeating the process if not.
+
 ## Where to go next
 
 This documentation contains [lots more examples](examples).
