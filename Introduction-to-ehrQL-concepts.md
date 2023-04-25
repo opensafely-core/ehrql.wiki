@@ -19,23 +19,23 @@ and **one column per feature of interest**.
 
 Features of interest might include:
 
-* a patient's age on a given date;
-* whether a patient has received a particular medication in a given interval;
-* a patient's recorded cause of death.
+* a patient's age on a given date
+* whether a patient has received a particular medication in a given interval
+* a patient's recorded cause of death
 
 Refer to the [collection of examples](ehrql-examples) for more examples of features,
 and how to include features in an ehrQL query.
 
-A dataset is restricted to only the patients who belong to specified **population**.
-A typical study might be interested only in the population of patients
-who were registered with any practice on a given date,
-or who died in a certain interval,
-or who have received some diagnosis.
+A dataset is restricted to include only the patients who belong to a specified **population**.
+For example, a typical study might be interested only in the population of patients:
+
+* who were registered with any practice on a given date
+* who died in a certain interval
+* who received a particular diagnosis
 
 Once a dataset has been generated,
 further analysis can be carried out.
 Refer to [ehrQL and OpenSAFELY](ehrql-and-opensafely) for more details.
-
 
 ## An example
 
@@ -43,27 +43,28 @@ Refer to [ehrQL and OpenSAFELY](ehrql-and-opensafely) for more details.
 
 There is an example of a simple dataset definition:
 
-    from ehrql import Dataset
-    from ehrql.tables.beta.tpp import patients, medications
+```python
+from ehrql import Dataset
+from ehrql.tables.beta.tpp import patients, medications
 
-    dataset = Dataset()
+dataset = Dataset()
 
-    dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
+dataset.define_population(patients.date_of_birth.is_on_or_before("1999-12-31"))
 
-    asthma_codes = ["39113311000001107", "39113611000001102"]
-    latest_asthma_med = (
-        medications.where(medications.dmd_code.is_in(asthma_codes))
-        .sort_by(medications.date)
-        .last_for_patient()
-    )
+asthma_codes = ["39113311000001107", "39113611000001102"]
+latest_asthma_med = (
+    medications.where(medications.dmd_code.is_in(asthma_codes))
+    .sort_by(medications.date)
+    .last_for_patient()
+)
 
-    dataset.med_date = latest_asthma_med.date
-    dataset.med_code = latest_asthma_med.dmd_code
+dataset.med_date = latest_asthma_med.date
+dataset.med_code = latest_asthma_med.dmd_code
+```
 
 In this dataset definition,
 the dataset is restricted to the population of patiens who were born on or before 31st December 1999.
 The features of interest are the dm+d code and date of the last asthma medication that the patient was prescribed.
-
 
 ### The output
 
