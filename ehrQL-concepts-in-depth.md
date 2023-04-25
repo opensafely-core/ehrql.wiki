@@ -38,7 +38,7 @@ we need to explain four important related types of object.
 
 ## Running in the sandbox
 
-The explanations that follow make use of the [ehrQL sandbox](XXX).
+The explanations that follow make use of the [ehrQL sandbox](running-ehrql#sandbox-mode).
 
 :spiral_notepad: You need to have already followed the steps in the [Installation and setup](installation-and-setup) page
 to have the `opensafely` command installed and the example dummy data downloaded.
