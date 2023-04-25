@@ -22,12 +22,13 @@ Traceback (most recent call last):
 AttributeError: Variable names must start with a letter, and contain only alphanumeric characters and underscores (you defined a variable '_age')
 ```
 
-* The *traceback* gives you details of what code actually caused the error.
+* The *traceback* tells you what code actually caused the error.
   The traceback shows both the filename
   and where the error occurred in the file.
 * There is an error message at the end.
-  The error message shows what kind of error occurred
-  and more specific details of what the problem is.
+  The error message shows what kind of error occurred —
+  here, this is an `AttributeError` —
+  followed by details of what the problem is.
 
 ## How to use this page
 
