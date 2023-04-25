@@ -23,3 +23,7 @@ The pages are designed to be read in order.
 * [Errors](ehrql-errors)
 * [Output formats](ehrql-output-formats)
 * [Coming to ehrQL from cohort-extractor](guidance-for-existing-cohort-extractor-users)
+
+# What to read next
+
+:fast_forward: [Getting help](getting-help)
