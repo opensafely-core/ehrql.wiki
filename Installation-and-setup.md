@@ -83,16 +83,18 @@ Before running queries against real data in an OpenSAFELY backend,
 you can test your queries against dummy data on your own computer.
 
 In the rest of this documentation,
-we will the same small set of dummy data.
+we will use the same small set of dummy data.
 
 :computer: Begin by creating a new directory on your computer and call it `learning-ehrql`.
 
 :spiral_notepad: Any instructions in the documentation
 that tell you to run a command from the command-line
 will assume that you are in this `learning-ehrql` directory.
+You will need to change directory to that directory before running commands.
 
 :computer: Download [this zip file](https://github.com/opensafely-core/ehrql-example-data/archive/refs/heads/main.zip)
-and unzip it into a directory called `example-data` inside `learning-ehrql`.
+and unzip it inside `learning-ehrql`.
+Rename the `ehrql-example-data-main` directory to `example-data`. 
  
 ### Check all the files are in the correct place
 
