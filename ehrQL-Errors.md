@@ -2,8 +2,9 @@
 
 If an error is found in your dataset definition.
 ehrQL will stop running and give you an error message.
-ehrQL error messages are shown as a [Python error report, known as a "traceback")](https://realpython.com/python-traceback/).
-This is because ehrQL runs in Python.
+ehrQL error messages are shown as a [Python error report, known as a "traceback"](https://realpython.com/python-traceback/).
+
+:spiral_notepad: The error messages are from Python because ehrQL runs in Python.
 
 These error messages can be confusing to read,
 but they also give you lots of information to use to debug 
