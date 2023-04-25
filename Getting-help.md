@@ -6,7 +6,7 @@ and cannot easily find what you are looking for in this documentation, then:
 1. don't worry
 2. _please ask for help!_
 
-For now, you should ask for help the `#ehrql-support` channel in Slack.
+For now, you should ask for help in the `#ehrql-support` channel in Slack.
 
 And in particular,
 if you see a strange error message that's not documented in [our catalogue of common errors](ehrql-errors),
