@@ -9,6 +9,77 @@ These error messages can be confusing to read,
 but they also give you lots of information to use to debug 
 and fix your dataset definition.
 
+### Example error message
+
+Let's look at an example of an error report:
+
+```
+Traceback (most recent call last):
+  File "/workspace/analysis/dataset_definition.py", line 7, in <module>
+    dataset._age = age
+    ^^^^^^^^^^^^^
+AttributeError: Variable names must start with a letter, and contain only alphanumeric characters and underscores (you defined a variable '_age')
+```
+
+* The *traceback* gives you details of what code actually caused the error.
+  The traceback shows both the filename
+  and where the error occurred in the file.
+* There is an error message at the end.
+  The error message shows what kind of error occurred
+  and more specific details of what the problem is.
+
+## How to use this page
+
+### Structure of this page
+
+For each error, there is:
+
+1. a simple code example that causes the error
+1. the error details
+1. the simple code example modified to fix the error
+
+### Finding an error on this page
+
+If you are working with ehrQL,
+and encounter an error,
+this page may help you.
+
+Because of the included code examples and errors,
+this is a long page.
+To narrow down the search, you could try:
+
+* Skimming the wiki's navigation bar,
+  found on the right-hand side near the top of each wiki page,
+  to see if any of the general descriptions of errors apply
+  to what you are trying to do.
+* Using the "Find text in page" feature of your browser,
+  searching for parts of the error report.
+  Let's look at the example given above again:
+  
+  ```
+  Traceback (most recent call last):
+    File "/workspace/analysis/dataset_definition.py", line 7, in <module>
+      dataset._age = age
+      ^^^^^^^^^^^^^
+  AttributeError: Variable names must start with a letter, and contain only alphanumeric characters and underscores (you defined a variable '_age')
+  ```
+  The first part of this traceback depends on the specific code that has been written here.
+  It refers to:
+  * the name of the file
+  * the line number in the file causing the error
+  * the actual line of code
+  All of these will vary depending on the code being run.
+  These are useful to see where the problem is.
+  However, they are possibly less useful to search for.
+  What will stay more constant is the final error message.
+  Searching in this text for parts of that line,
+  for example `AttributeError` or `Variable names must start with a letter`
+  may be helpful.
+  :warning: Notice that even the error message may contain references to the precise code.
+  In this example: `you defined a variable '_age'`.
+
+:question: Can you find the part of this page that explains this error?
+
 ## Python syntax errors
 
 These can occur because Python has its own syntactic rules
