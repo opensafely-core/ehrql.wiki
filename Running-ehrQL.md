@@ -252,7 +252,7 @@ If you had started a new project by cloning the
 you would already have a basic `project.yaml` file.
 
 However, we have not done so here.
-Instead, we can manually create the `project.yaml`.
+Instead, we will manually create the `project.yaml`.
 
 :computer: Copy the following into a file called
 `project.yaml` in your `learning-ehrql` directory:
