@@ -40,11 +40,13 @@ Once a dataset has been generated,
 further analysis can be carried out.
 Refer to [ehrQL and OpenSAFELY](ehrql-and-opensafely) for more details.
 
-## A simple ehrQL example
+## A short ehrQL example
 
 ### The dataset definition
 
-This is an example of a simple dataset definition:
+This is a minimal,
+but complete,
+example of a dataset definition:
 
 ```python
 from ehrql import Dataset
