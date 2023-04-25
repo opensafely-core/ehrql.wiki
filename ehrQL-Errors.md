@@ -71,8 +71,9 @@ To narrow down the search, you could try:
 
   All of these will vary depending on the code being run.
   These are useful to see where the problem is.
-  However, they are possibly less useful to search for.
-  What will stay more constant is the final error message.
+  However, they are possibly less useful to search for,
+  because this part of the error report will vary.
+  What *will* stay more constant is the final error message.
   Searching in this page for parts of that line,
   for example `AttributeError` or `Variable names must start with a letter`
   may show you the relevant error.
