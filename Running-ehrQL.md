@@ -39,9 +39,11 @@ and you should see something like this:
     >>> 
 
 The `>>>` is the Python prompt.
-When you see this, you can type Python statements, press return,
-and if the statement returns a value, it will be displayed here.
-For example if you type `1 + 1` and press return, you should see:
+When you see this, you can input Python statements,
+press the return key,
+and if the statement returns a value,
+it will be displayed below your input.
+For example if you type `1 + 1` and press the return key, you should see:
 
     >>> 1 + 1
     2
@@ -121,7 +123,7 @@ Or this one:
 
 (Can you work out what these do?)
 
-Finally, to quit, type exit() and hit return.
+Finally, to quit, type `exit()` and press the return key
 
 #### When things go wrong
 
@@ -132,10 +134,9 @@ If you enter some invalid ehrQL, you will see an error message:
       File "<console>", line 1, in <module>
     AttributeError: 'medications' object has no attribute 'dat'
 
-(Can you work out what this is telling us?)
+:grey_question: Can you work out what this is telling us?
 
 Refer to [the catalogue of errors](ehrql-errors) for details of common error messages and what they mean.
-
 
 ### A standalone action
 
@@ -146,8 +147,9 @@ But first, while you are developing an ehrQL query,
 you can run your dataset definition against dummy data
 to produce an output file that you can inspect.
 
-:computer: Copy and paste the following into a new file called `dataset_definition.py`
-in your `learning-ehrql` directory:
+:computer: Copy and paste the following dataset definition
+into a new file called `dataset_definition.py`
+saved in your `learning-ehrql` directory:
 
     from ehrql import Dataset
     from ehrql.tables.beta.tpp import patients, medications
@@ -166,7 +168,7 @@ in your `learning-ehrql` directory:
     dataset.med_date = latest_asthma_med.date
     dataset.med_code = latest_asthma_med.dmd_code
 
-(Can you work out what the dataset definition will generate?)
+:grey_question: Can you work out what the dataset definition will generate?
 
 Make sure you save the file!
 
@@ -181,9 +183,11 @@ opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables e
 
 * `opensafely exec ehrql:v0` uses the OpenSAFELY CLI to run ehrQL.
 * `generate-dataset` instructs ehrQL to generate a dataset from the dataset definition.
-* `dataset_definition.py` specifies the path to the dataset definition to use.
+* `dataset_definition.py` specifies the filename of the dataset definition to use.
+  * The dataset definition file is in the directory that we are running `opensafely exec`
+    so we do not need to specify the full path to the file in this case.
 * `--dummy-tables example-data` specifies that the dummy CSV input data is in the `example-data` directory.
-  * :spiral_notepad: If the `--dummy-tables` option is omitted, randomly generated data will be used instead|ehrQL-in-OpenSAFELY-Projects#dummy-data.  (Try this!)
+  * :spiral_notepad: If the `--dummy-tables` option is omitted, [randomly generated data will be used instead](ehrQL-in-OpenSAFELY-Projects#dummy-data.)
 * `--output output/dataset.csv` specifies the path to the output CSV file.
 
 #### What you should see when you run the command
@@ -214,10 +218,17 @@ The file will contain the following CSV data:
     8,,
     9,,
 
+:computer: Try running the ehrQL dataset definition again,
+modifying the command to remove the `--dummy-tables example-data`.
+This gives you a random data output,
+instead of one based on the sample dummy data that you downloaded previously.
+
 #### When things go wrong
 
 If your dataset definition contains some invalid ehrQL,
-an error message will be displayed on the screen:
+an error message will be displayed on the screen.
+
+This is one example:
 
     $ opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv
     2023-04-21 17:53:42 [info     ] Compiling dataset definition from dataset_definition.py [ehrql.main] 
@@ -231,7 +242,6 @@ an error message will be displayed on the screen:
 
 Refer to [the catalogue of errors](ehrql-errors) for help with interpreting error messages.
 
-
 ### In an OpenSAFELY pipeline
 
 To run your ehrQL queries as part of an OpenSAFELY pipeline,
@@ -242,7 +252,9 @@ If you had started a new project by cloning the
 [OpenSAFELY research template](https://github.com/opensafely/research-template)
 you would already have a basic `project.yaml` file.
 
-However, you have not done so, so instead, copy the following into a file called
+However, we have not done so here.
+Instead, we can manually create the `project.yaml`.
+:computer: Copy the following into a file called
 `project.yaml` in your `learning-ehrql` directory:
 
     version: '3.0'
@@ -269,6 +281,8 @@ This defines two actions: `generate_dataset` and `summarise_dataset`.
 The `generate_dataset` action's `run:` command should look familiar from the previous section.
 However, note that the `--output` path is now to a compressed CSV file.
 
+:spiral_notepad: We recommend the use of compressed CSV files when running code via the jobs ist
+
 `summarise_dataset` uses a Python script called `summarise_dataset.py`.
 Copy the following into a file called `summarise_dataset.py` in your `learning-ehrql` directory.
 
@@ -279,7 +293,6 @@ Copy the following into a file called `summarise_dataset.py` in your `learning-e
 
     with open("output/summary.txt", "w") as f:
         f.write(f"There are {num_rows} patients in the population\n")
-
 
 :computer: From the `learning-ehrql` directory,
 use the command below to run all of the actions
