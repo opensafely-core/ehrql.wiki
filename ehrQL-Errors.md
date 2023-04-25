@@ -1,7 +1,7 @@
 ## ehrQL error messages
 
-ehrQL will give you an error message,
-if an error is found in your dataset definition.
+If an error is found in your dataset definition.
+ehrQL will stop running and give you an error message.
 ehrQL error messages are shown as a [Python error report, known as a "traceback")](https://realpython.com/python-traceback/).
 This is because ehrQL runs in Python.
 
