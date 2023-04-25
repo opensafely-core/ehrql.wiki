@@ -22,8 +22,8 @@ In summary:
 1. Develop analysis scripts using [dummy data](#dummy-data) in R, Stata, or Python to process and analyse the dataset(s) created by ehrQL.
 1. Test the code by running the analysis steps specified in the [project pipeline](https://docs.opensafely.org/actions-pipelines/).
 1. Execute the analysis on the [real data via OpenSAFELY's jobs site](#real-data). This will generate outputs on the secure server.
-1. Check the output for disclosivity within the server, and redact if necessary.
-1. Release the outputs on the jobs site.
+1. Check the [output for disclosivity within the server, and redact if necessary](https://docs.opensafely.org/releasing-files/).
+1. Release the [outputs on the jobs site](https://docs.opensafely.org/releasing-files/#2-requesting-release-of-outputs-from-the-server).
 
 ## Dummy data
 
