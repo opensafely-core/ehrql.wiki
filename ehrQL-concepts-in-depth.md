@@ -32,7 +32,8 @@ it generates a table of data containing two columns,
 `med_date` and `med_code`.
 The table contains rows only for patients born before the year 2000.
 
-We will break down how it works below, but before we do that,
+We will explain how it works below,
+but before we do that,
 we need to explain four important related types of object.
 
 ## Running in the sandbox
