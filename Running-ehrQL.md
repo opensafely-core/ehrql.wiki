@@ -258,24 +258,26 @@ Instead, we will manually create the `project.yaml`.
 :computer: Copy the following into a file called
 `project.yaml` in your `learning-ehrql` directory:
 
-    version: '3.0'
+```yaml
+version: '3.0'
 
-    expectations:
-      population_size: 1000
+expectations:
+  population_size: 1000
 
-    actions:
-      generate_dataset:
-        run: ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv.gz
-        outputs:
-          highly_sensitive:
-            cohort: output/dataset.csv.gz
+actions:
+  generate_dataset:
+    run: ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv.gz
+    outputs:
+      highly_sensitive:
+        cohort: output/dataset.csv.gz
 
-      summarise_dataset:
-        run: python:latest summarise_dataset.py
-        needs: [generate_dataset]
-        outputs:
-          moderately_sensitive:
-            cohort: output/summary.txt
+  summarise_dataset:
+    run: python:latest summarise_dataset.py
+    needs: [generate_dataset]
+    outputs:
+     moderately_sensitive:
+        cohort: output/summary.txt
+```
 
 This defines two actions: `generate_dataset` and `summarise_dataset`.
 
