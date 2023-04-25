@@ -5,7 +5,7 @@
   * [Installation and setup](installation-and-setup)
   * [Running ehrQL](running-ehrql)
   * [ehrQL concepts in depth](ehrql-concepts-in-depth)
-  * [Data schema](The-ehrQL-data-schema)
+  * [The ehrQL data schema](The-ehrQL-data-schema)
   * [Examples](ehrql-examples)
     * [Finding patient demographics](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#finding-patient-demographics)
     * [Finding attributes related to each patient's address as of a given date](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#finding-attributes-related-to-each-patients-address-as-of-a-given-date)
