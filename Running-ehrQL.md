@@ -121,7 +121,7 @@ Or this one:
     4                 | 2017-05-11        | 39113611000001102
     5                 | 2019-07-06        | 39113611000001102
 
-(Can you work out what these do?)
+:grey_question: Can you work out what these do?
 
 Finally, to quit, type `exit()` and press the return key
 
