@@ -49,9 +49,7 @@ For example if you type `1 + 1` and press return, you should see:
 
 To use ehrQL, you'll first need to import the tables that you want to interact with:
 
-```python
->>> from ehrql.tables.beta.tpp import patients, medications
-```
+    >>> from ehrql.tables.beta.tpp import patients, medications
 
 Now, you can inspect the contents of these tables, by entering the names of the tables:
 
