@@ -68,13 +68,15 @@ To narrow down the search, you could try:
   * the name of the file
   * the line number in the file causing the error
   * the actual line of code
+
   All of these will vary depending on the code being run.
   These are useful to see where the problem is.
   However, they are possibly less useful to search for.
   What will stay more constant is the final error message.
   Searching in this text for parts of that line,
   for example `AttributeError` or `Variable names must start with a letter`
-  may be helpful.\
+  may be helpful.
+
   :warning: Notice that even the error message may contain references to the precise code.
   In this example: `you defined a variable '_age'`.
 
