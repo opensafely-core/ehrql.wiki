@@ -27,7 +27,7 @@ dataset.med_date = latest_asthma_med.date
 dataset.med_code = latest_asthma_med.dmd_code
 ```
 
-When this dataset definition is exectued,
+When this dataset definition is executed,
 it generates a table of data containing two columns,
 `med_date` and `med_code`.
 The table contains rows only for patients born before the year 2000.
