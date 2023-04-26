@@ -36,7 +36,8 @@
     * [Trying to subtract/add constants to dates](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#trying-to-subtract-add-constants-to-dates)
     * [Incorrectly referencing a table column](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#incorrectly-referencing-a-table-column)
     * [Specifying a default for `case` which is a different type to the values](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#specifying-a-default-for--case--which-is-a-different-type-to-the-values)
-    * [Using is_in without a container](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#using-is-in-without-a-container)      * [Guidance for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/Guidance-for-existing-cohort-extractor-users)
+    * [Using is_in without a container](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#using--is-in--without-a-container)
+  * [Guidance for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/Guidance-for-existing-cohort-extractor-users)
   * [Coming to ehrQL from cohort-extractor](guidance-for-existing-cohort-extractor-users)
 * For developers
   * [Data Builder SQL Patterns](https://github.com/opensafely-core/ehrql/wiki/Data-Builder-SQL-Patterns)
