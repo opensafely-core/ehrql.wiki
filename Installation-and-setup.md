@@ -95,7 +95,7 @@ Rename the `ehrql-example-data-main` directory to `example-data`.
  
 ### Check all the files are in the correct place
 
-Before continuing to learn more about [running ehrQL](running-ehrql),
+:warning: Before continuing to learn more about [running ehrQL](running-ehrql),
 check that you have the following structure for your files:
 
         learning-ehrql
