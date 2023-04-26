@@ -20,6 +20,9 @@ TODO
 :construction: These documents are a work in progress,
 but there should be enough for new users to get started.
 
+:spiral_notepad: If you have previously used cohort-extractor,
+you may find the [Coming to ehrQL from cohort-extractor](guidance-for-existing-cohort-extractor-users) page useful.
+
 The pages are designed to be read in order.
 
 ## Table of contents
