@@ -11,9 +11,9 @@ We plan to eventually migrate this documentation to the [OpenSAFELY documentatio
 
 ## Conventions
 
-We use the following conventions in this documentation:
+We use the following emoji indicators in this documentation:
 
-TODO
+:construction: to indicate sections or features that require work
 
 ## How to use this documentation
 
