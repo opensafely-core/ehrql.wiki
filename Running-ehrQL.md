@@ -123,7 +123,10 @@ Or this one:
 
 :grey_question: Can you work out what these do?
 
-Finally, to quit, type `exit()` and press the return key
+### Exiting the sandbox
+
+To exit the sandbox,
+type `exit()` and then press the return key
 
 #### When things go wrong
 
