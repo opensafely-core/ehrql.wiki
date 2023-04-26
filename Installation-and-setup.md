@@ -7,9 +7,6 @@ This page contains instructions for:
 * downloading a directory of dummy data that we will use
   for demonstrations in the rest of the documentation
 
-The computer icon :computer: indicates instructions for you to follow on your computer.\
-The notepad icon :spiral_notepad: indicates additional information.
-
 ## Installing the prerequisites
 
 :computer: Before you start using ehrQL,
