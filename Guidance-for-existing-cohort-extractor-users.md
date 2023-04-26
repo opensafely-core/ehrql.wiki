@@ -36,9 +36,9 @@ the content here may be less relevant for you.
 
 # How do I replicate a certain data query pattern from cohort-extractor in ehrQL, or migrate my study definition to a dataset definition?
 
-* :hammer: We intend to add examples of certain cohort-extractor patterns
+* :construction: We intend to add examples of certain cohort-extractor patterns
   and their ehrQL analogues.
 * For now, consult the [[ehrQL examples|ehrQL-examples]] which may cover what you want to do.
 * TODO: Should we link to repositories that use both cohort-extractor
   and ehrQL to do the same task?
-* You can also [[ask use for help|Getting-help-with-ehrQL]].
+* You can also [ask us for help](Getting-help-with-ehrQL).
