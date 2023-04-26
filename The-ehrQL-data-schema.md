@@ -7,7 +7,7 @@ in an easier to use form here.
 
 **For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).**
 Like ehrQL dataset definitions,
-the ehrQL software is written in Python. 
+the code that processes ehrQL is written in Python too.
 
 The below text briefly explains how you might use that source code
 to know what you can access in which table.
