@@ -7,6 +7,12 @@ Or you can use the navigation bar at the top-right of this page,
 to see a list of the examples,
 and then jump to a specific example of interest.
 
+:warning: Some examples refer to CSV codelists using the
+`codelist_from_csv` function.
+To use the code example,
+you will need to change the filename to match a relevant CSV codelist that you have.
+The codelists are not provided as a part of these examples.
+
 ## Finding patient demographics
 
 ### Finding each patient's age
