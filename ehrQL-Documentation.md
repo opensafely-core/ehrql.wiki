@@ -20,6 +20,7 @@ We use the following emoji in this documentation to indicate:
 * :spiral_notepad: *extra explanatory information*
 * :warning: *important information*
 * :grey_question: *questions for you to think about and try to answer*
+* :fast_forward: *the next part of the documentation that we suggest that you read*
 
 ## How to use this documentation
 
