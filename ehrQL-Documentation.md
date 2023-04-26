@@ -31,9 +31,9 @@ The pages are designed to be read in order.
 * [Running ehrQL](running-ehrql)
 * [ehrQL concepts in depth](ehrql-concepts-in-depth)
 * [Data schema](the-ehrql-data-schema)
+* [Output formats](ehrql-output-formats)
 * [Examples](ehrql-examples)
 * [Errors](ehrql-errors)
-* [Output formats](ehrql-output-formats)
 * [Coming to ehrQL from cohort-extractor](guidance-for-existing-cohort-extractor-users)
 
 # What to read next
