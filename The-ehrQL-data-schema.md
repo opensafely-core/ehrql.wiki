@@ -49,7 +49,7 @@ It may not represent the latest schema. (The latest version of the source code i
 
 ## Practice registrations
 
-The code snippet below can be [seen in full context in the source](https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py#L69-L100).
+The ehrQL software code snippet below can be [seen in full context in the source](https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py#L69-L100).
 
 ```python
 @table
