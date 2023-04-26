@@ -82,6 +82,9 @@ Now, you can inspect the contents of these tables, by entering the names of the 
     7                 | 8                 | 2021-01-27        | 3484711000001105
     9                 | 9                 | 2015-03-14        | 3484711000001105
 
+:warning: If you see an error when trying to access these tables,
+check that you have the [dummy data files in the correct location](installation-and-setup#check-all-the-files-are-in-the-correct-place).
+
 And you can enter ehrQL to perform queries, such as this one:
 
     >>> patients.date_of_birth.year
@@ -122,7 +125,7 @@ Or this one:
     5                 | 2019-07-06        | 39113611000001102
 
 :grey_question: Can you work out what these do?
-
+ 
 ### Exiting the sandbox
 
 To exit the sandbox,
