@@ -14,7 +14,7 @@ The following output formats are supported:
 :warning: **The uncompressed CSV format is not recommended,
 because this produces *much larger* files than the alternative formats.**
 
-# :hammer_and_pick: Unsupported output formats
+# :construction: Unsupported output formats
 
 * `.dta` and `.dta.gz` — Stata formats
   * Stata output support is still in development for ehrQL
