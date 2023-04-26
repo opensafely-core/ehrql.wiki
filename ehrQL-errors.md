@@ -857,7 +857,7 @@ Traceback (most recent call last):
 databuilder.query_model.nodes.TypeValidationError: In.rhs requires 'databuilder.query_model.nodes.Series[collections.abc.Set[int]]' but got 'databuilder.query_model.nodes.Series[int]'
 ```
 
-Note that this is also an error:
+:spiral_notepad: This is also an error:
 
 ```python
 dataset.age_30_or_40 = age.is_in(30, 40)
