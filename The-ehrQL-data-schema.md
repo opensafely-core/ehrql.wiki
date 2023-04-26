@@ -90,10 +90,10 @@ From this code, we can deduce that:
 
 * This `class` represents a table.
 * The table is called `practice_registrations`
-* We make this table available for use in a dataset definition via:
-  ```python
-  from databuilder.tables.beta.tpp import practice_registrations
-  ```
+  * Therefore, we make this table available for use in a dataset definition via:
+    ```python
+    from databuilder.tables.beta.tpp import practice_registrations
+    ```
 * The `practice_registrations` table is based on an [`EventFrame`](ehrql-concepts-in-depth#event-frames).
 * The `practice_registrations` table has five columns:
   * `start_date`
