@@ -24,7 +24,7 @@ because this produces *much larger* files than the alternative formats.**
 # Selecting an output format
 
 You select an output format
-when you specify an output filename to ehrQL with the `--output` option.
+when you use the `--output` option to specify an output filename for ehrQL.
 The filename *extension* — for example, `.arrow` — that you provide determines the output format file.
 
 ## Examples with `opensafely exec`
