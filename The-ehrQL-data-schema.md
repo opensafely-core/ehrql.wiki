@@ -3,7 +3,7 @@
 :construction: We intend to add more information,
 in an easier to use form here.
 
-## Current version of the TPP schema
+## Latest version of the TPP schema
 
 **For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).**
 Like ehrQL dataset definitions,
@@ -43,7 +43,7 @@ but it is not as daunting as it might sound.
 # Example
 
 :warning: This is a worked example using a [snapshot in time of the code as of 2023-04-19](https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py).
-It may not represent the current schema. (The latest version of the source code is [linked at the top of this page](The-ehrQL-data-schema#current-version-of-the-tpp-schema).)
+It may not represent the latest schema. (The latest version of the source code is [linked at the top of this page](The-ehrQL-data-schema#latest-version-of-the-tpp-schema).)
 
 ## Practice registrations
 
