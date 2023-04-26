@@ -94,7 +94,7 @@ From this code, we can deduce that:
   ```python
   from databuilder.tables.beta.tpp import practice_registrations
   ```
-* The `practice_registrations` table is an `EventFrame`.
+* The `practice_registrations` table is an [`EventFrame`](ehrql-concepts-in-depth#event-frames).
 * The `practice_registrations` table has five columns:
   * `start_date`
     * `datetime.date` type
