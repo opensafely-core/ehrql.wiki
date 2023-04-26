@@ -110,6 +110,7 @@ From this code, we can deduce that:
     * string type
     * `practice_nuts1_region_name` has the constraint that it must match one of several names of UK geographical regions.
       For example, `North East`.
+* There is a `description` attribute that provides human-readable information about the table.
 * If we use the above `import` statement in the dataset definition,
   we can access columns on the `practice_registrations` table
   by specifying the table name and column name separated by a dot.
