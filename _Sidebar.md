@@ -6,6 +6,7 @@
   * [Running ehrQL](running-ehrql)
   * [ehrQL concepts in depth](ehrql-concepts-in-depth)
   * [The ehrQL data schema](The-ehrQL-data-schema)
+  * [Output formats](ehrql-output-formats)
   * [Examples](ehrql-examples)
     * [Finding patient demographics](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#finding-patient-demographics)
     * [Finding attributes related to each patient's address as of a given date](https://github.com/opensafely-core/ehrql/wiki/ehrQL-examples#finding-attributes-related-to-each-patients-address-as-of-a-given-date)
@@ -36,7 +37,6 @@
     * [Incorrectly referencing a table column](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#incorrectly-referencing-a-table-column)
     * [Specifying a default for `case` which is a different type to the values](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#specifying-a-default-for--case--which-is-a-different-type-to-the-values)
     * [Using is_in without a container](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#using-is-in-without-a-container)      * [Guidance for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/Guidance-for-existing-cohort-extractor-users)
-  * [Output formats](ehrql-output-formats)
   * [Coming to ehrQL from cohort-extractor](guidance-for-existing-cohort-extractor-users)
 * For developers
   * [Data Builder SQL Patterns](https://github.com/opensafely-core/ehrql/wiki/Data-Builder-SQL-Patterns)
