@@ -11,11 +11,15 @@ We plan to eventually migrate this documentation to the [OpenSAFELY documentatio
 
 ## Conventions
 
-We use the following emoji indicators in this documentation:
+We use the following emoji in this documentation to indicate:
 
-* :construction: *to indicate sections or features that require work*
-* :grey_question: *to indicate questions for you to think about and try to answer*
-* :computer: *to indicate steps that you should carry out on the computer that you are using for working with ehrQL*
+* :construction: *sections of the documentation
+  or ehrQL features that still require further work*
+* :computer: *steps that you should carry out on the computer
+  that you are using for working with ehrQL*
+* :spiral_notepad: *extra explanatory information*
+* :warning: *important information*
+* :grey_question: *questions for you to think about and try to answer*
 
 ## How to use this documentation
 
