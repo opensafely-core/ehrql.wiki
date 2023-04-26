@@ -25,10 +25,12 @@ but it is not as daunting as it might sound.
  
 ## Frames and series
 
+Very briefly, to understand this page:
+
 * Frames are table-like things, with rows and columns.
 * Series are column-like things, containing a sequence of values.
-* A `class` defined with `PatientFrame` in its definition means …
-* A `class` defined with `EventFrame` in its definition means …
+
+:spiral_notepad: There is a more detailed explanation of [frames and series](ehrql-concepts-in-depth#core-types-of-object).
 
 ## Columns as series
 
