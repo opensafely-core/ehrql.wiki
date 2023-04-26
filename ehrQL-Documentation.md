@@ -18,7 +18,7 @@ We use the following emoji in this documentation to indicate:
 * :computer: *steps that you should carry out on the computer
   that you are using for working with ehrQL*
 * :spiral_notepad: *extra explanatory information*
-* :warning: *important information and warnings*
+* :warning: *important information*
 * :grey_question: *questions for you to think about and try to answer*
 
 ## How to use this documentation
