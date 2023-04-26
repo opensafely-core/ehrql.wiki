@@ -1,6 +1,11 @@
 ## How to use this page
 
-TODO
+You can either read this page from start to end
+to get an idea of the kinds of queries you can make with ehrQL.
+
+Or you can use the navigation bar at the top-right of this page,
+to see a list of what the examples,
+and then jump to a specific example.
 
 ## Finding patient demographics
 
