@@ -9,6 +9,12 @@ This documentation is stored in this wiki
 while it undergoes rapid revision.
 We plan to eventually migrate this documentation to the [OpenSAFELY documentation site](https://docs.opensafely.org).
 
+## Conventions
+
+We use the following conventions in this documentation:
+
+TODO
+
 ## How to use this documentation
 
 :construction: These documents are a work in progress,
