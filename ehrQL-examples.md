@@ -162,14 +162,14 @@ dataset.rural_urban = addresses.for_patient_on("2023-01-01").rural_urban_classif
 
 The meaning of this value is as follows:
 
-1 - Urban major conurbation
-2 - Urban minor conurbation
-3 - Urban city and town
-4 - Urban city and town in a sparse setting
-5 - Rural town and fringe
-6 - Rural town and fringe in a sparse setting
-7 - Rural village and dispersed
-8 - Rural village and dispersed in a sparse setting
+* 1 - Urban major conurbation
+* 2 - Urban minor conurbation
+* 3 - Urban city and town
+* 4 - Urban city and town in a sparse setting
+* 5 - Rural town and fringe
+* 6 - Rural town and fringe in a sparse setting
+* 7 - Rural village and dispersed
+* 8 - Rural village and dispersed in a sparse setting
 
 ### Finding each patient's MSOA
 
