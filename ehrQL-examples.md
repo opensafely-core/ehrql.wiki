@@ -307,7 +307,6 @@ dataset.has_recent_asthma_diagnosis = clinical_events.where(
 ```python
 from databuilder.ehrql import Dataset, codelist_from_csv
 from databuilder.tables.beta.tpp import medications
-dataset = Dataset
 
 statin_medications = codelist_from_csv(XXX)
 
@@ -324,7 +323,6 @@ dataset.has_recent_statin_prescription = medications.where(
 ```python
 from databuilder.ehrql import Dataset, codelist_from_csv
 from databuilder.tables.beta.tpp import hospital_admissions
-dataset = Dataset
 
 cardiac_diagnosis_codes = codelist_from_csv(XXX)
 
@@ -341,7 +339,6 @@ dataset.has_recent_cardiac_admission = hospital_admissions.where(
 ```python
 from databuilder.ehrql import Dataset, codelist_from_csv
 from databuilder.tables.beta.tpp import medications
-dataset = Dataset
 
 statin_medications = codelist_from_csv(XXX)
 
