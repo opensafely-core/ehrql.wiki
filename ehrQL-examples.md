@@ -7,11 +7,36 @@ Or you can use the navigation bar at the top-right of this page,
 to see a list of the examples,
 and then jump to a specific example of interest.
 
+## `codelist_from_csv()`
+
+:construction: This guidance should be improved in future.
+ 
 :warning: Some examples refer to CSV codelists using the
-`codelist_from_csv` function.
-To use the code example,
-you will need to change the filename to match a relevant CSV codelist that you have.
+`codelist_from_csv` function,
+but are incomplete.
+To actually use these code example,
+you will need to correctly complete the function call.
 The codelists are not provided as a part of these examples.
+
+For example, instead of:
+
+```python
+asthma_codelist = codelist_from_csv(XXX)
+```
+
+you will need a line more like:
+
+```python
+asthma_codelist = codelist_from_csv("your-asthma-codelist.csv", column="code")
+```
+
+which provides the filename `your-asthma-codelist.csv`
+and the name of the CSV column with codes.
+
+:spiral_notepad: It is also possible to use a category column
+with `codelist_from_csv()`.
+Until this documentation is improved,
+refer to the [ehrQL source code](https://github.com/opensafely-core/ehrql/blob/main/ehrql/codes.py).
 
 ## Finding patient demographics
 
