@@ -3,6 +3,8 @@
 :construction: We intend to add more information,
 in an easier to use form here.
 
+## Current version of the TPP schema
+
 **For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).**
 Like ehrQL dataset definitions,
 the ehrQL software is written in Python. 
