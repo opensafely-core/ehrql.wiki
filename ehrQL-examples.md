@@ -150,8 +150,6 @@ dataset.imd_band = case(
 )
 ```
 
-(Is this a candidate for a method on addresses?)
-
 ### Finding each patient's rural/urban classification
 
 ```python
