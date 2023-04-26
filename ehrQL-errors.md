@@ -449,7 +449,8 @@ dataset.age = age # dataset.age is now defined
 ### Trying to set a feature that has more than one row per patient
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
 
@@ -459,6 +460,7 @@ dataset.registered_on = practice_registrations.start_date
 The `practice_registrations` table contains multiple rows per patient.
 
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 5, in <module>
@@ -471,7 +473,7 @@ TypeError: Invalid variable 'registered_on'. Dataset variables must return one r
 To return the latest `registered_on` date, first sort the practice registrations table, find the 
 last registration for each patient, and *then* get the start date.
 
-```
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
 
@@ -487,7 +489,7 @@ we have not selected a value as the feature:
 
 #### Failing dataset definition :x:
 
-```
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
 
@@ -496,6 +498,7 @@ dataset.registered_on = practice_registrations.sort_by(practice_registrations.st
 ```
 
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 5, in <module>
@@ -503,10 +506,12 @@ Traceback (most recent call last):
     ^^^^^^^^^^^^^^^^^^^^^
 TypeError: Invalid variable 'registered_on'. Dataset variables must be values not whole rows
 ```
+
 Fix the dataset definition by setting the feature to a single value, in this case, `start_date`.
 
 #### Fixed dataset definition :heavy_check_mark:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import practice_registrations
 
@@ -523,7 +528,9 @@ In the following dataset definition, `age` is an integer, but in the last line w
 try to define the population by comparing age to the string `"10"`
 
 #### Failing dataset definition :x:
-```from databuilder.ehrql import Dataset
+
+```python
+from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
@@ -532,6 +539,7 @@ dataset.define_population(age >= "10")
 ```
 
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 6, in <module>
@@ -541,7 +549,8 @@ databuilder.query_model.nodes.TypeValidationError: GE.rhs requires 'databuilder.
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -556,7 +565,8 @@ In normal python, logical operations can be performed using the keywords `and`, 
 these are prohibited and will raise an error.
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -566,6 +576,7 @@ dataset.define_population((age >= 16) and (age <= 80))
 ```
 
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 6, in <module>
@@ -576,8 +587,10 @@ TypeError: The keywords 'and', 'or', and 'not' cannot be used with ehrQL, please
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
+
 As described in the error message, use the operator `&` instead:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -591,7 +604,8 @@ dataset.define_population((age >= 16) & (age <= 80))
 Chained comparisons are not allowed in ehrQL.
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -601,6 +615,7 @@ dataset.define_population(16 < age <= 80)
 ```
 
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 6, in <module>
@@ -611,7 +626,8 @@ TypeError: The keywords 'and', 'or', and 'not' cannot be used with ehrQL, please
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -625,7 +641,8 @@ dataset.define_population((age >= 16) & (age <= 80))
 In the following dataset, `age` is an integer. We cannot subtract a float from it.
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -645,7 +662,8 @@ databuilder.query_model.nodes.TypeValidationError: Subtract.rhs requires 'databu
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -657,14 +675,17 @@ dataset.age_minus_5 = age - 5
 ### Calculate a date difference without specifying return units
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.age_in_may = "2023-05-01" - patients.date_of_birth
 ```
+
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 5, in <module>
@@ -672,10 +693,12 @@ Traceback (most recent call last):
     ^^^^^^^^^^^^^^^^^^
 TypeError: Invalid variable 'age_in_may'. Dataset variables must be values not whole rows
 ```
+
 To fix this error, specify the units of the date difference that you want in the feature:
 
 #### Fixed dataset definition :heavy_check_mark:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -686,14 +709,17 @@ dataset.age_in_may = ("2023-05-01" - patients.date_of_birth).years
 ### Trying to subtract/add constants to dates
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
 dataset = Dataset()
 dataset.date_at_age_16 = patients.date_of_birth + 16
 ```
+
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 5, in <module>
@@ -705,7 +731,8 @@ ehrQL cannot add an integer to a date - it needs to know what sort of time unit
 we are adding (days, months, years).
 
 #### Fixed dataset definition :heavy_check_mark:
-```
+
+```python
 from databuilder.ehrql import Dataset, years
 from databuilder.tables.beta.tpp import patients
 
@@ -717,7 +744,7 @@ dataset.date_at_age_16 = patients.date_of_birth + years(16)
 
 #### Failing dataset definition :x:
 
-```
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import clinical_events
 
@@ -727,6 +754,7 @@ dataset.event_date = first_event.date
 ```
 
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 5, in <module>
@@ -738,7 +766,8 @@ NameError: name 'date' is not defined
 #### Fixed dataset definition :heavy_check_mark:
 
 Columns can be specified as the table attribute:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import clinical_events
 
@@ -746,8 +775,10 @@ dataset = Dataset()
 first_event = clinical_events.sort_by(clinical_events.date).first_for_patient()
 dataset.event_date = first_event.date
 ```
+
 They can also be specified as a name string:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import clinical_events
 
@@ -763,7 +794,8 @@ value (for patients who don't fall into one of the categories) is defined as "un
 an error - any default value given for a case statement must be of the same type (or None).
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import case, patients, when
 
@@ -787,8 +819,7 @@ databuilder.query_model.nodes.TypeValidationError: Case.default requires 'databu
 ```
 #### Fixed dataset definition :heavy_check_mark:
 
-```
-```
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import case, patients, when
 
@@ -801,10 +832,12 @@ dataset.age_group = case(
    default=0,
 )
 ```
+
 ### Using is_in without a container
 
 #### Failing dataset definition :x:
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
@@ -815,6 +848,7 @@ dataset.age_30 = age.is_in(30)
 ```
 
 #### Error
+
 ```
 Traceback (most recent call last):
   File "/workspace/analysis/dataset_definition.py", line 7, in <module>
@@ -824,14 +858,17 @@ databuilder.query_model.nodes.TypeValidationError: In.rhs requires 'databuilder.
 ```
 
 Note that this is also an error:
-```
+
+```python
 dataset.age_30_or_40 = age.is_in(30, 40)
 ```
 
 #### Fixed dataset definition :heavy_check_mark:
+
 Arguments passed to `is_in` must be wrapped in a python container - a set, list or tuple.
 All of the following features defined with `is_in` are valid.
-```
+
+```python
 from databuilder.ehrql import Dataset
 from databuilder.tables.beta.tpp import patients
 
