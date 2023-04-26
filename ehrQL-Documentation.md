@@ -44,7 +44,7 @@ The pages are designed to be read in order.
 * [Output formats](ehrql-output-formats)
 * [Examples](ehrql-examples)
 * [Errors](ehrql-errors)
-* [Coming to ehrQL from cohort-extractor](guidance-for-existing-cohort-extractor-users)
+* [Guidance for existing cohort-extractor users](guidance-for-existing-cohort-extractor-users)
 
 # What to read next
 
