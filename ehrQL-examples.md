@@ -19,7 +19,7 @@ dataset = Dataset()
 dataset.age = patients.age_on("2023-01-01")
 ```
 
-Alternatively, using a native Python `date`
+Alternatively, using a native Python `date`:
 
 ```python
 from datetime import date
@@ -30,7 +30,7 @@ dataset = Dataset()
 dataset.age = patients.age_on(date(2023, 1, 1))
 ```
 
-Or using an `index_date` variable
+Or using an `index_date` variable:
 
 ```python
 from databuilder.ehrql import Dataset
