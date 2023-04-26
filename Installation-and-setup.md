@@ -89,10 +89,13 @@ that tell you to run a command from the command-line
 will assume that you are in this `learning-ehrql` directory.
 You will need to change directory to that directory before running commands.
 
-:computer: Download [this zip file](https://github.com/opensafely-core/ehrql-example-data/archive/refs/heads/main.zip)
-and unzip it inside `learning-ehrql`.
-Rename the `ehrql-example-data-main` directory to `example-data`. 
- 
+:computer:
+1. Download [this zip file](https://github.com/opensafely-core/ehrql-example-data/archive/refs/heads/main.zip).
+2. Create a new directory inside `learning-ehrql` called `example-data`.
+3. Inside the zip file are several CSV files. Extract the CSV files to the `example-data` directory.
+
+:warning: Some zip extraction software may nest extracted files inside an additional directory.
+
 ### Check all the files are in the correct place
 
 :warning: Before continuing to learn more about [running ehrQL](running-ehrql),
