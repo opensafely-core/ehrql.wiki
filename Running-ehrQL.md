@@ -253,7 +253,7 @@ Refer to [the catalogue of errors](ehrql-errors) for help with interpreting erro
 ## In an OpenSAFELY pipeline
 
 To run your ehrQL queries as part of an OpenSAFELY pipeline,
-you need to have a file called `pipeline.yaml`.
+you need to have a file called `project.yaml`.
 
 :spiral_notepad: Refer to [the OpenSAFELY documentation on the project pipeline](https://docs.opensafely.org/actions-pipelines/) for more details.
 
