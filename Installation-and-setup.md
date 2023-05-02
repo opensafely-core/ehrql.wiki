@@ -16,8 +16,9 @@ you need to have additional software installed:
 * opensafely-cli
 
 If you are already working on OpenSAFELY projects using cohort-extractor,
-then you should have these installed
-and you can skip to [Check that you have the latest version of opensafely-cli](#check-that-you-have-the-latest-version-of-opensafely-cli).
+then you should have these installed.
+If that is the case,
+you can move on to [Check that you have the latest version of opensafely-cli](#check-that-you-have-the-latest-version-of-opensafely-cli).
 
 You will also need to be comfortable using the command-line interface on your system.
 All the commands given here are to be entered at the command-line.
@@ -45,6 +46,17 @@ opensafely upgrade
 This should either upgrade the version of opensafely-cli that you have,
 or tell you that you have the latest version.
 
+## Get the latest ehrQL Docker image
+
+The Docker image contains the ehrQL code packaged up for you to use
+via the opensafely-cli.
+
+:computer: At the command-line, run:
+
+```
+opensafely pull ehrql
+```
+
 ## Check that you can run ehrQL
 
 Before we start working through any examples,
@@ -55,11 +67,6 @@ we will ensure that you have everything ready to run ehrQL.
 ```
 opensafely exec ehrql:v0
 ```
-
-`opensafely exec` the `ehrql` OpenSAFELY Docker image.
-If you have not already downloaded the `ehrql` OpenSAFELY Docker image,
-this may take a little time before the command completes,
-depending on your internet connection speed.
 
 When the command completes,
 you should see a text help message that starts something like:
