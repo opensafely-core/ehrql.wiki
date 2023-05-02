@@ -42,7 +42,7 @@ Follow the [opensafely-cli installation guidance in the OpenSAFELY documentation
 opensafely upgrade
 ```
 
-This should either upgrade the version of opensafely-cli that you have
+This should either upgrade the version of opensafely-cli that you have,
 or tell you that you have the latest version.
 
 ## Check that you can run ehrQL
