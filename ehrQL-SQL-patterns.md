@@ -1,7 +1,7 @@
-Data Builder takes queries written by researchers (what we call "dataset definitions") and transforms them into SQL.
+ehrQL takes queries written by researchers (what we call "dataset definitions") and transforms them into SQL.
 Although the exact SQL generated will be different for every dataset definition — and will be different for each type of database it is run against — there are certain basic patterns they will have in common.
 
-At a high level, Data Builder proceeds by:
+At a high level, ehrQL proceeds by:
  1. generating a number of **intermediate queries**;
  2. transforming the output of these intermediate queries into something "**table-like**";
  3. determining the **population table**;
