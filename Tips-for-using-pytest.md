@@ -56,7 +56,7 @@ For further details on what the `-k` invocation is actually doing, see the [Para
 Coverage issues can be the most frustrating part of the development process. Often you don't find out about them until you think you're done, having got things green locally and opened a PR. Fundamentally, it's only possible to get an accurate coverage report by running all the tests and, as discussed, that's annoyingly slow. However, it's possible to get faster feedback on whether specific tests provide coverage of specific bits of production code.
 
 The magic incantation is:
-<pre><code>pytest  --cov-report=html --cov=<strong>databuilder.some.module</strong> [... <em>rest of pytest arguments as usual</em> ...]
+<pre><code>pytest  --cov-report=html --cov=<strong>ehrql.some.module</strong> [... <em>rest of pytest arguments as usual</em> ...]
 </code></pre>
 
 Note that the argument to `--cov` is a dotted Python import path, not a file path. You can specify `--cov` multiple times if you want to check the coverage of multiple modules.
