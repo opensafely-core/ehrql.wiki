@@ -39,5 +39,5 @@
     * [Using `is_in` without a container](https://github.com/opensafely-core/ehrql/wiki/ehrQL-Errors#using-is_in-without-a-container)
   * [Guidance for existing cohort-extractor users](https://github.com/opensafely-core/ehrql/wiki/Guidance-for-existing-cohort-extractor-users)
 * For developers
-  * [Data Builder SQL Patterns](https://github.com/opensafely-core/ehrql/wiki/Data-Builder-SQL-Patterns)
+  * [ehrQL SQL patterns](https://github.com/opensafely-core/ehrql/wiki/ehrQL-SQL-patterns)
   * [Tips for using pytest](https://github.com/opensafely-core/ehrql/wiki/Tips-for-using-pytest)
