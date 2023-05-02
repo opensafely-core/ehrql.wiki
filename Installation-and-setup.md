@@ -59,9 +59,6 @@ opensafely pull ehrql
 
 ## Check that you can run ehrQL
 
-Before we start working through any examples,
-we will ensure that you have everything ready to run ehrQL.
-
 :computer: At the command-line, run:
 
 ```
