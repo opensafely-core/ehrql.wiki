@@ -7,7 +7,13 @@ Or you can use the navigation bar at the top-right of this page,
 to see a list of the examples,
 and then jump to a specific example of interest.
 
-## Some examples use `codelist_from_csv()`
+### Examples in this page all use the TPP backend
+
+:construction: For consistency throughout the examples,
+and to make it possible to use [backend-specific tables in addition to core tables](ehrql-backend-tables),
+the example dataset definitions here all use the TPP backend.
+
+### Some examples use `codelist_from_csv()`
 
 :construction: This guidance should be improved in future.
  
