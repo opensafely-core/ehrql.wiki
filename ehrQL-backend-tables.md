@@ -48,20 +48,13 @@ For example, for TPP-specific tables,
 we use `tpp` in the import statement:
 
 ```python
-from ehrql.tables.beta.tpp import addresses, appointments, practice_registrations
-```
-
-### Accessing core tables
-
-The core tables are also accessible through each backend-specific import.
-
-If we want to use the core `patients` table,
-and the TPP `addresses` table,
-then we do so via a single import statement:
-
-```python
 from ehrql.tables.beta.tpp import addresses, patients
 ```
+
+:spiral_notepad: In this example,
+the `addresses` table is specific to the TPP backend.
+The `patients table is a core ehrQL table.
+We import both core and backend-specific tables within a single import statement.
 
 # What to read next
 
