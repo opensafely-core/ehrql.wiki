@@ -17,7 +17,7 @@ without having to make any changes.
 
 ### Importing core tables
 
-You import the core tables with statements like
+Import the core tables with statements like
 
 ```python
 from ehrql.tables.beta.core import patients, medications
@@ -25,16 +25,21 @@ from ehrql.tables.beta.core import patients, medications
 
 where the `ehrql.tables.beta.core` specifies that we are using the core tables.
 
+Read the page on the [ehrQL data schema](The-ehrQL-data-schema)
+to learn how to understand what tables are available,
+and the data schema for those tables.
+  
 ## Backend-specific tables
 
 Different data backends may opt to provide additional data tables other than the core tables.
 You may wish to access these tables if the core tables are not sufficient
 to answer the research question of interest.
 
-By using backend-specific tables,
+:warning: By using backend-specific tables,
 your ehrQL query will be only compatible with that backend.
 
-:warning: It is not possible to access tables from multiple backends
+:warning: You run an ehrQL query against a single backend at a time.
+It is not possible to access tables from multiple different backends
 in a single dataset definition.
 
 ### Importing backend-specific tables
