@@ -48,7 +48,7 @@ You can follow along by starting the sandbox:
 
 and importing the tables that we want to interact with:
 
-    >>> from ehrql.tables.beta.tpp import patients, medications
+    >>> from ehrql.tables.beta.core import patients, medications
 
 :spiral_notepad: The outputs below are truncated.
 
