@@ -7,8 +7,8 @@ in an easier to use form here.
 
 :construction: For now, the canonical reference is the:
 
-* [source code for the core ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/core.py)
-* [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py)
+* [source code for the core ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/ehrql/tables/beta/core.py)
+* [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/ehrql/tables/beta/tpp.py)
 
 Core ehrQL tables are available in every backend.
 The TPP ehrQL tables are only available in the TPP backend.
@@ -53,12 +53,12 @@ Very briefly, to understand this page:
 
 # Example
 
-:warning: This is a worked example using a [snapshot in time of the code as of 2023-04-19](https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py).
+:warning: This is a worked example using a [snapshot in time of the code as of 2023-05-03](https://github.com/opensafely-core/ehrql/blob/1fb4ab97912bf1f4fe7c95cf710bb40ded8966c9/ehrql/tables/beta/tpp.py).
 It may not represent the latest schema. (The latest version of the source code is [linked at the top of this page](The-ehrQL-data-schema#latest-version-of-the-tpp-schema).)
 
 ## Practice registrations
 
-The ehrQL software code snippet below can be [seen in full context in the source](https://github.com/opensafely-core/ehrql/blob/0b3a0c6d35621bda2ba972bdb3a3ed445ead4666/databuilder/tables/beta/tpp.py#L69-L100).
+The ehrQL software code snippet below can be [seen in full context in the source](https://github.com/opensafely-core/ehrql/blob/1fb4ab97912bf1f4fe7c95cf710bb40ded8966c9/ehrql/tables/beta/tpp.py#L35-L66).
 
 ```python
 @table
