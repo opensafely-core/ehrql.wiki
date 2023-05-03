@@ -5,6 +5,7 @@
   * [Installation and setup](installation-and-setup)
   * [Running ehrQL](running-ehrql)
   * [ehrQL concepts in depth](ehrql-concepts-in-depth)
+  * [ehrQL backend tables](ehrql-backend-tables)
   * [The ehrQL data schema](The-ehrQL-data-schema)
   * [Output formats](ehrql-output-formats)
   * [Examples](ehrql-examples)
