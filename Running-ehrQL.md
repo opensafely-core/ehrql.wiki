@@ -159,7 +159,7 @@ that is saved in your `learning-ehrql` directory:
 
 ```python
 from ehrql import Dataset
-from ehrql.tables.beta.tpp import patients, medications
+from ehrql.tables.beta.core import patients, medications
 
 dataset = Dataset()
 
