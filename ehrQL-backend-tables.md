@@ -26,10 +26,10 @@ from ehrql.tables.beta.core import medications, patients
 
 where the `ehrql.tables.beta.core` specifies that we are using the core tables.
 
-Read the page on the [ehrQL data schema](The-ehrQL-data-schema)
-to learn how to understand what tables are available,
+:spiral_notepad: Read the page on the [ehrQL data schema](The-ehrQL-data-schema)
+to learn how to understand which core tables are available,
 and the data schema for those tables.
-  
+
 ## Backend-specific tables
 
 Different data backends may opt to provide additional data tables other than the core tables.
@@ -59,6 +59,10 @@ from ehrql.tables.beta.tpp import addresses, patients
 the `addresses` table is specific to the TPP backend.
 The `patients` table is a core ehrQL table.
 We import both core and backend-specific tables within a single import statement.
+
+:spiral_notepad: Read the page on the [ehrQL data schema](The-ehrQL-data-schema)
+to learn how to understand which backend-specific tables are available,
+and the data schema for those tables.
 
 # What to read next
 
