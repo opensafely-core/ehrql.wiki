@@ -379,4 +379,4 @@ instead of repeatedly editing a dataset definition and re-running it.
 
 # What to read next
 
-:fast_forward: [The data schema](the-ehrql-data-schema)
+:fast_forward: [ehrQL backend tables](ehrql-backend-tables)
