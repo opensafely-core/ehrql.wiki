@@ -91,6 +91,12 @@ To narrow down the search, you could try:
 
 :question: Can you find the part of this page that does explain this error?
 
+### Examples currently use the TPP backend
+
+:construction: For consistency throughout the examples,
+and to make it possible to use [backend-specific tables in addition to core tables](ehrql-backend-tables),
+the example dataset definitions here all use the TPP backend.
+
 ## Python syntax errors
 
 These can occur because Python has its own syntactic rules
