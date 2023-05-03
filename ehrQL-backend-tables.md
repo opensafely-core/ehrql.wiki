@@ -39,6 +39,10 @@ to answer the research question of interest.
 :warning: When using backend-specific tables in a dataset definition,
 your dataset definition will be only compatible with that backend.
 
+:warning: TPP is the most fully developed backend,
+offering several data tables.
+Implementation of other backends is still in development.
+
 ### Importing backend-specific tables
 
 Instead of referring to `core` in the import statement,
