@@ -57,7 +57,7 @@ from ehrql.tables.beta.tpp import addresses, patients
 
 :spiral_notepad: In this example,
 the `addresses` table is specific to the TPP backend.
-The `patients table is a core ehrQL table.
+The `patients` table is a core ehrQL table.
 We import both core and backend-specific tables within a single import statement.
 
 # What to read next
