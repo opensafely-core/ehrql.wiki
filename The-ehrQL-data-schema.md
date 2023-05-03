@@ -26,7 +26,7 @@ but it is not as daunting as it might sound.
 ## Tables
 
 * Each `class` with `@table` above it defines an ehrQL table.
-* We make a table available for use within ehrQL via an import statement.
+* We make tables available for use within ehrQL via an import statement.
   For example, to access the addresses and patients tables via the TPP backend, we use:
   ```python
   from ehrql.tables.beta.tpp import addresses, patients
@@ -101,7 +101,7 @@ From this code, we can deduce that:
 * The table is called `practice_registrations`
   * Therefore, we make this table available for use in a dataset definition via:
     ```python
-    from databuilder.tables.beta.tpp import practice_registrations
+    from ehrql.tables.beta.tpp import practice_registrations
     ```
 * The `practice_registrations` table is based on an [`EventFrame`](ehrql-concepts-in-depth#event-frames).
 * The `practice_registrations` table has five columns:
