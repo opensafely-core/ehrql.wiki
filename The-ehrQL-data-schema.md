@@ -3,9 +3,18 @@
 :construction: We intend to add more information,
 in an easier to use form here.
 
-## Latest version of the TPP schema
+## Latest version of the schema
 
-**For now, the canonical reference is the [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py).**
+:construction: For now, the canonical reference is the:
+
+* [source code for the core ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/core.py)
+* [source code for the TPP ehrQL tables](https://github.com/opensafely-core/ehrql/blob/main/databuilder/tables/beta/tpp.py)
+
+Core ehrQL tables are available in every backend.
+The TPP ehrQL tables are only available in the TPP backend.
+
+## Understanding the schema source code
+ 
 Like ehrQL dataset definitions,
 the code that processes ehrQL is written in Python too.
 
@@ -18,9 +27,9 @@ but it is not as daunting as it might sound.
 
 * Each `class` with `@table` above it defines an ehrQL table.
 * We make a table available for use within ehrQL via an import statement.
-  For example, for the patients table, we use:
+  For example, to access the addresses and patients tables via the TPP backend, we use:
   ```python
-  from databuilder.tables.beta.tpp import patients
+  from ehrql.tables.beta.tpp import addresses, patients
   ```
  
 ## Frames and series
