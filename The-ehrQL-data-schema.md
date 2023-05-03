@@ -14,7 +14,7 @@ Core ehrQL tables are available in every backend.
 The TPP ehrQL tables are only available in the TPP backend.
 
 ## Understanding the schema source code
- 
+
 Like ehrQL dataset definitions,
 the code that processes ehrQL is written in Python too.
 
