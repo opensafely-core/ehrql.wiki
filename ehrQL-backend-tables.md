@@ -21,7 +21,7 @@ Make the core tables available for use in a dataset definition
 with import statements like:
 
 ```python
-from ehrql.tables.beta.core import patients, medications
+from ehrql.tables.beta.core import medications, patients
 ```
 
 where the `ehrql.tables.beta.core` specifies that we are using the core tables.
