@@ -1,4 +1,4 @@
-# A very brief introduction to navigating the TPP schema
+# A very brief introduction to navigating the schema
 
 :construction: We intend to add more information,
 in an easier to use form here.
