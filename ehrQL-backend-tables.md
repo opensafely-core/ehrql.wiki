@@ -35,10 +35,10 @@ Different data backends may opt to provide additional data tables other than the
 You may wish to access these tables if the core tables are not sufficient
 to answer the research question of interest.
 
-:warning: By using backend-specific tables,
-your ehrQL query will be only compatible with that backend.
+When using backend-specific tables in a dataset definition,
+your dataset definition will be only compatible with that backend.
 
-:warning: You run an ehrQL query against a single backend at a time.
+:warning: You run an ehrQL dataset definition against a single backend at a time.
 It is not possible to access tables from multiple different backends
 in a single dataset definition.
 
