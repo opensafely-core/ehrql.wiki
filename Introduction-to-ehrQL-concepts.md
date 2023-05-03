@@ -79,7 +79,7 @@ The above dataset definition,
 when executed against some simple dummy data,
 might generate a CSV file containing the following rows:
 
-| `patient_id` | `med_code` | `med_date`
+| `patient_id` | `med_date` | `med_code`
 |-|-|-
 | 0 | 2014-01-11 | 39113611000001102
 | 1 | 2018-09-21 | 39113311000001107
