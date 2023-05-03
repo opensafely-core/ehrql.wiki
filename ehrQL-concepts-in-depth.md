@@ -264,7 +264,7 @@ To begin with, we import the Python objects that we'll need.
 
 ```python
 from ehrql import Dataset
-from ehrql.tables.beta.tpp import patients, medications
+from ehrql.tables.beta.core import patients, medications
 ```
 
 Next, we create a dataset object.
