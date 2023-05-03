@@ -17,7 +17,8 @@ without having to make any changes.
 
 ### Importing core tables
 
-Import the core tables with statements like
+Make the core tables available for use in a dataset definition
+with import statements like:
 
 ```python
 from ehrql.tables.beta.core import patients, medications
@@ -35,29 +36,28 @@ Different data backends may opt to provide additional data tables other than the
 You may wish to access these tables if the core tables are not sufficient
 to answer the research question of interest.
 
-When using backend-specific tables in a dataset definition,
+:warning: When using backend-specific tables in a dataset definition,
 your dataset definition will be only compatible with that backend.
-
-:warning: You run an ehrQL dataset definition against a single backend at a time.
-It is not possible to access tables from multiple different backends
-in a single dataset definition.
 
 ### Importing backend-specific tables
 
-You import the table
+Instead of referring to `core` in the import statement,
+we use the name of the backend.
+
+For example, for TPP-specific tables,
+we use `tpp` in the import statement:
+
+```python
+from ehrql.tables.beta.tpp import addresses, appointments, practice_registrations
+```
 
 ### Accessing core tables
 
-For convenience, it is possible to access the core tables through
+The core tables are also accessible through each backend-specific import.
 
-Instead of:
-
-```python
-from ehrql.tables.beta.core import patients
-from ehrql.tables.beta.tpp import addresses
-```
-
-you can shorten this to:
+If we want to use the core `patients` table,
+and the TPP `addresses` table,
+then we do so via a single import statement:
 
 ```python
 from ehrql.tables.beta.tpp import addresses, patients
