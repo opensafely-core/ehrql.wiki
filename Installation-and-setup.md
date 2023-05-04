@@ -1,15 +1,45 @@
 # Installation and setup
 
-This page contains instructions for:
+This page guides you to
 
-* installing the necessary prerequisites for running ehrQL on your own computer;
-* checking that ehrQL is working correctly;
-* downloading a directory of dummy data that we will use
+* install the necessary prerequisites for running ehrQL on your own computer;
+* check that ehrQL is working correctly;
+* download a directory of dummy data that we will use
   for demonstrations in the rest of the documentation
 
-## Installing the prerequisites
+## Working with ehrQL
 
-:computer: Before you start using ehrQL,
+### ehrQL is run via a command-line interface
+
+ehrQL is run via the command-line interface —
+sometimes referred to as a terminal or shell —
+on your system:
+
+* for Linux or macOS, this is often a program called Terminal
+* for Windows, this might be the Command Prompt, PowerShell or Anaconda Prompt,
+depending on what you have installed and prefer to use
+
+It is not essential,
+but it will help to be at least a little bit familiar with that command-line interface.
+
+### Writing and editing ehrQL dataset definitions
+
+As well as running ehrQL,
+you will need some way of editing your ehrQL dataset definitions
+that specify queries you want to run against electronic health record data.
+
+If you do not already have a preferred text editor or integrated development environment for writing code,
+we suggest that you try [Visual Studio Code](https://code.visualstudio.com/).
+Visual Studio Code is available for Windows, macOS and Linux.
+
+Visual Studio Code also provides an [integrated command-line interface or "terminal"](https://code.visualstudio.com/docs/terminal/basics).
+Visual Studio Code [shows you which command-line interface is running](https://code.visualstudio.com/docs/terminal/basics#_terminal-shells).
+If you have multiple command-line interfaces installed,
+then Visual Studio Code also allows you to select a different command-line interface.
+
+## Install the ehrQL prerequisites
+
+:computer: To run ehrQL,
 you need to have additional software installed:
 
 * Docker
@@ -19,13 +49,6 @@ If you are already working on OpenSAFELY projects using cohort-extractor,
 then you should have these installed.
 If that is the case,
 you can move on to [Check that you have the latest version of opensafely-cli](#check-that-you-have-the-latest-version-of-opensafely-cli).
-
-You will also need to be comfortable using the command-line interface on your system.
-All the commands given here are to be entered at the command-line.
-
-For Linux or macOS, this is usually provided by a program called Terminal.
-For Windows, this might be the Command Prompt, PowerShell or Anaconda Prompt,
-depending on what you prefer.
 
 ### Install Docker
 
