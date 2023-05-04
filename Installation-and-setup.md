@@ -13,7 +13,7 @@ This page guides you to
 
 ehrQL is run via the command-line interface —
 sometimes referred to as a terminal or shell —
-on your system:
+on your computer:
 
 * for Linux or macOS, this is often a program called Terminal
 * for Windows, this might be the Command Prompt, PowerShell or Anaconda Prompt,
