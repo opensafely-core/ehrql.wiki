@@ -1,5 +1,11 @@
+OpenSAFELY provides secure access to real data
+via different OpenSAFELY backends.
+
+For example, there is a TPP backend,
+for querying patient data held by TPP.
+
 The tables that are available for use in ehrQL
-depend on which data backend that you will access.
+depend on which OpenSAFELY backend that you access.
 
 We can consider two kinds of table:
 
@@ -8,12 +14,13 @@ We can consider two kinds of table:
 
 ## Core tables
 
-The examples in this documentation so far have been querying the _core_ tables.
+If you have read these documentation pages in the [suggested order](ehrql-documentation#table-of-contents),
+then all the examples you will have seen access the _core_ tables.
 
-The core tables are intended to be compatible with multiple different backends.
+The core tables are intended to be compatible with multiple OpenSAFELY backends.
 If you *only* use the core tables,
-then your ehrQL dataset definition will be compatible with different data backends,
-without having to make any changes.
+then your ehrQL dataset definition will be compatible with different OpenSAFELY backends,
+without requiring any changes.
 
 ### Importing core tables
 
@@ -32,7 +39,7 @@ and the data schema for those tables.
 
 ## Backend-specific tables
 
-Different data backends may opt to provide additional data tables other than the core tables.
+Different OpenSAFELY backends may opt to provide additional data tables other than the core tables.
 You may wish to access these tables if the core tables are not sufficient
 to answer the research question of interest.
 
@@ -41,7 +48,9 @@ your dataset definition will be only compatible with that backend.
 
 :construction: TPP is the most fully developed backend,
 offering several data tables.
-Implementation of other backends is still in development.
+
+:spiral_notepad: Implementation of other backends is still in development.
+But all data in the EMIS OpenSAFELY backend is available via cohort-extractor.
 
 ### Importing backend-specific tables
 
