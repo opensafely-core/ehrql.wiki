@@ -23,7 +23,7 @@ depending on what you have installed and prefer to use
 
 It is not essential,
 but it will help if you are already somewhat comfortable with the command-line interface
-that you will use.
+that you will use to work with ehrQL.
 
 ### Writing and editing ehrQL dataset definitions
 
