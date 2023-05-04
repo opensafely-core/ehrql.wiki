@@ -22,7 +22,8 @@ depending on what you have installed and prefer to use
 :spiral_notepad: It is possible that you have more than one command-line interface installed.
 
 It is not essential,
-but it will help if you are already somewhat comfortable with the command-line interface that you will use.
+but it will help if you are already somewhat comfortable with the command-line interface
+that you will use.
 
 ### Writing and editing ehrQL dataset definitions
 
