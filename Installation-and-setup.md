@@ -33,9 +33,9 @@ we suggest that you try [Visual Studio Code](https://code.visualstudio.com/).
 Visual Studio Code is available for Windows, macOS and Linux.
 
 Visual Studio Code also provides an [integrated command-line interface or "terminal"](https://code.visualstudio.com/docs/terminal/basics).
-Visual Studio Code [shows you which command-line interface is running](https://code.visualstudio.com/docs/terminal/basics#_terminal-shells).
+Visual Studio Code's integrated terminal indicates which command-line interface is running.
 If you have multiple command-line interfaces installed,
-then Visual Studio Code also allows you to select a different command-line interface.
+Visual Studio Code also provides an option [to select a different command-line interface](https://code.visualstudio.com/docs/terminal/basics#_terminal-shells).
 
 ## Install the ehrQL prerequisites
 
