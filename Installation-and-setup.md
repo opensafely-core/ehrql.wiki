@@ -43,7 +43,7 @@ Visual Studio Code also provides an option [to select a different command-line i
 ## Install the ehrQL prerequisites
 
 :computer: To run ehrQL,
-you need to have additional software installed:
+you also need to have additional software installed:
 
 * Docker
 * opensafely-cli
