@@ -292,7 +292,7 @@ actions:
 This defines two actions: `generate_dataset` and `summarise_dataset`.
 
 The `generate_dataset` action's `run:` command should look familiar from the previous section.
-However, note that the `--output` path is now to a compressed CSV file.
+However, note that the `--output` path is now to a compressed CSV file (`dataset.csv.gz`).
 
 :spiral_notepad: We recommend the use of compressed CSV files when running code via the jobs site.
 
