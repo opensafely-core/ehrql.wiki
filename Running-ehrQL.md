@@ -309,6 +309,9 @@ with open("output/summary.txt", "w") as f:
     f.write(f"There are {num_rows} patients in the population\n")
 ```
 
+:grey_question: Even if you don't know how to use pandas,
+can you guess at what this code might do before you run the OpenSAFELY project?
+
 :computer: From the `learning-ehrql` directory,
 use the command below to run all of the actions
 in `project.yaml`:
