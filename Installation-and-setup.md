@@ -7,6 +7,8 @@ This page guides you to
 * download a directory of dummy data that we will use
   for demonstrations in the rest of the documentation
 
+It assumes that you have already read the short [[Introduction to ehrQL concepts|introduction-to-ehrql-concepts]].
+
 ## Working with ehrQL
 
 ### ehrQL is run via a command-line interface
