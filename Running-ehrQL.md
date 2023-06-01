@@ -302,8 +302,8 @@ Copy the following into a file called `summarise_dataset.py` in your `learning-e
 ```python
 import pandas as pd
 
-df = pd.read_csv("output/dataset.csv.gz")
-num_rows = len(df)
+dataframe = pd.read_csv("output/dataset.csv.gz")
+num_rows = len(dataframe)
 
 with open("output/summary.txt", "w") as f:
     f.write(f"There are {num_rows} patients in the population\n")
