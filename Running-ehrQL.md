@@ -334,9 +334,12 @@ in `project.yaml`:
 
     opensafely run run_all
 
+:spiral_notepad: If is this is the first time you have used `opensafely exec`,
+the OpenSAFELY CLI may fetch some other Docker images (`python` and `busybox`) needed to run the action.
+
 ### What you should see when you run the command
 
-You should see output displayed similar to this:
+You should see in the logs output displayed similar to this:
 
     $ opensafely run run_all
 
