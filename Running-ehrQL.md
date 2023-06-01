@@ -205,6 +205,7 @@ to run the dataset definition.
 #### What each part of this command does
 
 * `opensafely exec ehrql:v0` uses the OpenSAFELY CLI to run ehrQL.
+  The `v0` after the `:` refers to the version of ehrQL being used.
 * `generate-dataset` instructs ehrQL to generate a dataset from the dataset definition.
 * `dataset_definition.py` specifies the filename of the dataset definition to use.
   * The dataset definition file is in the directory that we are running `opensafely exec`
