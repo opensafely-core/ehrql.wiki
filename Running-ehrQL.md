@@ -21,6 +21,14 @@ There are three ways to run ehrQL on your own computer against dummy data:
 The ehrQL sandbox lets you try out ehrQL queries against dummy data
 in an interactive Python console.
 
+The ehrQL sandbox can be useful to:
+
+* become familiar with how ehrQL works
+* develop more complicated ehrQL queries against dummy data
+
+The ehrQL sandbox can help minimise constant re-editing and re-running of your dataset definitions
+by allowing you to interactively query some dummy data.
+
 You need to have a directory containing CSV files of dummy data.
 If you followed the steps in [Installation and setup](installation-and-setup),
 you will have a suitable directory of CSV files at `learning-ehrql/example-data`.
@@ -376,6 +384,12 @@ To submit your project to run against real data, refer to the
 
 :notebook: You will require approval for an OpenSAFELY project,
 before you can submit your project to the jobs site.
+
+## Questions
+
+* Why would you use the ehrQL sandbox?
+* Which `opensafely` command would you use to run just a dataset definition as a single action?
+* Which `opensafely` command would you use to run an entire OpenSAFELY project consisting of multiple actions?
 
 # What to read next
 
