@@ -188,6 +188,12 @@ use the command below to run your dataset definition with ehrQL.
 opensafely exec ehrql:v0 generate-dataset dataset_definition.py --dummy-tables example-data --output output/dataset.csv
 ```
 
+:spiral_notepad: ehrQL dataset definitions are written in Python.
+But, unlike typical Python code,
+we instead run the dataset definition via the OpenSAFELY CLI.
+The OpenSAFELY CLI internally uses a correctly configured version of Python
+to run the dataset definition.
+
 #### What each part of this command does
 
 * `opensafely exec ehrql:v0` uses the OpenSAFELY CLI to run ehrQL.
