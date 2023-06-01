@@ -363,6 +363,9 @@ you can submit your project to run against real data in an OpenSAFELY backend da
 To submit your project to run against real data, refer to the
 [existing documentation on using the OpenSAFELY jobs site](https://docs.opensafely.org/jobs-site).
 
+:notebook: You will require approval for an OpenSAFELY project,
+before you can submit your project to the jobs site.
+
 # What to read next
 
 :fast_forward: [ehrQL concepts in depth](ehrql-concepts-in-depth)
