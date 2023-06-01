@@ -12,11 +12,11 @@ You can run ehrQL in two places:
 
 There are three ways to run ehrQL on your own computer against dummy data:
 
-* with the sandbox mode, to try out ehrQL in an interactive Python console
-* as a standalone action, to test your dataset definition
-* as the first step in an OpenSAFELY pipeline, to test the whole pipeline
+1. with the sandbox mode, to try out ehrQL in an interactive Python console
+1. as a standalone action, to test your dataset definition, via `opensafely exec`
+1. as the first step in an OpenSAFELY pipeline, to test the whole pipeline, via `opensafely run`
 
-### Sandbox mode
+### 1. Running ehrQL interactively via the ehrQL sandbox mode
 
 The ehrQL sandbox lets you try out ehrQL queries against dummy data
 in an interactive Python console.
@@ -126,13 +126,8 @@ Or this one:
     5                 | 2019-07-06        | 39113611000001102
 
 :grey_question: Can you work out what these do?
- 
-### Exiting the sandbox
 
-To exit the sandbox,
-type `exit()` and then press the return key
-
-#### When things go wrong
+### When things go wrong
 
 If you enter some invalid ehrQL, you will see an error message:
 
@@ -144,8 +139,13 @@ If you enter some invalid ehrQL, you will see an error message:
 :grey_question: Can you work out what this is telling us?
 
 Refer to [the catalogue of errors](ehrql-errors) for details of common error messages and what they mean.
+ 
+### Exiting the sandbox
 
-### A standalone action
+To exit the sandbox,
+type `exit()` and then press the return key
+
+### 2. Running ehrQL as a standalone action via `opensafely exec`
 
 To actually run your ehrQL queries against real patient data,
 you need to write a dataset definition and save it in a file.
@@ -257,12 +257,12 @@ This is one example:
 
 Refer to [the catalogue of errors](ehrql-errors) for help with interpreting error messages.
 
-## In an OpenSAFELY pipeline
+## 3. Running ehrQL in an OpenSAFELY pipeline via `opensafely run`
 
-To run your ehrQL queries as part of an OpenSAFELY pipeline,
+To run your ehrQL queries as part of an OpenSAFELY pipeline with `opensafely run`,
 you need to have a file called `project.yaml`.
 
-:spiral_notepad: Refer to [the OpenSAFELY documentation on the project pipeline](https://docs.opensafely.org/actions-pipelines/) for more details.
+:spiral_notepad: There is considerably more technical detail on [the project pipeline in the OpenSAFELY documentation](https://docs.opensafely.org/actions-pipelines/).
 
 If you had started a new project by cloning the
 [OpenSAFELY research template](https://github.com/opensafely/research-template)
