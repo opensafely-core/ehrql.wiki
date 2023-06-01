@@ -264,13 +264,6 @@ you need to have a file called `project.yaml`.
 
 :spiral_notepad: There is considerably more technical detail on [the project pipeline in the OpenSAFELY documentation](https://docs.opensafely.org/actions-pipelines/).
 
-If you had started a new project by cloning the
-[OpenSAFELY research template](https://github.com/opensafely/research-template)
-you would already have a basic `project.yaml` file.
-
-However, we have not done so here.
-Instead, we will manually create the `project.yaml`.
-
 :computer: Copy the following into a file called
 `project.yaml` in your `learning-ehrql` directory:
 
@@ -295,7 +288,12 @@ actions:
         cohort: output/summary.txt
 ```
 
-This defines two actions: `generate_dataset` and `summarise_dataset`.
+:spiral_notepad: Users already familiar with the [OpenSAFELY research template](https://github.com/opensafely/research-template) may notice that the research template already includes a basic `project.yaml` file that can be edited.
+Here, for the purposes of this tutorial,
+to skip setting up the template,
+we create this file entirely by hand.
+
+The `project.yaml` file defines two actions: `generate_dataset` and `summarise_dataset`.
 Each of these actions defines an `output`,
 which has the potential data sensitivity indicated.
 
