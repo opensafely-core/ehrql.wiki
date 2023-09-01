@@ -67,7 +67,7 @@ SET STATISTICS IO ON;
 PRINT('Original query')
 
 SELECT COUNT(*) FROM (
-  -- Copy original QueryTable SQL here
+  -- Copy new QueryTable SQL here
 ) t
 WHERE t.date >= '20220101' AND t.date <= '20221231'
 
@@ -75,7 +75,7 @@ WHERE t.date >= '20220101' AND t.date <= '20221231'
 PRINT('New query')
 
 SELECT COUNT(*) FROM (
-  -- Copy new QueryTable SQL here
+  -- Copy original QueryTable SQL here
 ) t
 WHERE t.date >= '20220101' AND t.date <= '20221231'
 ```
@@ -94,4 +94,8 @@ The things we're really interested in are the elapsed and CPU execution times:
 
 If the new query is taking much longer, or using much more CPU, then that may be a problem.
 
-Bear in mind that the elapsed time is also affected by what else the server happens to be doing at the time. It may be worth running the test a few times to see what the variance in elapsed time looks like.
+Note that query performance will be affected by the state of various caches such that running it twice may give different results. As a balance between tying up too much of our production resource running performance tests and getting misleading results we run the new query _before_ running the old query. This should give any warm cache advantage to the old query which should guard against us thinking the new query performs better than it actually does.
+
+In case of uncertainty (and assuming the queries aren't too expensive) you can run them multiple times to get a better comparison.
+
+Similarly, the elapsed time (as opposed to CPU time) will be affected by what else the server happens to be doing at the time. Again, running the test a few times will allow you to see what the variance in elapsed time looks like.
