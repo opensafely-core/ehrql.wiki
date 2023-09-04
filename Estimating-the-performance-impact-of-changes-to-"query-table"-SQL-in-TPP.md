@@ -64,7 +64,7 @@ SET STATISTICS TIME ON;
 SET STATISTICS IO ON;
 
 
-PRINT('Original query')
+PRINT('New query')
 
 SELECT COUNT(*) FROM (
   -- Copy new QueryTable SQL here
@@ -72,7 +72,7 @@ SELECT COUNT(*) FROM (
 WHERE t.date >= '20220101' AND t.date <= '20221231'
 
 
-PRINT('New query')
+PRINT('Original query')
 
 SELECT COUNT(*) FROM (
   -- Copy original QueryTable SQL here
