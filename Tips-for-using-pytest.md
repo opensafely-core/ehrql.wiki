@@ -72,6 +72,7 @@ Sometimes, when a PR fails through incomplete coverage, you know which tests you
 
 Note that other parts of the module under test might be covered by parts of the test suite which you aren't running, so you're not aiming for 100% coverage of the module here: just concentrate on covering the parts of the code which weren't covered before.
 
+**Note**: there's currently a problem where some people (but not all) get a [weird import error](https://github.com/opensafely-core/ehrql/issues/1537) when trying to generate coverage reports for specific modules. You can work around this by using `--cov=ehrql` (i.e. covering the entire package) and then ignoring the complaints about all the files which you didn't expect to be covered anyway.
 
 ## Parameterisation
 
