@@ -16,11 +16,11 @@ git checkout 8d29441f7429cd4e613dc0f4994a661f3a843590
 ```
 
 
-## Dumping the SQL
+## Generating the SQL
 
 Assuming you've got a local ehrQL development environment set up and have activated the venv, you can then dump the SQL from this job using:
 ```sh
-ehrql dump-dataset-sql --backend tpp --output query.sql \
+ehrql generate-sql --backend tpp --output query.sql \
   analysis/dataset_definition.py \
   -- --season_start 2019-09-01 --season_end 2020-01-31 --infection_type Influenza
 ```
@@ -45,7 +45,7 @@ In the case of the job above these would look like this: `["include_ndoo", "incl
 You can supply these to ehrQL and then accurately reproduce the population queries:
 ```sh
 EHRQL_PERMISSIONS='["include_ndoo", "include_gp_unactivated"]' \
-  ehrql dump-dataset-sql --backend tpp --output query.sql \
+  ehrql generate-sql --backend tpp --output query.sql \
     analysis/dataset_definition.py \
     -- --season_start 2019-09-01 --season_end 2020-01-31 --infection_type Influenza
 ```
