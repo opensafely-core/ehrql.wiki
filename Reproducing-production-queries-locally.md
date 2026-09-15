@@ -87,3 +87,9 @@ EHRQL_PERMISSIONS='["include_ndoo", "include_gp_unactivated"]' \
     --output output/dataset_2019_20_flu.csv.gz \
     -- --season_start 2019-09-01 --season_end 2020-01-31 --infection_type Influenza
 ```
+
+
+## Reproducing queries in bulk
+
+If you need to automate this process to investigate the SQL for a large number of jobs then there is some tooling available here:
+https://gist.github.com/evansd/a4a737b0effc6b6d5e74879c553a1a52
