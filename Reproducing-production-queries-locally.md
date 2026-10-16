@@ -82,6 +82,7 @@ You can then run the `generate-dataset` command exactly as it was specified in p
 ```sh
 OPENSAFELY_BACKEND=tpp \
 DATABASE_URL='mssql://sa:Your_password123!@localhost:32783/test' \
+TEMP_DATABASE_NAME=temp_tables \
 EHRQL_PERMISSIONS='["include_ndoo", "include_gp_unactivated"]' \
   ehrql generate-dataset analysis/dataset_definition.py \
     --output output/dataset_2019_20_flu.csv.gz \
